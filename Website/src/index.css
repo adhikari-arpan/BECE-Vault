@@ -1387,7 +1387,8 @@ button.share-pill svg { color: #b8860b; }
 @media (prefers-reduced-motion: reduce) { .site-search-panel { animation: none; } }
 /* Narrower screens: a magnifier in the top bar; tapping it shows the field (and results) under the top bar. */
 @media (max-width: 1100px) {
-  .site-search { flex: 0 0 auto; margin: 0 6px 0 auto; position: static; }
+  /* Only the magnifier shows here: drop the desktop field's 200px minimum, or it pushes the ☰ menu off phones. */
+  .site-search { flex: 0 0 auto; min-width: 0; margin: 0 6px 0 auto; position: static; }
   .site-search-toggle { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--c-dfe4dd); background: var(--c-fffdf7); color: var(--c-0b1f1a); cursor: pointer; }
   .site-search-field { display: none; }
   .site-search.is-mobile-open .site-search-field { display: flex; position: fixed; top: 70px; left: 12px; right: 12px; z-index: 71; height: 44px; background: var(--c-fffdf7); box-shadow: 0 10px 28px rgba(var(--shadow-rgb), .18); }
