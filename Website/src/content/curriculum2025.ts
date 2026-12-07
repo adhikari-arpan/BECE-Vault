@@ -77,7 +77,7 @@ const CURRICULUM_2025: { id: number; year: string; label: string; courses: Cours
     course('CMP 362', 'Image Processing and Pattern Recognition', 3, [3, 1, 2]),
     course('MGT 332', 'Entrepreneurship and Professional Practice', 2, [2, 1, 0]),
     course('ELEC II', 'Elective II', 3, [3, 1, 2]),
-    course('PRJ 360', 'Project I', 2, [0, 0, 2]),
+    course('PRJ 360', 'Project I', 1, [0, 0, 2]),
   ] },
   { id: 8, year: 'Year IV', label: 'Semester VIII', courses: [
     course('INT 492', 'Internship', 3, [0, 0, 6]),
