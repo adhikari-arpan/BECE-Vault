@@ -1644,3 +1644,8 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .signin-nudge-close:hover { background: rgba(255,255,255,.1); color: #fff; }
 @media (max-width: 560px) { .signin-nudge { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .signin-nudge { animation: none; } }
+
+/* "Clear" beside Continue where you left off (YourSubjects.tsx). */
+.your-subjects-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.your-subjects-clear { border: 0; padding: 2px 4px; background: transparent; color: var(--c-5c6b64); font: 600 12px 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.your-subjects-clear:hover { color: #c0392b; }

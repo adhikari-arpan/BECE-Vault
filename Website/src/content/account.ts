@@ -359,6 +359,19 @@ export function recordRecent(key: string) {
   void userRequest('PATCH', '/recent', change).catch(() => {});
 }
 
+/** Empties "Continue where you left off" (on every device). */
+export async function clearRecent() {
+  if (state.status !== 'signed-in' || !state.profile?.recent) return;
+  const before = state.profile.recent;
+  updateLocalProfile({ recent: {} });
+  try {
+    await userRequest('DELETE', '/recent');
+  } catch (e) {
+    updateLocalProfile({ recent: before });
+    set({ error: e instanceof Error ? e.message : String(e) });
+  }
+}
+
 /** Lists papers just sent through /send-paper on the account, newest last. */
 export function recordSentPapers(papers: { file: string; pullRequest?: string }[]) {
   if (state.status !== 'signed-in' || !state.profile || !papers.length) return;

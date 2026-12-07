@@ -9,7 +9,7 @@ import { GoogleLogo } from '@/components/GoogleLogo';
 import { SignInPerks } from '@/components/SignInDialog';
 import { AccountFileList } from '@/components/AccountFileList';
 import { MAX_STARRED_FILES } from '@/components/FileStarButton';
-import { accountsEnabled, collegeName, deleteAccount, downloadMyData, signIn, signOut, toggleFavorite, toggleMark, useAccount, type AccountUser, type Profile } from '@/content/account';
+import { accountsEnabled, clearRecent, collegeName, deleteAccount, downloadMyData, signIn, signOut, toggleFavorite, toggleMark, useAccount, type AccountUser, type Profile } from '@/content/account';
 import { favoriteSubjects } from '@/content/favorites';
 import { markedFiles, paperTotals } from '@/content/fileIndex';
 import { semesters, subjectPath } from '@/content/notes';
@@ -124,7 +124,7 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
         </div>
 
         <div className="acc-col acc-side">
-          <Panel icon={<Clock size={16} />} title="Recently opened" tone="purple">
+          <Panel icon={<Clock size={16} />} title="Recently opened" tone="purple" action={recent.length ? <button type="button" className="acc-clear" onClick={() => void clearRecent()}>Clear</button> : undefined}>
             {recent.length ? <AccountFileList files={recent} /> : <Empty>The last files you open show here, on every device.</Empty>}
           </Panel>
 
@@ -149,10 +149,10 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
 }
 
 /** A titled section with a coloured icon. */
-function Panel({ icon, title, tone, count, children }: { icon: ReactNode; title: string; tone: string; count?: number; children: ReactNode }) {
+function Panel({ icon, title, tone, count, action, children }: { icon: ReactNode; title: string; tone: string; count?: number; action?: ReactNode; children: ReactNode }) {
   return (
     <section className={`acc-panel acc-tone-${tone}`}>
-      <h3><span className="acc-panel-icon">{icon}</span> {title}{count ? <span className="acc-count">{count}</span> : null}</h3>
+      <h3><span className="acc-panel-icon">{icon}</span> {title}{count ? <span className="acc-count">{count}</span> : null}{action}</h3>
       {children}
     </section>
   );

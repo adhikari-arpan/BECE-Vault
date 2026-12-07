@@ -1,7 +1,7 @@
 import { ArrowRight, Star } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { BetaBadge } from '@/components/AccountButton';
-import { useAccount } from '@/content/account';
+import { clearRecent, useAccount } from '@/content/account';
 import { favoriteSubjects } from '@/content/favorites';
 import { markedFiles } from '@/content/fileIndex';
 import { AccountFileList } from '@/components/AccountFileList';
@@ -25,7 +25,10 @@ export function YourSubjects() {
       </div>
       {recent.length > 0 && (
         <div className="your-subjects-block your-subjects-recent">
-          <h3>Continue where you left off</h3>
+          <div className="your-subjects-row">
+            <h3>Continue where you left off</h3>
+            <button type="button" className="your-subjects-clear" onClick={() => void clearRecent()}>Clear</button>
+          </div>
           <AccountFileList files={recent} />
         </div>
       )}

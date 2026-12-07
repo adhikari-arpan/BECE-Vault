@@ -131,3 +131,6 @@ a.account-pr { display: inline-flex; align-items: center; gap: 5px; flex-shrink:
   .acc-signin-text .account-google { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .account-profile, .acc-bar span { animation: none; transition: none; } }
+
+.acc-clear { margin-left: auto; border: 0; padding: 2px 4px; background: transparent; color: var(--c-5c6b64); font: 600 12px 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.acc-clear:hover { color: #c0392b; }
