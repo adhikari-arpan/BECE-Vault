@@ -63,7 +63,7 @@ const CURRICULUM_2025: { id: number; year: string; label: string; courses: Cours
   ] },
   { id: 6, year: 'Year III', label: 'Semester VI', courses: [
     course('CMP 270', 'Research Fundamentals', 2, [2, 0, 2]),
-    course('CMP 422', 'Compiler Design', 2, [2, 2, 2]),
+    course('CMP 360', 'Compiler Design', 2, [2, 2, 2]),
     course('CMM 344', 'Digital Signal Analysis and Processing', 3, [3, 1, 2]),
     course('CMP 426', 'Network and Cyber Security', 3, [3, 1, 2]),
     course('ELX 320', 'Embedded System', 2, [2, 1, 2]),
@@ -72,7 +72,7 @@ const CURRICULUM_2025: { id: number; year: string; label: string; courses: Cours
   ] },
   { id: 7, year: 'Year IV', label: 'Semester VII', courses: [
     course('CMP 424', 'Cloud Computing and Virtualization', 2, [2, 1, 2]),
-    course('CMP 360', 'Data Science and Analytics', 2, [2, 1, 2]),
+    course('CMP 422', 'Data Science and Analytics', 2, [2, 1, 2]),
     course('MGT 290', 'Engineering Economics', 3, [3, 1, 0]),
     course('CMP 362', 'Image Processing and Pattern Recognition', 3, [3, 1, 2]),
     course('MGT 332', 'Entrepreneurship and Professional Practice', 2, [2, 1, 0]),
