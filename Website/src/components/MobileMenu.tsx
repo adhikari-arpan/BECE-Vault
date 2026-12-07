@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Calculator, FileStack, House, LogIn, Menu, ScrollText, X } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { Avatar, BetaBadge } from '@/components/AccountButton';
+import { Avatar } from '@/components/AccountButton';
 import { accountsEnabled, openSignIn, useAccount } from '@/content/account';
 
 const LINKS = [
@@ -55,7 +55,7 @@ export function MobileMenu({ page }: { page: string }) {
           ))}
           {accountsEnabled && (status === 'signed-in' && user ? (
             <Link to="/account" className={`mobile-menu-link ${page === 'account' ? 'is-current' : ''}`} onClick={() => setOpen(false)}>
-              <Avatar name={user.name || user.email} photo={user.photo} size={20} /> Your account <BetaBadge />
+              <Avatar name={user.name || user.email} photo={user.photo} size={20} /> Your account
             </Link>
           ) : (
             <button type="button" className="mobile-menu-link" disabled={status === 'checking'} onClick={() => { setOpen(false); openSignIn(); }}>

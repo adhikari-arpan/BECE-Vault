@@ -3,7 +3,7 @@ import { BookOpen, Building2, CheckCircle2, Clock, Download, FileStack, Github, 
 import { PageHero } from '@/components/PageHero';
 import { Loader } from '@/components/Loader';
 import { Link } from '@/components/Link';
-import { Avatar, BetaBadge } from '@/components/AccountButton';
+import { Avatar } from '@/components/AccountButton';
 import { ProfileForm } from '@/components/ProfileForm';
 import { GoogleLogo } from '@/components/GoogleLogo';
 import { SignInPerks } from '@/components/SignInDialog';
@@ -24,7 +24,7 @@ export function AccountView() {
   return (
     <>
       <section className="semester-page-header content-page-header section-wrap pqi-header">
-        <PageHero title={<>Your <em>Account</em></>} kicker="Optional · Beta" lead="Your subjects, progress and saved grades, on every device. Every note stays free without an account." />
+        <PageHero title={<>Your <em>Account</em></>} kicker="Optional" lead="Your subjects, progress and saved grades, on every device. Every note stays free without an account." />
       </section>
 
       <section className="section-wrap account-page">
@@ -71,7 +71,7 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
         <div className="acc-banner-main">
           <span className="acc-avatar"><Avatar name={user.name || user.email} photo={user.photo} size={72} /></span>
           <div className="acc-who">
-            <h2>{profile.name || user.name || 'Your account'} <BetaBadge /></h2>
+            <h2>{profile.name || user.name || 'Your account'}</h2>
             <span className="acc-email">{user.email}</span>
             <div className="acc-chips">
               {profile.batch && <span className="acc-chip"><GraduationCap size={13} /> Batch {profile.batch}</span>}

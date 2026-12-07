@@ -1,6 +1,5 @@
 import { ArrowRight, Star } from 'lucide-react';
 import { Link } from '@/components/Link';
-import { BetaBadge } from '@/components/AccountButton';
 import { clearRecent, useAccount } from '@/content/account';
 import { favoriteSubjects } from '@/content/favorites';
 import { markedFiles } from '@/content/fileIndex';
@@ -20,7 +19,7 @@ export function YourSubjects() {
   return (
     <section className="your-subjects section-wrap" aria-labelledby="your-subjects-title">
       <div className="your-subjects-head">
-        <h2 id="your-subjects-title"><Star size={17} fill="currentColor" /> Your subjects <BetaBadge /></h2>
+        <h2 id="your-subjects-title"><Star size={17} fill="currentColor" /> Your subjects</h2>
         <Link to="/account" className="your-subjects-edit">Your account</Link>
       </div>
       {recent.length > 0 && (

@@ -2,9 +2,6 @@ import { LogIn, UserRound } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { accountsEnabled, openSignIn, useAccount } from '@/content/account';
 
-/** Sign-in is new: marked "Beta" wherever it's offered. */
-export const BetaBadge = () => <span className="beta-badge">Beta</span>;
-
 /** The person's Google picture, or their first initial. */
 export function Avatar({ name, photo, size = 28 }: { name: string; photo: string | null; size?: number }) {
   return photo
