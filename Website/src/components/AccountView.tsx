@@ -3,13 +3,13 @@ import { BookOpen, Building2, CheckCircle2, Clock, Download, FileStack, Github, 
 import { PageHero } from '@/components/PageHero';
 import { Loader } from '@/components/Loader';
 import { Link } from '@/components/Link';
-import { Avatar, BetaBadge } from '@/components/AccountButton';
+import { Avatar } from '@/components/AccountButton';
 import { ProfileForm } from '@/components/ProfileForm';
 import { GoogleLogo } from '@/components/GoogleLogo';
 import { SignInPerks } from '@/components/SignInDialog';
 import { AccountFileList } from '@/components/AccountFileList';
 import { MAX_STARRED_FILES } from '@/components/FileStarButton';
-import { accountsEnabled, collegeName, deleteAccount, downloadMyData, signIn, signOut, toggleFavorite, toggleMark, useAccount, type AccountUser, type Profile } from '@/content/account';
+import { accountsEnabled, clearRecent, collegeName, deleteAccount, downloadMyData, signIn, signOut, toggleFavorite, toggleMark, useAccount, type AccountUser, type Profile } from '@/content/account';
 import { favoriteSubjects } from '@/content/favorites';
 import { markedFiles, paperTotals } from '@/content/fileIndex';
 import { semesters, subjectPath } from '@/content/notes';
@@ -24,7 +24,7 @@ export function AccountView() {
   return (
     <>
       <section className="semester-page-header content-page-header section-wrap pqi-header">
-        <PageHero title={<>Your <em>Account</em></>} kicker="Optional · Beta" lead="Your subjects, progress and saved grades, on every device. Every note stays free without an account." />
+        <PageHero title={<>Your <em>Account</em></>} kicker="Optional" lead="Your subjects, progress and saved grades, on every device. Every note stays free without an account." />
       </section>
 
       <section className="section-wrap account-page">
@@ -71,7 +71,7 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
         <div className="acc-banner-main">
           <span className="acc-avatar"><Avatar name={user.name || user.email} photo={user.photo} size={72} /></span>
           <div className="acc-who">
-            <h2>{profile.name || user.name || 'Your account'} <BetaBadge /></h2>
+            <h2>{profile.name || user.name || 'Your account'}</h2>
             <span className="acc-email">{user.email}</span>
             <div className="acc-chips">
               {profile.batch && <span className="acc-chip"><GraduationCap size={13} /> Batch {profile.batch}</span>}
@@ -124,7 +124,7 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
         </div>
 
         <div className="acc-col acc-side">
-          <Panel icon={<Clock size={16} />} title="Recently opened" tone="purple">
+          <Panel icon={<Clock size={16} />} title="Recently opened" tone="purple" action={recent.length ? <button type="button" className="acc-clear" onClick={() => void clearRecent()}>Clear</button> : undefined}>
             {recent.length ? <AccountFileList files={recent} /> : <Empty>The last files you open show here, on every device.</Empty>}
           </Panel>
 
@@ -149,10 +149,10 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
 }
 
 /** A titled section with a coloured icon. */
-function Panel({ icon, title, tone, count, children }: { icon: ReactNode; title: string; tone: string; count?: number; children: ReactNode }) {
+function Panel({ icon, title, tone, count, action, children }: { icon: ReactNode; title: string; tone: string; count?: number; action?: ReactNode; children: ReactNode }) {
   return (
     <section className={`acc-panel acc-tone-${tone}`}>
-      <h3><span className="acc-panel-icon">{icon}</span> {title}{count ? <span className="acc-count">{count}</span> : null}</h3>
+      <h3><span className="acc-panel-icon">{icon}</span> {title}{count ? <span className="acc-count">{count}</span> : null}{action}</h3>
       {children}
     </section>
   );

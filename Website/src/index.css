@@ -1387,7 +1387,8 @@ button.share-pill svg { color: #b8860b; }
 @media (prefers-reduced-motion: reduce) { .site-search-panel { animation: none; } }
 /* Narrower screens: a magnifier in the top bar; tapping it shows the field (and results) under the top bar. */
 @media (max-width: 1100px) {
-  .site-search { flex: 0 0 auto; margin: 0 6px 0 auto; position: static; }
+  /* Only the magnifier shows here: drop the desktop field's 200px minimum, or it pushes the ☰ menu off phones. */
+  .site-search { flex: 0 0 auto; min-width: 0; margin: 0 6px 0 auto; position: static; }
   .site-search-toggle { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--c-dfe4dd); background: var(--c-fffdf7); color: var(--c-0b1f1a); cursor: pointer; }
   .site-search-field { display: none; }
   .site-search.is-mobile-open .site-search-field { display: flex; position: fixed; top: 70px; left: 12px; right: 12px; z-index: 71; height: 44px; background: var(--c-fffdf7); box-shadow: 0 10px 28px rgba(var(--shadow-rgb), .18); }
@@ -1549,9 +1550,7 @@ a.home-sendpaper:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rg
 @keyframes mobile-menu-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .mobile-menu-panel { animation: none; } }
 
-/* Optional sign-in (beta): AccountButton.tsx, also in the ☰ menu. */
-.beta-badge { display: inline-flex; align-items: center; height: 17px; padding: 0 6px; border-radius: 99px; background: #e6f0ff; color: #2456b3; font: 700 9.5px/1 'DM Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
-:root[data-theme="dark"] .beta-badge { background: rgba(110,160,255,.18); color: #9fc0ff; }
+/* Optional sign-in: AccountButton.tsx, also in the ☰ menu. */
 .account-button { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 12px; border-radius: 99px; border: 1px solid var(--c-dde3dc); background: var(--c-fffdf7); color: var(--c-0b1f1a); font: 600 12.5px 'DM Sans', sans-serif; white-space: nowrap; cursor: pointer; text-decoration: none; transition: border-color .15s, background .15s; }
 .account-button:hover:not(:disabled) { border-color: #e8c873; background: #fff4cf; color: #0b1f1a; }
 .account-button:disabled { opacity: .65; cursor: default; }
@@ -1643,3 +1642,8 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .signin-nudge-close:hover { background: rgba(255,255,255,.1); color: #fff; }
 @media (max-width: 560px) { .signin-nudge { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .signin-nudge { animation: none; } }
+
+/* "Clear" beside Continue where you left off (YourSubjects.tsx). */
+.your-subjects-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.your-subjects-clear { border: 0; padding: 2px 4px; background: transparent; color: var(--c-5c6b64); font: 600 12px 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.your-subjects-clear:hover { color: #c0392b; }
