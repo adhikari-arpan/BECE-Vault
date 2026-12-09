@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Coffee, Copy, Download, Heart, Minus, Plu
 import { ChiyaGlass, ChiyaSipper } from '@/components/ChiyaSipper';
 import { Logo } from '@/components/Logo';
 import { ChiyaNote } from '@/components/ChiyaNote';
+import { navigate } from '@/content/router';
 import {
   CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
   closeTipJar, dismissTipNudge, formatRs, openTipJar, useTipJar,
@@ -275,7 +276,7 @@ export function TipJar() {
                 <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
                 <div className="tip-thanks-actions">
                   <button className="tip-secondary" onClick={() => setStep('choose')}><Coffee size={16} /> Send more chiya</button>
-                  <button className="tip-primary" onClick={closeTipJar}><Heart size={16} /> Back to notes</button>
+                  <button className="tip-primary" onClick={() => { closeTipJar(); navigate('/'); }}><Heart size={16} /> Back to home</button>
                 </div>
               </div>
             )}
