@@ -268,11 +268,11 @@ export function TipJar() {
             {step === 'thanks' && (
               <div className="tip-thanks">
                 <h2 id="tip-title">Dhanyabad! 🙏</h2>
-                <ChiyaSipper cups={cups} />
                 <p>
                   Thank you for the <span className="tip-thanks-count">{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</span>. Your support helps keep BECE Vault free and
                   growing for every Computer Engineering student. Happy studying!
                 </p>
+                <ChiyaSipper cups={cups} />
                 <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
                 <div className="tip-thanks-actions">
                   <button className="tip-secondary" onClick={() => setStep('choose')}><Coffee size={16} /> Send more chiya</button>
