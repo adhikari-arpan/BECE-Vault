@@ -1647,3 +1647,20 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .your-subjects-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .your-subjects-clear { border: 0; padding: 2px 4px; background: transparent; color: var(--c-5c6b64); font: 600 12px 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .your-subjects-clear:hover { color: #c0392b; }
+
+/* "Leave a note for the BECE Vault team" after sending chiya (ChiyaNote.tsx). */
+.chiya-note { display: grid; gap: 10px; margin: 4px 0 18px; padding: 16px; border-radius: 16px; border: 1px solid var(--c-e3e6de); background: var(--c-fffdf0); text-align: left; }
+.chiya-note-label { font: 700 13.5px 'DM Sans', sans-serif; color: var(--c-0b1f1a); }
+.chiya-note-label small { font-weight: 500; color: var(--c-7d8b84); }
+.chiya-note textarea, .chiya-note-name { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--c-dde3dc); background: var(--c-fffdf7); color: var(--c-0b1f1a); font: 500 13.5px/1.5 'DM Sans', sans-serif; resize: vertical; }
+.chiya-note textarea:focus, .chiya-note-name:focus { outline: none; border-color: #e5a927; box-shadow: 0 0 0 3px rgba(229,169,39,.2); }
+.chiya-note-who { display: flex; gap: 6px; flex-wrap: wrap; }
+.chiya-note-who button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--c-dde3dc); background: transparent; color: var(--c-4c5b54); font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+.chiya-note-who button.is-on { border-color: #e5a927; background: #fff4cf; color: #0b1f1a; }
+:root[data-theme="dark"] .chiya-note-who button.is-on { background: rgba(240,195,74,.16); color: #f0c34a; }
+.chiya-note-send { justify-self: start; }
+.chiya-note-send:disabled { opacity: .55; cursor: default; }
+.chiya-note-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.chiya-note-error { margin: 0; color: #c0392b; font-size: 12.5px; }
+.chiya-note-sent { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 18px; padding: 12px 14px; border-radius: 12px; background: rgba(47,143,91,.1); color: #1f7a48; font: 600 13px 'DM Sans', sans-serif; }
+:root[data-theme="dark"] .chiya-note-sent { color: #7fd6a4; }

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Coffee, Copy, Download, Heart, Minus, Plus, RefreshCw, Server, Unlock, Wrench, X } from 'lucide-react';
 import { ChiyaGlass, ChiyaSipper } from '@/components/ChiyaSipper';
 import { Logo } from '@/components/Logo';
+import { ChiyaNote } from '@/components/ChiyaNote';
 import {
   CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
   closeTipJar, dismissTipNudge, formatRs, openTipJar, useTipJar,
@@ -271,6 +272,7 @@ export function TipJar() {
                   Thank you for the <span className="tip-thanks-count">{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</span>. Your support helps keep BECE Vault free and
                   growing for every Computer Engineering student. Happy studying!
                 </p>
+                <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
                 <button className="tip-primary" onClick={closeTipJar}><Heart size={16} /> Back to notes</button>
               </div>
             )}
