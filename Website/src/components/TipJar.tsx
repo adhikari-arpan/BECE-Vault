@@ -266,8 +266,8 @@ export function TipJar() {
 
             {step === 'thanks' && (
               <div className="tip-thanks">
-                <ChiyaSipper cups={cups} />
                 <h2 id="tip-title">Dhanyabad! 🙏</h2>
+                <ChiyaSipper cups={cups} />
                 <p>
                   Thank you for the <span className="tip-thanks-count">{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</span>. Your support helps keep BECE Vault free and
                   growing for every Computer Engineering student. Happy studying!
