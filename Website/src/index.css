@@ -972,9 +972,8 @@ body.tip-jar-open { overflow: hidden; }
 /* Sits just left of the face (eye level), tail pointing at the cheek. */
 .chiya-sipper-bubble { position: absolute; right: calc(100% - 52px); top: 50px; width: max-content; max-width: 168px; padding: 8px 13px; border-radius: 16px 16px 4px 16px; background: var(--c-fffdf7); border: 1.5px solid #e8c873; color: var(--c-0b1f1a); font: 700 13px/1.3 'DM Sans', sans-serif; text-align: left; box-shadow: 0 8px 20px rgba(var(--shadow-rgb),.14); transform-origin: right center; opacity: 0; animation: sipper-bubble 4s ease-out forwards; }
 /* Small BECE Vault mark in the thank-you popup's top-left corner (opposite the close button). */
-.tip-thanks-brand { position: absolute; top: 19px; left: 20px; display: flex; align-items: center; gap: 7px; }
-.tip-thanks-brand .logo { width: auto; height: 22px; }
-.tip-thanks-brand .brand-name { font-size: 12.5px; letter-spacing: .06em; color: var(--c-5c6b64); }
+.tip-glyph .tip-glyph-logo { position: absolute; left: -70px; top: -60px; width: 360px; height: auto; opacity: .08; transform: rotate(-10deg); }
+:root[data-theme="dark"] .tip-glyph .tip-glyph-logo { opacity: .1; }
 /* The number of chiyas in the thank-you sentence: just bold, in the site's deep gold. */
 .tip-thanks-count { color: #a8780a; font-weight: 700; }
 :root[data-theme="dark"] .tip-thanks-count { color: #f0c34a; }
