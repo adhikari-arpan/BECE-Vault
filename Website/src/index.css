@@ -897,7 +897,8 @@ body.tip-jar-open { overflow: hidden; }
   .tip-body { transition: none; }
   .tip-step, .tip-qr img { animation: none; }
 }
-.tip-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--c-eef1ec); color: var(--c-4c5b54); }
+/* Above every step's content (animated parts paint over earlier siblings otherwise, hiding the ✕ from clicks). */
+.tip-close { position: absolute; top: 14px; right: 14px; z-index: 5; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--c-eef1ec); color: var(--c-4c5b54); cursor: pointer; }
 .tip-close:hover { background: var(--c-e0ece1); color: var(--c-0b1f1a); }
 .tip-hero { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; padding-right: 30px; }
 .tip-hero h2, .tip-thanks h2, .tip-pay-title { margin: 0 0 4px; font: 600 26px/1.15 'Playfair Display', serif; color: var(--c-0b1f1a); }
