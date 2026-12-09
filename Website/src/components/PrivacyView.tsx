@@ -198,6 +198,10 @@ export function PrivacyView() {
               “Anonymous” if you leave it blank) are sent through <a href="https://formspree.io" target="_blank" rel="noreferrer">Formspree</a> and
               delivered to us by email. No email address is asked for. Please don’t include personal details you don’t want to share.
             </p>
+            <p>
+              A note left after buying a chiya works the same way: your message, your name (or “Anonymous”) and the amount and
+              app you picked go through Formspree to us by email. We never see or store any payment details.
+            </p>
           </div>
 
           <div className="content-page-section">

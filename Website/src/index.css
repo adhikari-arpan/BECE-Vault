@@ -918,6 +918,7 @@ body.tip-jar-open { overflow: hidden; }
 .tip-preset-mood { font-size: 10.5px; color: var(--c-5c6b64); white-space: nowrap; }
 .tip-preset small { margin-top: 5px; padding: 2px 8px; border-radius: 99px; background: var(--c-eef1ec); font: 700 10.5px 'DM Mono', monospace; color: var(--c-1d3f35); }
 .tip-preset.selected small { background: #f0c34a; color: #0b1f1a; }
+.tip-preset-badge { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 99px; background: #e5a927; color: #0b1f1a; font: 800 9.5px/1.4 'DM Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 3px 8px rgba(229,169,39,.35); }
 .tip-preset-check { position: absolute; top: 7px; right: 7px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #e5a927; color: #0b1f1a; animation: tip-pop .2s ease-out; }
 .tip-custom { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 8px 8px 8px 14px; border-radius: 99px; background: var(--c-f6f7f1); border: 1px solid var(--c-e3e6de); font-size: 12px; font-weight: 600; color: var(--c-4c5b54); }
 .tip-custom > span:first-child { flex: 1; }
@@ -975,6 +976,8 @@ body.tip-jar-open { overflow: hidden; }
 .tip-thanks-brand { position: absolute; top: 19px; left: 20px; display: flex; align-items: center; gap: 7px; }
 .tip-thanks-brand .logo { width: auto; height: 22px; }
 .tip-thanks-brand .brand-name { font-size: 12.5px; letter-spacing: .06em; color: var(--c-5c6b64); }
+.tip-glyph .tip-glyph-logo { position: absolute; left: -70px; top: -60px; width: 360px; height: auto; opacity: .08; transform: rotate(-10deg); }
+:root[data-theme="dark"] .tip-glyph .tip-glyph-logo { opacity: .1; }
 /* The number of chiyas in the thank-you sentence: just bold, in the site's deep gold. */
 .tip-thanks-count { color: #a8780a; font-weight: 700; }
 :root[data-theme="dark"] .tip-thanks-count { color: #f0c34a; }
@@ -1647,3 +1650,34 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .your-subjects-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .your-subjects-clear { border: 0; padding: 2px 4px; background: transparent; color: var(--c-5c6b64); font: 600 12px 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .your-subjects-clear:hover { color: #c0392b; }
+
+/* The note after sending chiya (ChiyaNote.tsx): a message bubble, not a form. */
+.chiya-note { position: relative; display: grid; gap: 4px; margin: 6px 0 18px; padding: 14px 16px 12px; border-radius: 20px 20px 20px 6px; border: 1px solid color-mix(in srgb, #e5a927 35%, transparent); background: color-mix(in srgb, var(--c-fffdf7) 45%, transparent); text-align: left; transition: border-color .15s, box-shadow .15s; }
+.chiya-note:focus-within { border-color: #e5a927; box-shadow: 0 0 0 3px rgba(229,169,39,.16); }
+.chiya-note-to { margin: 0; font-size: 12.5px; color: var(--c-5c6b64); }
+.chiya-note-to strong { color: var(--c-0b1f1a); font-weight: 700; }
+.chiya-note textarea { width: 100%; min-height: 64px; padding: 4px 0; border: 0; background: transparent; color: var(--c-0b1f1a); font: 500 14.5px/1.55 'DM Sans', sans-serif; resize: none; }
+.chiya-note textarea:focus { outline: none; }
+.chiya-note textarea::placeholder { color: var(--c-7d8b84); font-style: italic; }
+.chiya-note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--c-dde3dc) 80%, transparent); }
+.chiya-note-from { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; font-size: 12.5px; }
+.chiya-note-from-label { flex-shrink: 0; color: var(--c-5c6b64); }
+.chiya-note-name { min-width: 0; flex: 0 1 160px; padding: 3px 2px; border: 0; border-bottom: 1px dashed var(--c-7d8b84); background: transparent; color: var(--c-0b1f1a); font: 700 13px 'DM Sans', sans-serif; font-style: italic; }
+.chiya-note-name:focus { outline: none; border-bottom-color: #e5a927; }
+.chiya-note-anon-name { font-weight: 700; font-style: italic; color: var(--c-0b1f1a); }
+.chiya-note-anon { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--c-dde3dc); background: transparent; color: var(--c-5c6b64); font: 600 11.5px 'DM Sans', sans-serif; cursor: pointer; }
+.chiya-note-anon.is-on { border-color: #e5a927; background: #fff4cf; color: #0b1f1a; }
+:root[data-theme="dark"] .chiya-note-anon.is-on { background: rgba(240,195,74,.16); color: #f0c34a; }
+.chiya-note-send { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 7px 14px; border: 0; border-radius: 99px; background: #0b1f1a; color: #f8f4e9; font: 700 12.5px 'DM Sans', sans-serif; cursor: pointer; }
+:root[data-theme="dark"] .chiya-note-send { background: #f0c34a; color: #0b1f1a; }
+.chiya-note-send:disabled { opacity: .4; cursor: default; }
+.chiya-note-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.chiya-note-error { margin: 6px 0 0; color: #c0392b; font-size: 12.5px; }
+.chiya-note-sent { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 18px; padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: rgba(47,143,91,.1); color: #1f7a48; font: 600 13px 'DM Sans', sans-serif; }
+:root[data-theme="dark"] .chiya-note-sent { color: #7fd6a4; }
+@media (max-width: 480px) { .chiya-note-foot { flex-wrap: wrap; } .chiya-note-send { margin-left: auto; } }
+
+/* "Send more chiya" beside "Back to notes" on the thank-you step. */
+.tip-thanks-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tip-thanks-actions { margin-top: 4px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--c-e3e6de) 70%, transparent); }
+.tip-thanks-actions .tip-secondary { flex: 1 1 180px; justify-content: center; }

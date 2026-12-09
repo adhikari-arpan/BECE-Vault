@@ -2,8 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Coffee, Copy, Download, Heart, Minus, Plus, RefreshCw, Server, Unlock, Wrench, X } from 'lucide-react';
 import { ChiyaGlass, ChiyaSipper } from '@/components/ChiyaSipper';
 import { Logo } from '@/components/Logo';
+import { ChiyaNote } from '@/components/ChiyaNote';
+import { navigate } from '@/content/router';
 import {
-  CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
+  CUP_FEATURED, CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
   closeTipJar, dismissTipNudge, formatRs, openTipJar, useTipJar,
 } from '@/content/tipJar';
 
@@ -55,7 +57,7 @@ export function ChiyaUses({ compact = false }: { compact?: boolean }) {
 }
 
 /** A little label for each preset. */
-const CUP_MOODS: Record<number, string> = { 1: 'Just a sip', 2: 'Kadak ☕', 3: 'Study buddy', 5: 'Exam night 🔥' };
+const CUP_MOODS: Record<number, string> = { 1: 'Just a sip', 2: 'Kadak ☕', 3: 'Study buddy', 4: 'Study buddy', 5: 'Exam night 🔥', 6: 'Exam night 🔥' };
 
 /** Up to three glasses of chiya side by side, for the preset cards. */
 function GlassRow({ count }: { count: number }) {
@@ -76,7 +78,7 @@ type Step = 'choose' | 'pay' | 'thanks';
 export function TipJar() {
   const { open, nudge } = useTipJar();
   const [step, setStep] = useState<Step>('choose');
-  const [cups, setCups] = useState(2);
+  const [cups, setCups] = useState(CUP_FEATURED);
   const [copied, setCopied] = useState<string | null>(null);
   const [methodId, setMethodId] = useState<PaymentMethodId>('esewa');
   const method = PAYMENT_METHODS.find((m) => m.id === methodId) ?? PAYMENT_METHODS[0];
@@ -142,7 +144,11 @@ export function TipJar() {
       {open && (
         <div className="tip-backdrop" onMouseDown={(e) => e.target === e.currentTarget && closeTipJar()}>
           <div className="tip-dialog" role="dialog" aria-modal="true" aria-labelledby="tip-title" tabIndex={-1} ref={dialogRef}>
-            <span className="tip-glyph" aria-hidden="true"><ChiyaCup size={480} /></span>
+            {/* Faint background art: the chiya cup bottom-right, and on the thank-you step the BECE Vault logo top-left. */}
+            <span className="tip-glyph" aria-hidden="true">
+              <ChiyaCup size={480} />
+              {step === 'thanks' && <Logo className="tip-glyph-logo" />}
+            </span>
             <button className="tip-close" onClick={closeTipJar} aria-label="Close"><X size={18} /></button>
             {step === 'thanks' && <span className="tip-thanks-brand"><Logo /> <span className="brand-name">BECE Vault</span></span>}
 
@@ -175,6 +181,7 @@ export function TipJar() {
                       className={`tip-preset ${cups === n ? 'selected' : ''}`}
                       onClick={() => setCupCount(n)}
                     >
+                      {n === CUP_FEATURED && <span className="tip-preset-badge">Most loved</span>}
                       {cups === n && <span className="tip-preset-check" aria-hidden="true"><Check size={11} strokeWidth={3} /></span>}
                       <span className="tip-preset-glasses" aria-hidden="true">
                         <GlassRow count={n} />
@@ -265,13 +272,17 @@ export function TipJar() {
 
             {step === 'thanks' && (
               <div className="tip-thanks">
-                <ChiyaSipper cups={cups} />
                 <h2 id="tip-title">Dhanyabad! 🙏</h2>
                 <p>
                   Thank you for the <span className="tip-thanks-count">{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</span>. Your support helps keep BECE Vault free and
                   growing for every Computer Engineering student. Happy studying!
                 </p>
-                <button className="tip-primary" onClick={closeTipJar}><Heart size={16} /> Back to notes</button>
+                <ChiyaSipper cups={cups} />
+                <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
+                <div className="tip-thanks-actions">
+                  <button className="tip-secondary" onClick={() => setStep('choose')}><Coffee size={16} /> Send more Chiya</button>
+                  <button className="tip-secondary" onClick={() => { closeTipJar(); navigate('/'); }}><Heart size={16} /> Back to home</button>
+                </div>
               </div>
             )}
             </div>
