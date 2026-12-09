@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Send, UserRound, VenetianMask } from 'lucide-react';
+import { Check, Send, VenetianMask } from 'lucide-react';
 import { useAccount } from '@/content/account';
 
 /** Formspree form that emails notes from the tip jar to the BECE Vault team. */
@@ -50,32 +50,33 @@ export function ChiyaNote({ cups, amount, method }: { cups: number; amount: stri
   }
 
   return (
-    <form className="chiya-note" onSubmit={(e) => void submit(e)}>
-      <label className="chiya-note-label" htmlFor="chiya-note-message">Leave a note for the BECE Vault team <small>(optional)</small></label>
-      <p className="chiya-note-amount">Sent with your <strong>{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</strong> <small>({amount} via {method})</small></p>
+    <form className="chiya-note" onSubmit={(e) => void submit(e)} aria-label="Leave a note for the BECE Vault team">
+      {/* Reads like a short letter: who it's to, the message, then who it's from. */}
+      <p className="chiya-note-to">To the <strong>BECE Vault</strong> team, with <strong>{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</strong></p>
       <textarea
         id="chiya-note-message"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         maxLength={2000}
         rows={3}
-        placeholder="Say hi, tell us what helped, or suggest what to add next…"
+        placeholder="Write a little note… what helped, a hello, or what we should add next."
+        aria-label="Your note"
       />
-      <div className="chiya-note-who" role="radiogroup" aria-label="How to sign your note">
-        <button type="button" role="radio" aria-checked={!anonymous} className={!anonymous ? 'is-on' : ''} onClick={() => setAnonymous(false)}>
-          <UserRound size={14} /> Show my name
-        </button>
-        <button type="button" role="radio" aria-checked={anonymous} className={anonymous ? 'is-on' : ''} onClick={() => setAnonymous(true)}>
-          <VenetianMask size={14} /> Stay anonymous
+      <div className="chiya-note-foot">
+        <span className="chiya-note-from">
+          <span className="chiya-note-from-label">Sent by</span>
+          {anonymous
+            ? <span className="chiya-note-anon-name">Anonymous</span>
+            : <input className="chiya-note-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="your name" autoComplete="name" aria-label="Your name" />}
+          <button type="button" className={`chiya-note-anon ${anonymous ? 'is-on' : ''}`} aria-pressed={anonymous} onClick={() => setAnonymous((a) => !a)} title="Send without your name">
+            <VenetianMask size={13} /> Anonymous
+          </button>
+        </span>
+        <button type="submit" className="chiya-note-send" disabled={!message.trim() || state === 'sending'} aria-label="Send note" title="Send note">
+          {state === 'sending' ? 'Sending…' : <><Send size={15} /> Send</>}
         </button>
       </div>
-      {!anonymous && (
-        <input className="chiya-note-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Your name" autoComplete="name" aria-label="Your name" />
-      )}
       <input className="chiya-note-trap" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} aria-hidden="true" name="_gotcha" />
-      <button type="submit" className="tip-secondary chiya-note-send" disabled={!message.trim() || state === 'sending'}>
-        <Send size={15} /> {state === 'sending' ? 'Sending…' : 'Send note'}
-      </button>
       {state === 'error' && <p className="chiya-note-error" role="alert">Couldn’t send your note. Please try again.</p>}
     </form>
   );
