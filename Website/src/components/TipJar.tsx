@@ -281,7 +281,7 @@ export function TipJar() {
                 <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
                 <div className="tip-thanks-actions">
                   <button className="tip-secondary" onClick={() => setStep('choose')}><Coffee size={16} /> Send more Chiya</button>
-                  <button className="tip-primary" onClick={() => { closeTipJar(); navigate('/'); }}><Heart size={16} /> Back to home</button>
+                  <button className="tip-secondary" onClick={() => { closeTipJar(); navigate('/'); }}><Heart size={16} /> Back to home</button>
                 </div>
               </div>
             )}

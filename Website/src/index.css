@@ -1679,5 +1679,5 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 
 /* "Send more chiya" beside "Back to notes" on the thank-you step. */
 .tip-thanks-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.tip-thanks-actions .tip-primary { width: auto; flex: 1 1 200px; }
+.tip-thanks-actions { margin-top: 4px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--c-e3e6de) 70%, transparent); }
 .tip-thanks-actions .tip-secondary { flex: 1 1 180px; justify-content: center; }
