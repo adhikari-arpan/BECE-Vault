@@ -273,7 +273,10 @@ export function TipJar() {
                   growing for every Computer Engineering student. Happy studying!
                 </p>
                 <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
-                <button className="tip-primary" onClick={closeTipJar}><Heart size={16} /> Back to notes</button>
+                <div className="tip-thanks-actions">
+                  <button className="tip-secondary" onClick={() => setStep('choose')}><Coffee size={16} /> Send more chiya</button>
+                  <button className="tip-primary" onClick={closeTipJar}><Heart size={16} /> Back to notes</button>
+                </div>
               </div>
             )}
             </div>

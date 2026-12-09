@@ -1668,3 +1668,8 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .chiya-note-amount strong { color: #b8860b; }
 .chiya-note-amount small { font-size: 11.5px; color: var(--c-7d8b84); }
 :root[data-theme="dark"] .chiya-note-amount strong { color: #f0c34a; }
+
+/* "Send more chiya" beside "Back to notes" on the thank-you step. */
+.tip-thanks-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tip-thanks-actions .tip-primary { width: auto; flex: 1 1 200px; }
+.tip-thanks-actions .tip-secondary { flex: 1 1 180px; justify-content: center; }
