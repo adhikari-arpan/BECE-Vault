@@ -55,7 +55,7 @@ export function ChiyaUses({ compact = false }: { compact?: boolean }) {
 }
 
 /** A little label for each preset. */
-const CUP_MOODS: Record<number, string> = { 1: 'Just a sip', 2: 'Kadak ☕', 3: 'Study buddy', 5: 'Exam night 🔥' };
+const CUP_MOODS: Record<number, string> = { 1: 'Just a sip', 2: 'Kadak ☕', 3: 'Study buddy', 4: 'Study buddy', 5: 'Exam night 🔥', 6: 'Exam night 🔥' };
 
 /** Up to three glasses of chiya side by side, for the preset cards. */
 function GlassRow({ count }: { count: number }) {

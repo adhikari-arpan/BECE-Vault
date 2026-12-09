@@ -8,7 +8,8 @@ import { sessionStore } from '@/content/consent';
  */
 
 export const CUP_PRICE = 50; // Rs. per cup of chiya
-export const CUP_PRESETS = [1, 2, 3, 5];
+/** Rs. 50, 100, 200 and 300. */
+export const CUP_PRESETS = [1, 2, 4, 6];
 export const MAX_CUPS = 99;
 export const PAYEE_NAME = 'Arpan Adhikari';
 
