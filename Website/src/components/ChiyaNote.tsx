@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Check, Send, VenetianMask } from 'lucide-react';
 import { useAccount } from '@/content/account';
 
@@ -15,6 +15,11 @@ export function ChiyaNote({ cups, amount, method }: { cups: number; amount: stri
   const [anonymous, setAnonymous] = useState(false);
   const [name, setName] = useState(() => profile?.name || user?.name || '');
   const [trap, setTrap] = useState(''); // filled only by bots
+  // Signed in: "Sent by" shows their name, also when the account finishes loading after this opened.
+  const accountName = profile?.name || user?.name || '';
+  useEffect(() => {
+    if (accountName) setName((n) => n || accountName);
+  }, [accountName]);
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const submit = async (e: FormEvent) => {
