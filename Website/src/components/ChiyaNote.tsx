@@ -52,7 +52,7 @@ export function ChiyaNote({ cups, amount, method }: { cups: number; amount: stri
   return (
     <form className="chiya-note" onSubmit={(e) => void submit(e)}>
       <label className="chiya-note-label" htmlFor="chiya-note-message">Leave a note for the BECE Vault team <small>(optional)</small></label>
-      <p className="chiya-note-amount">Sent with your <strong>{cups} {cups === 1 ? 'cup' : 'cups'} of chiya ☕</strong> <small>({amount} via {method})</small></p>
+      <p className="chiya-note-amount">Sent with your <strong>{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</strong> <small>({amount} via {method})</small></p>
       <textarea
         id="chiya-note-message"
         value={message}
