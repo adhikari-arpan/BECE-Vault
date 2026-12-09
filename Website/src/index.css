@@ -918,6 +918,7 @@ body.tip-jar-open { overflow: hidden; }
 .tip-preset-mood { font-size: 10.5px; color: var(--c-5c6b64); white-space: nowrap; }
 .tip-preset small { margin-top: 5px; padding: 2px 8px; border-radius: 99px; background: var(--c-eef1ec); font: 700 10.5px 'DM Mono', monospace; color: var(--c-1d3f35); }
 .tip-preset.selected small { background: #f0c34a; color: #0b1f1a; }
+.tip-preset-badge { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 99px; background: #e5a927; color: #0b1f1a; font: 800 9.5px/1.4 'DM Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 3px 8px rgba(229,169,39,.35); }
 .tip-preset-check { position: absolute; top: 7px; right: 7px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #e5a927; color: #0b1f1a; animation: tip-pop .2s ease-out; }
 .tip-custom { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 8px 8px 8px 14px; border-radius: 99px; background: var(--c-f6f7f1); border: 1px solid var(--c-e3e6de); font-size: 12px; font-weight: 600; color: var(--c-4c5b54); }
 .tip-custom > span:first-child { flex: 1; }

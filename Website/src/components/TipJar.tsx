@@ -5,7 +5,7 @@ import { Logo } from '@/components/Logo';
 import { ChiyaNote } from '@/components/ChiyaNote';
 import { navigate } from '@/content/router';
 import {
-  CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
+  CUP_FEATURED, CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
   closeTipJar, dismissTipNudge, formatRs, openTipJar, useTipJar,
 } from '@/content/tipJar';
 
@@ -78,7 +78,7 @@ type Step = 'choose' | 'pay' | 'thanks';
 export function TipJar() {
   const { open, nudge } = useTipJar();
   const [step, setStep] = useState<Step>('choose');
-  const [cups, setCups] = useState(2);
+  const [cups, setCups] = useState(CUP_FEATURED);
   const [copied, setCopied] = useState<string | null>(null);
   const [methodId, setMethodId] = useState<PaymentMethodId>('esewa');
   const method = PAYMENT_METHODS.find((m) => m.id === methodId) ?? PAYMENT_METHODS[0];
@@ -180,6 +180,7 @@ export function TipJar() {
                       className={`tip-preset ${cups === n ? 'selected' : ''}`}
                       onClick={() => setCupCount(n)}
                     >
+                      {n === CUP_FEATURED && <span className="tip-preset-badge">Most loved</span>}
                       {cups === n && <span className="tip-preset-check" aria-hidden="true"><Check size={11} strokeWidth={3} /></span>}
                       <span className="tip-preset-glasses" aria-hidden="true">
                         <GlassRow count={n} />
