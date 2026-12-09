@@ -26,11 +26,11 @@ export function ChiyaNote({ cups, amount, method }: { cups: number; amount: stri
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `Chiya note for BECE Vault (${amount})`,
+          _subject: `Chiya note for BECE Vault: ${cups} ${cups === 1 ? 'cup' : 'cups'} of chiya`,
           name: anonymous || !name.trim() ? 'Anonymous' : name.trim().slice(0, 80),
           message: message.trim().slice(0, 2000),
-          amount,
           cups: `${cups} ${cups === 1 ? 'cup' : 'cups'} of chiya`,
+          amount,
           paid_with: method,
           _gotcha: trap,
         }),
@@ -52,7 +52,7 @@ export function ChiyaNote({ cups, amount, method }: { cups: number; amount: stri
   return (
     <form className="chiya-note" onSubmit={(e) => void submit(e)}>
       <label className="chiya-note-label" htmlFor="chiya-note-message">Leave a note for the BECE Vault team <small>(optional)</small></label>
-      <p className="chiya-note-amount">Sent with your <strong>{amount}</strong> chiya · {cups} {cups === 1 ? 'cup' : 'cups'} via {method}</p>
+      <p className="chiya-note-amount">Sent with your <strong>{cups} {cups === 1 ? 'cup' : 'cups'} of chiya ☕</strong> <small>({amount} via {method})</small></p>
       <textarea
         id="chiya-note-message"
         value={message}
