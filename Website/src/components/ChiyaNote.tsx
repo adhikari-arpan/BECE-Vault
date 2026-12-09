@@ -29,7 +29,9 @@ export function ChiyaNote({ cups, amount, method }: { cups: number; amount: stri
           _subject: `Chiya note for BECE Vault (${amount})`,
           name: anonymous || !name.trim() ? 'Anonymous' : name.trim().slice(0, 80),
           message: message.trim().slice(0, 2000),
-          chiya: `${cups} ${cups === 1 ? 'cup' : 'cups'} · ${amount} · ${method}`,
+          amount,
+          cups: `${cups} ${cups === 1 ? 'cup' : 'cups'} of chiya`,
+          paid_with: method,
           _gotcha: trap,
         }),
       });
@@ -50,6 +52,7 @@ export function ChiyaNote({ cups, amount, method }: { cups: number; amount: stri
   return (
     <form className="chiya-note" onSubmit={(e) => void submit(e)}>
       <label className="chiya-note-label" htmlFor="chiya-note-message">Leave a note for the BECE Vault team <small>(optional)</small></label>
+      <p className="chiya-note-amount">Sent with your <strong>{amount}</strong> chiya · {cups} {cups === 1 ? 'cup' : 'cups'} via {method}</p>
       <textarea
         id="chiya-note-message"
         value={message}
