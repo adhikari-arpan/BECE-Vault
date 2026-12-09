@@ -150,6 +150,7 @@ export function TipJar() {
               {step === 'thanks' && <Logo className="tip-glyph-logo" />}
             </span>
             <button className="tip-close" onClick={closeTipJar} aria-label="Close"><X size={18} /></button>
+            {step === 'thanks' && <span className="tip-thanks-brand"><Logo /> <span className="brand-name">BECE Vault</span></span>}
 
             {/* The box glides to each step's height (and each step fades in) instead of jumping. */}
             <div className="tip-body" style={{ height: bodyHeight }}>
