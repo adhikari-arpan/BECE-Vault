@@ -1,88 +1,85 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Send, VenetianMask } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { VenetianMask } from 'lucide-react';
 import { useAccount } from '@/content/account';
 
 /** Formspree form that emails notes from the tip jar to the BECE Vault team. */
 const FORMSPREE_URL = 'https://formspree.io/f/xvkrzglv';
 
+export type ChiyaNoteState = ReturnType<typeof useChiyaNote>;
+
 /**
- * "Leave a note for the BECE Vault team": shown after someone sends chiya. The note can carry
- * their name or stay anonymous; it's sent with the amount and payment method they picked.
+ * The note that goes with a chiya: written on the payment (QR) step and sent when they press
+ * "Done, chiya sent!". With no message typed, a short "Sent 3 chiyas." is sent instead, so every
+ * chiya reaches the team. It can carry their name or stay anonymous.
  */
-export function ChiyaNote({ cups, amount, method }: { cups: number; amount: string; method: string }) {
+export function useChiyaNote() {
   const { profile, user } = useAccount();
   const [message, setMessage] = useState('');
   const [anonymous, setAnonymous] = useState(false);
   const [name, setName] = useState(() => profile?.name || user?.name || '');
   const [trap, setTrap] = useState(''); // filled only by bots
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
   // Signed in: "Sent by" shows their name, also when the account finishes loading after this opened.
   const accountName = profile?.name || user?.name || '';
   useEffect(() => {
     if (accountName) setName((n) => n || accountName);
   }, [accountName]);
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
-    setState('sending');
+  const send = async (cups: number, amount: string, method: string) => {
+    const typed = message.trim();
+    const chiyas = `${cups} ${cups === 1 ? 'chiya' : 'chiyas'}`;
+    setStatus('sending');
     try {
       const res = await fetch(FORMSPREE_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `Chiya note for BECE Vault: ${cups} ${cups === 1 ? 'cup' : 'cups'} of chiya`,
+          _subject: `${typed ? 'Chiya note' : 'Chiya'} for BECE Vault: ${chiyas}`,
           name: anonymous || !name.trim() ? 'Anonymous' : name.trim().slice(0, 80),
-          message: message.trim().slice(0, 2000),
+          message: typed ? typed.slice(0, 2000) : `Sent ${chiyas}.`,
           cups: `${cups} ${cups === 1 ? 'cup' : 'cups'} of chiya`,
           amount,
           paid_with: method,
           _gotcha: trap,
         }),
       });
-      setState(res.ok ? 'sent' : 'error');
+      setStatus(res.ok ? 'sent' : 'error');
+      if (res.ok) setMessage(''); // ready for the next chiya
     } catch {
-      setState('error');
+      setStatus('error');
     }
   };
 
-  if (state === 'sent') {
-    return (
-      <p className="chiya-note-sent" role="status">
-        <Check size={16} /> Your note reached the BECE Vault team. Thank you{!anonymous && name.trim() ? `, ${name.trim().split(' ')[0]}` : ''}!
-      </p>
-    );
-  }
+  return { message, setMessage, anonymous, setAnonymous, name, setName, trap, setTrap, status, typed: message.trim() !== '', send };
+}
 
+/** The note on the QR step, written like a short message: who it's to, the message, who it's from. */
+export function ChiyaNoteFields({ note, cups }: { note: ChiyaNoteState; cups: number }) {
   return (
-    <form className="chiya-note" onSubmit={(e) => void submit(e)} aria-label="Leave a note for the BECE Vault team">
-      {/* Reads like a short letter: who it's to, the message, then who it's from. */}
-      <p className="chiya-note-to">To the <strong>BECE Vault</strong> team, with <strong>{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</strong></p>
+    <div className="chiya-note" aria-label="Note for the BECE Vault team">
+      <p className="chiya-note-to">To the <strong>BECE Vault</strong> team, with <strong>{cups} {cups === 1 ? 'cup' : 'cups'} of chiya</strong> <small>(optional)</small></p>
       <textarea
         id="chiya-note-message"
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
+        value={note.message}
+        onChange={(e) => note.setMessage(e.target.value)}
         maxLength={2000}
-        rows={3}
+        rows={2}
         placeholder="Write a little note… what helped, a hello, or what we should add next."
         aria-label="Your note"
       />
       <div className="chiya-note-foot">
         <span className="chiya-note-from">
           <span className="chiya-note-from-label">Sent by</span>
-          {anonymous
+          {note.anonymous
             ? <span className="chiya-note-anon-name">Anonymous</span>
-            : <input className="chiya-note-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="your name" autoComplete="name" aria-label="Your name" />}
-          <button type="button" className={`chiya-note-anon ${anonymous ? 'is-on' : ''}`} aria-pressed={anonymous} onClick={() => setAnonymous((a) => !a)} title="Send without your name">
+            : <input className="chiya-note-name" value={note.name} onChange={(e) => note.setName(e.target.value)} maxLength={80} placeholder="your name" autoComplete="name" aria-label="Your name" />}
+          <button type="button" className={`chiya-note-anon ${note.anonymous ? 'is-on' : ''}`} aria-pressed={note.anonymous} onClick={() => note.setAnonymous(!note.anonymous)} title="Send without your name">
             <VenetianMask size={13} /> Anonymous
           </button>
         </span>
-        <button type="submit" className="chiya-note-send" disabled={!message.trim() || state === 'sending'} aria-label="Send note" title="Send note">
-          {state === 'sending' ? 'Sending…' : <><Send size={15} /> Send</>}
-        </button>
       </div>
-      <input className="chiya-note-trap" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} aria-hidden="true" name="_gotcha" />
-      {state === 'error' && <p className="chiya-note-error" role="alert">Couldn’t send your note. Please try again.</p>}
-    </form>
+      <input className="chiya-note-trap" tabIndex={-1} autoComplete="off" value={note.trap} onChange={(e) => note.setTrap(e.target.value)} aria-hidden="true" name="_gotcha" />
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Coffee, Copy, Download, Heart, Minus, Plus, RefreshCw, Server, Unlock, Wrench, X } from 'lucide-react';
 import { ChiyaGlass, ChiyaSipper } from '@/components/ChiyaSipper';
 import { Logo } from '@/components/Logo';
-import { ChiyaNote } from '@/components/ChiyaNote';
+import { ChiyaNoteFields, useChiyaNote } from '@/components/ChiyaNote';
 import { navigate } from '@/content/router';
 import {
   CUP_FEATURED, CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
@@ -78,6 +78,7 @@ type Step = 'choose' | 'pay' | 'thanks';
 export function TipJar() {
   const { open, nudge } = useTipJar();
   const [step, setStep] = useState<Step>('choose');
+  const note = useChiyaNote();
   const [cups, setCups] = useState(CUP_FEATURED);
   const [copied, setCopied] = useState<string | null>(null);
   const [methodId, setMethodId] = useState<PaymentMethodId>('esewa');
@@ -143,14 +144,15 @@ export function TipJar() {
 
       {open && (
         <div className="tip-backdrop" onMouseDown={(e) => e.target === e.currentTarget && closeTipJar()}>
-          <div className="tip-dialog" role="dialog" aria-modal="true" aria-labelledby="tip-title" tabIndex={-1} ref={dialogRef}>
+          <div className={`tip-dialog ${step === 'choose' ? 'has-brand' : ''}`} role="dialog" aria-modal="true" aria-labelledby="tip-title" tabIndex={-1} ref={dialogRef}>
             {/* Faint background art: the chiya cup bottom-right, and on the thank-you step the BECE Vault logo top-left. */}
             <span className="tip-glyph" aria-hidden="true">
               <ChiyaCup size={480} />
               {step === 'thanks' && <Logo className="tip-glyph-logo" />}
             </span>
             <button className="tip-close" onClick={closeTipJar} aria-label="Close"><X size={18} /></button>
-            {step === 'thanks' && <span className="tip-thanks-brand"><Logo /> <span className="brand-name">BECE Vault</span></span>}
+            {/* BECE Vault logo and name, top-left: on the first step and the thank-you step. */}
+            {(step === 'choose' || step === 'thanks') && <span className="tip-thanks-brand"><Logo /> <span className="brand-name">BECE Vault</span></span>}
 
             {/* The box glides to each step's height (and each step fades in) instead of jumping. */}
             <div className="tip-body" style={{ height: bodyHeight }}>
@@ -263,9 +265,12 @@ export function TipJar() {
                   ))}
                 </div>
 
+                <ChiyaNoteFields note={note} cups={cups} />
+
                 <div className="tip-nav">
                   <button className="tip-back" onClick={() => setStep('choose')}><ArrowLeft size={15} /> Change cups</button>
-                  <button className="tip-primary" onClick={() => setStep('thanks')}><Check size={17} /> Done, chiya sent!</button>
+                  {/* Sends the note (or "Sent 3 chiyas." when none was written) to the team. */}
+                  <button className="tip-primary" onClick={() => { void note.send(cups, formatRs(total), method.label); setStep('thanks'); }}><Check size={17} /> Done, chiya sent!</button>
                 </div>
               </>
             )}
@@ -278,7 +283,7 @@ export function TipJar() {
                   growing for every Computer Engineering student. Happy studying!
                 </p>
                 <ChiyaSipper cups={cups} />
-                <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
+                {note.status === 'sent' && <p className="chiya-note-sent" role="status"><Check size={16} /> Your chiya note reached the BECE Vault team.</p>}
                 <div className="tip-thanks-actions">
                   <button className="tip-secondary" onClick={() => setStep('choose')}><Coffee size={16} /> Send more Chiya</button>
                   <button className="tip-secondary" onClick={() => { closeTipJar(); navigate('/'); }}><Heart size={16} /> Back to home</button>

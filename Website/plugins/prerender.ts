@@ -44,6 +44,10 @@ interface AppData {
   subjectNotesTitle: (name: string, semester: string) => string;
   subjectNotesDescription: (name: string, code: string, semester: string, units?: readonly (readonly [string, number?])[], fallback?: string) => string;
   subjectPapersTitle: (name: string, semester: string) => string;
+  semesterNotesTitle: (semester: string) => string;
+  semesterPapersTitle: (semester: string) => string;
+  semesterSyllabusTitle: (semester: string) => string;
+  STATIC_TITLES: Record<string, string>;
   subjectPapersDescription: (name: string, semester: string, count: number) => string;
 }
 
@@ -64,7 +68,7 @@ async function loadNotes(root: string, repoRoot: string): Promise<AppData> {
         "export { PU_FAQS, PU_GUIDE_TITLE, PU_GUIDE_DESCRIPTION, PU_GUIDE_PATH } from './content/puGuide';",
         "export { SITE_FAQS } from './content/siteFaq';",
         "export { pastQuestionFolders, pastSubjectPath } from './content/notes';",
-        "export { SITE_SEO_TITLE, subjectNotesTitle, subjectNotesDescription, subjectPapersTitle, subjectPapersDescription } from './content/seo';",
+        "export { SITE_SEO_TITLE, STATIC_TITLES, semesterNotesTitle, semesterPapersTitle, semesterSyllabusTitle, subjectNotesTitle, subjectNotesDescription, subjectPapersTitle, subjectPapersDescription } from './content/seo';",
       ].join('\n'),
       resolveDir: src,
       loader: 'ts',
@@ -143,9 +147,27 @@ interface Page {
   lastmod?: string | null;
 }
 
+/**
+ * index.html's site-wide structured data ends with the home page's own CollectionPage. Every other
+ * page keeps the site, organisation and author nodes but not that one, or Google reads each page as
+ * the home page's collection (pages add their own BreadcrumbList / Course / CollectionPage instead).
+ */
+function withoutHomeCollection(html: string, opts: PrerenderOptions): string {
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (all, open: string, json: string, close: string) => {
+    try {
+      const data = JSON.parse(json) as { '@graph'?: { '@type'?: string; url?: string }[] };
+      if (!data['@graph']) return all;
+      data['@graph'] = data['@graph'].filter((n) => !(n['@type'] === 'CollectionPage' && n.url === `${opts.siteUrl}/`));
+      return `${open}${JSON.stringify(data)}${close}`;
+    } catch {
+      return all;
+    }
+  });
+}
+
 function renderPage(template: string, page: Page, opts: PrerenderOptions): string {
   const url = `${opts.siteUrl}${page.route === '/' ? '/' : page.route}`;
-  let html = template
+  let html = withoutHomeCollection(template, opts)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(page.title)}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(page.description)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
@@ -195,7 +217,7 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
   for (const sem of semesters) {
     const courses = sem.subjects.filter((s) => s.kind === 'course');
     const semRoute = `/${sem.slug}`;
-    const semTitle = `${semFull(sem)} Notes — Pokhara University BE Computer Engineering | ${opts.siteName}`;
+    const semTitle = data.semesterNotesTitle(semFull(sem));
     const semDesc = clip(`${semFull(sem)} notes for Pokhara University BE Computer Engineering (BECE): ${courses.map((c) => c.name).join(', ')}. Free lecture notes, past questions and syllabus.`);
     const rows = sem.subjects.map((s) => s.electiveSlot
       // Elective slots point to the Electives collection, where their notes are.
@@ -226,7 +248,8 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
         route,
         title,
         description: desc,
-        index: sub.files.length > 0,
+        // A semester's "Syllabus" item only lists the syllabus PDFs: /syllabus/semester-N is the page for that.
+        index: sub.files.length > 0 && sub.kind !== 'syllabus',
         lastmod: newest(sub.files),
         body: `<main><h1>${esc(sub.name)}${isCourse ? ` (${esc(sub.code)})` : ''} — ${esc(semFull(sem))} notes, Pokhara University BECE</h1>`
           + `${sub.description ? `<p>${esc(sub.description)}</p>` : ''}`
@@ -285,7 +308,7 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
     }
     pages.push({
       route,
-      title: `${semFull(sem)} Past Questions — Pokhara University BECE | ${opts.siteName}`,
+      title: data.semesterPapersTitle(semFull(sem)),
       description: desc,
       index: files.length > 0,
       lastmod: newest(files),
@@ -309,27 +332,27 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
     ['/privacy', 'Privacy Policy', `Privacy policy of ${opts.siteName}: what information is collected, cookies, analytics and advertising.`],
   ];
   for (const [route, name, desc] of statics) {
-    pages.push({ route, title: `${name} | ${opts.siteName}`, description: clip(desc), body: `<main><h1>${esc(name)}</h1><p>${esc(desc)}</p>${nav}</main>` });
+    pages.push({ route, title: data.STATIC_TITLES[route.slice(1)] ?? `${name} | ${opts.siteName}`, description: clip(desc), body: `<main><h1>${esc(name)}</h1><p>${esc(desc)}</p>${nav}</main>` });
   }
 
   // /analytics: live numbers, unlisted. Prerendered so the address loads, but noindex and not in the sitemap.
   pages.push({
     route: '/analytics',
-    title: `Site Analytics | ${opts.siteName}`,
+    title: data.STATIC_TITLES.analytics,
     description: `Live visit numbers for ${opts.siteName}.`,
     index: false,
     body: `<main><h1>Site analytics</h1><p>Loading live visit numbers…</p></main>`,
   });
   pages.push({
     route: '/account',
-    title: `Your Account | ${opts.siteName}`,
+    title: data.STATIC_TITLES.account,
     description: `Optional sign-in for ${opts.siteName}: save your subjects. Every note stays free without an account.`,
     index: false,
     body: `<main><h1>Your account</h1><p>Checking your sign-in…</p></main>`,
   });
   pages.push({
     route: '/sponsor',
-    title: `Sponsor ${opts.siteName}`,
+    title: data.STATIC_TITLES.sponsor,
     description: `Sponsorship spots and tiers on ${opts.siteName}, the notes library for Pokhara University BE Computer Engineering students.`,
     index: false,
     body: `<main><h1>Sponsor ${opts.siteName}</h1><p>Reach Pokhara University engineering students where they study.</p></main>`,
@@ -342,7 +365,7 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
   }).join('');
   pages.push({
     route: data.PU_GUIDE_PATH,
-    title: `${data.PU_GUIDE_TITLE} | ${opts.siteName}`,
+    title: data.STATIC_TITLES['pu-grading-system'],
     description: clip(data.PU_GUIDE_DESCRIPTION),
     body: `<main><h1>${esc(data.PU_GUIDE_TITLE)}</h1><p>${esc(data.PU_GUIDE_DESCRIPTION)}</p>`
       + `<h2>Internal and external evaluation</h2><p>Final score = 0.50 × internal marks + 0.50 × external (semester-end) marks. Undergraduates must score at least 45% in the internal evaluation and 45% in the external exam separately; failing the internal evaluation makes a student "Not Qualified" for the semester-end exam.</p>`
@@ -363,7 +386,7 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
   const syllabusDesc = clip(`Pokhara University BE Computer Engineering syllabus: all 8 semesters, ${totalCredits} credits, with course codes, credit hours, lecture/tutorial/practical hours and course summaries.`);
   pages.push({
     route: '/syllabus',
-    title: `BE Computer Engineering Syllabus — Pokhara University | ${opts.siteName}`,
+    title: data.STATIC_TITLES.syllabus,
     description: syllabusDesc,
     body: `<main><h1>Pokhara University BE Computer Engineering syllabus</h1><p>${esc(syllabusDesc)}</p>`
       + data.semesters2025.map((s) => `<h2><a href="/syllabus/semester-${s.id}">${esc(s.label)}</a></h2><ul>${s.courses.map((c) => `<li>${esc(c.code.startsWith('ELEC') ? '' : `${c.code} `)}${esc(c.name)} (${c.credits} credits)</li>`).join('')}</ul>`).join('')
@@ -375,7 +398,7 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
     const desc = clip(`${s.label} syllabus, Pokhara University BE Computer Engineering: ${s.courses.map((c) => c.name).join(', ')}.`);
     pages.push({
       route,
-      title: `${s.label} Syllabus — PU BE Computer Engineering | ${opts.siteName}`,
+      title: data.semesterSyllabusTitle(s.label),
       description: desc,
       body: `<main><h1>${esc(s.label)} syllabus — Pokhara University BE Computer Engineering</h1><p>${esc(desc)}</p>`
         + `<table><tr><th>Code</th><th>Course</th><th>Credits</th><th>L / T / P hours</th><th>About</th></tr>${courseRows(s)}</table>`

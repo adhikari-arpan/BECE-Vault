@@ -369,6 +369,15 @@ function SubjectOverview({ semester, homeSemester, subject, pastPapers }: { seme
           </div>
         </header>
         {subject.description && <p className="ov-desc">{subject.description}</p>}
+        {/* The facts at a glance: also gives every subject page its own text for search engines. */}
+        {subject.kind === 'course' && (
+          <p className="ov-summary">
+            {subject.name}{subject.code && !/^ELEC\b/.test(subject.code) ? ` (${subject.code})` : ''} is {subject.credits !== null ? `a ${subject.credits}-credit` : 'a'} {homeSemester.label} course
+            in Pokhara University’s BE Computer Engineering. Here you’ll find {plural(subject.files.length, 'note file')}
+            {subject.units?.length ? `, organised by its ${subject.units.length} syllabus units` : ''}
+            {pastPapers ? `, plus ${plural(pastPapers.papers, 'past exam paper')} to practise with` : ''}. Read them online or download them free.
+          </p>
+        )}
         <div className="ov-layout">
         <nav className="ov-chips" aria-label="In this subject">
           {syllabus[0] && <Link to={subjectPath(semester, subject, syllabus[0])} className="ov-chip ov-chip-syllabus"><ScrollText size={14} /> Syllabus</Link>}
