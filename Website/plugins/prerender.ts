@@ -143,9 +143,27 @@ interface Page {
   lastmod?: string | null;
 }
 
+/**
+ * index.html's site-wide structured data ends with the home page's own CollectionPage. Every other
+ * page keeps the site, organisation and author nodes but not that one, or Google reads each page as
+ * the home page's collection (pages add their own BreadcrumbList / Course / CollectionPage instead).
+ */
+function withoutHomeCollection(html: string, opts: PrerenderOptions): string {
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (all, open: string, json: string, close: string) => {
+    try {
+      const data = JSON.parse(json) as { '@graph'?: { '@type'?: string; url?: string }[] };
+      if (!data['@graph']) return all;
+      data['@graph'] = data['@graph'].filter((n) => !(n['@type'] === 'CollectionPage' && n.url === `${opts.siteUrl}/`));
+      return `${open}${JSON.stringify(data)}${close}`;
+    } catch {
+      return all;
+    }
+  });
+}
+
 function renderPage(template: string, page: Page, opts: PrerenderOptions): string {
   const url = `${opts.siteUrl}${page.route === '/' ? '/' : page.route}`;
-  let html = template
+  let html = withoutHomeCollection(template, opts)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(page.title)}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(page.description)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
