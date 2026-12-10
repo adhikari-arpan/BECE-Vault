@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Coffee, Copy, Download, Heart, Minus, Plus, RefreshCw, Server, Unlock, Wrench, X } from 'lucide-react';
 import { ChiyaGlass, ChiyaSipper } from '@/components/ChiyaSipper';
 import { Logo } from '@/components/Logo';
-import { ChiyaNote } from '@/components/ChiyaNote';
+import { ChiyaNoteFields, useChiyaNote } from '@/components/ChiyaNote';
 import { navigate } from '@/content/router';
 import {
   CUP_FEATURED, CUP_PRESETS, CUP_PRICE, MAX_CUPS, PAYEE_NAME, PAYMENT_METHODS, type PaymentMethodId,
@@ -78,6 +78,7 @@ type Step = 'choose' | 'pay' | 'thanks';
 export function TipJar() {
   const { open, nudge } = useTipJar();
   const [step, setStep] = useState<Step>('choose');
+  const note = useChiyaNote();
   const [cups, setCups] = useState(CUP_FEATURED);
   const [copied, setCopied] = useState<string | null>(null);
   const [methodId, setMethodId] = useState<PaymentMethodId>('esewa');
@@ -263,9 +264,12 @@ export function TipJar() {
                   ))}
                 </div>
 
+                <ChiyaNoteFields note={note} cups={cups} />
+
                 <div className="tip-nav">
                   <button className="tip-back" onClick={() => setStep('choose')}><ArrowLeft size={15} /> Change cups</button>
-                  <button className="tip-primary" onClick={() => setStep('thanks')}><Check size={17} /> Done, chiya sent!</button>
+                  {/* Sends the note (or "Sent 3 chiyas." when none was written) to the team. */}
+                  <button className="tip-primary" onClick={() => { void note.send(cups, formatRs(total), method.label); setStep('thanks'); }}><Check size={17} /> Done, chiya sent!</button>
                 </div>
               </>
             )}
@@ -278,7 +282,7 @@ export function TipJar() {
                   growing for every Computer Engineering student. Happy studying!
                 </p>
                 <ChiyaSipper cups={cups} />
-                <ChiyaNote cups={cups} amount={formatRs(total)} method={method.label} />
+                {note.status === 'sent' && <p className="chiya-note-sent" role="status"><Check size={16} /> Your chiya note reached the BECE Vault team.</p>}
                 <div className="tip-thanks-actions">
                   <button className="tip-secondary" onClick={() => setStep('choose')}><Coffee size={16} /> Send more Chiya</button>
                   <button className="tip-secondary" onClick={() => { closeTipJar(); navigate('/'); }}><Heart size={16} /> Back to home</button>
