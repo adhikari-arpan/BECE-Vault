@@ -1,7 +1,7 @@
 /**
- * Questions students (and AI assistants answering them) ask about finding PU BE Computer notes.
- * Shown on the home page and published as FAQPage structured data and in llms-full.txt, so search
- * engines and assistants can answer them with BECE Vault as the source.
+ * Questions students actually have while using the site (batch order, past papers, CGPA, sharing
+ * papers, accounts). Shown on the home page, and also published as FAQPage structured data and in
+ * llms-full.txt so assistants can answer them; keep every answer true to what the site does.
  */
 
 export const SITE_NAME = 'BECE Vault';
@@ -9,31 +9,35 @@ export const SITE_HOST = 'notes.arpanadhikari7.com.np';
 
 export const SITE_FAQS: { q: string; a: string }[] = [
   {
-    q: 'Where can I find free Pokhara University BE Computer Engineering notes?',
-    a: `BECE Vault (${SITE_HOST}) is a free, semester-wise library of notes for Pokhara University's BE Computer Engineering (BECE) program: lecture notes, handwritten notes, past exam questions, question collections, lab reports and syllabus for all eight semesters and the electives. No login is needed.`,
+    q: 'Do I need an account to read or download notes?',
+    a: 'No. Every note, past paper and syllabus can be read in the browser or downloaded for free without signing in. An account is optional: signing in with Google lets you star subjects and files, see your semester on the home page, mark past papers solved, keep your CGPA and pick up where you left off on any device.',
   },
   {
-    q: 'Is BECE Vault free to use?',
-    a: 'Yes. Every note can be read in the browser or downloaded for free, without an account. The library is maintained by students and supported by optional tips.',
+    q: 'Should I choose "Before 2025 batch" or "2025 batch onwards"?',
+    a: 'Pick the one that matches the year you joined BECE. Pokhara University reordered some subjects across semesters for the 2025 intake, so the same subject can sit in a different semester. Notes, past questions, the syllabus and the CGPA calculator all follow your choice. If you sign in and add your batch, the site picks the right one for you.',
   },
   {
-    q: 'Which semesters and subjects does BECE Vault cover?',
-    a: 'All eight semesters of Pokhara University BE Computer Engineering — from Calculus I, Programming in C and Digital Logic to Machine Learning, Computer Networks and Compiler Design — plus electives such as Big Data, NLP, Cybersecurity and Generative AI.',
+    q: 'How do I find past questions for one subject?',
+    a: `Open Past Questions (${SITE_HOST}/past-questions), choose your semester, then pick the subject. Papers are sorted newest first, and you can filter them by year. Each subject page also links straight to its past papers.`,
   },
   {
-    q: 'Where can I see the Pokhara University BE Computer syllabus?',
-    a: `On ${SITE_HOST}/syllabus, with every semester's course codes, credit hours and weekly lecture, tutorial and practical hours, for both the before-2025 and 2025-onwards batch orders.`,
+    q: 'Can I study from my phone?',
+    a: 'Yes. The site works on any phone browser: notes and past papers open right on the page with zoom and page search, and each file has a download button to keep it for offline study.',
   },
   {
-    q: 'How do I calculate my CGPA at Pokhara University?',
-    a: `Use the free CGPA calculator at ${SITE_HOST}/cgpa-calculator, which already has every subject's credit hours. The rules (50% internal + 50% external, 45% pass marks, A = 4.0 to F = 0.0, SGPA and CGPA formulas) are explained at ${SITE_HOST}/pu-grading-system.`,
+    q: 'How is CGPA calculated at Pokhara University?',
+    a: `Each subject's grade point is multiplied by its credit hours, and the total is divided by the total credits: that gives your SGPA for a semester and your CGPA across semesters. The CGPA calculator (${SITE_HOST}/cgpa-calculator) already knows every subject's credits, and the full grading rules are explained at ${SITE_HOST}/pu-grading-system.`,
   },
   {
-    q: 'Can I contribute notes to BECE Vault?',
-    a: `Yes. Notes, question papers and lab reports can be added through the project's GitHub repository; see ${SITE_HOST}/contributing. Contributors with 10 or more relevant files are credited on the site.`,
+    q: 'Are these official Pokhara University notes?',
+    a: 'No. They are notes, question collections and lab reports shared by students and teachers, plus past exam papers. Always check the official syllabus for your batch, which the site lists unit by unit for every subject.',
   },
   {
-    q: 'Who made BECE Vault?',
-    a: 'BECE Vault was started by Arpan Adhikari, a Computer Engineering student at Nepal College of Information Technology (NCIT), Pokhara University, to keep every BECE note in one free place.',
+    q: 'I have a past paper or notes that are missing. How do I share them?',
+    a: `Send a past paper at ${SITE_HOST}/send-paper: pick the subject, year and term and add the PDF, no GitHub account needed. Notes and lab reports can be added through GitHub (${SITE_HOST}/contributing). Contributors are credited on the site.`,
+  },
+  {
+    q: 'I found a mistake or a broken file. Where do I report it?',
+    a: `Use the feedback form at ${SITE_HOST}/feedback. No email is needed and you can stay anonymous.`,
   },
 ];
