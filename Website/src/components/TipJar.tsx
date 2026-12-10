@@ -144,14 +144,15 @@ export function TipJar() {
 
       {open && (
         <div className="tip-backdrop" onMouseDown={(e) => e.target === e.currentTarget && closeTipJar()}>
-          <div className="tip-dialog" role="dialog" aria-modal="true" aria-labelledby="tip-title" tabIndex={-1} ref={dialogRef}>
+          <div className={`tip-dialog ${step === 'choose' ? 'has-brand' : ''}`} role="dialog" aria-modal="true" aria-labelledby="tip-title" tabIndex={-1} ref={dialogRef}>
             {/* Faint background art: the chiya cup bottom-right, and on the thank-you step the BECE Vault logo top-left. */}
             <span className="tip-glyph" aria-hidden="true">
               <ChiyaCup size={480} />
               {step === 'thanks' && <Logo className="tip-glyph-logo" />}
             </span>
             <button className="tip-close" onClick={closeTipJar} aria-label="Close"><X size={18} /></button>
-            {step === 'thanks' && <span className="tip-thanks-brand"><Logo /> <span className="brand-name">BECE Vault</span></span>}
+            {/* BECE Vault logo and name, top-left: on the first step and the thank-you step. */}
+            {(step === 'choose' || step === 'thanks') && <span className="tip-thanks-brand"><Logo /> <span className="brand-name">BECE Vault</span></span>}
 
             {/* The box glides to each step's height (and each step fades in) instead of jumping. */}
             <div className="tip-body" style={{ height: bodyHeight }}>

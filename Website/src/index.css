@@ -977,6 +977,8 @@ body.tip-jar-open { overflow: hidden; }
 .tip-thanks-brand { position: absolute; top: 19px; left: 20px; display: flex; align-items: center; gap: 7px; }
 .tip-thanks-brand .logo { width: auto; height: 22px; }
 .tip-thanks-brand .brand-name { font-size: 12.5px; letter-spacing: .06em; color: var(--c-5c6b64); }
+/* First step: room for the brand above the chiya heading. */
+.tip-dialog.has-brand { padding-top: 54px; }
 .tip-glyph .tip-glyph-logo { position: absolute; left: -70px; top: -60px; width: 360px; height: auto; opacity: .08; transform: rotate(-10deg); }
 :root[data-theme="dark"] .tip-glyph .tip-glyph-logo { opacity: .1; }
 /* The number of chiyas in the thank-you sentence: just bold, in the site's deep gold. */
