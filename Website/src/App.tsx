@@ -4,8 +4,8 @@ import { HomeView } from '@/components/HomeView';
 import { SemesterView } from '@/components/SemesterView';
 import { Loader } from '@/components/Loader';
 import { semesters2025 } from '@/content/curriculum2025';
-import { PU_GUIDE_DESCRIPTION, PU_GUIDE_TITLE } from '@/content/puGuide';
-import { SITE_SEO_TITLE, subjectNotesDescription, subjectNotesTitle, subjectPapersDescription, subjectPapersTitle } from '@/content/seo';
+import { PU_GUIDE_DESCRIPTION } from '@/content/puGuide';
+import { SITE_SEO_TITLE, STATIC_TITLES, semesterNotesTitle, semesterPapersTitle, semesterSyllabusTitle, subjectNotesDescription, subjectNotesTitle, subjectPapersDescription, subjectPapersTitle } from '@/content/seo';
 import { Footer } from '@/components/Footer';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { ChiyaButton, TipJar } from '@/components/TipJar';
@@ -186,14 +186,14 @@ function App() {
 
   // A title per page, for browser tabs, bookmarks and search results.
   useEffect(() => {
-    const titles: Record<string, string> = { about: 'About', contributors: 'Contributors', contributing: 'Contribute', 'send-paper': 'Send a Past Paper', privacy: 'Privacy Policy', feedback: 'Website Feedback', 'past-questions': 'Past Questions — Pokhara University BE Computer Engineering', 'pokhara-university': 'Pokhara University (PU) — About', 'be-computer-engineering': 'BE Computer Engineering (BECE) at Pokhara University — About', notes: 'Semester-Wise Notes — Pokhara University BE Computer Engineering', 'cgpa-calculator': 'CGPA Calculator — Pokhara University BECE', 'pu-grading-system': PU_GUIDE_TITLE, syllabus: 'BE Computer Engineering Syllabus — Pokhara University', analytics: 'Site Analytics', sponsor: 'Sponsor BECE Vault', account: 'Your Account' };
+    // The same titles the prerendered pages have (seo.ts), kept to about 60 characters.
     document.title = page === 'home' ? SITE_TITLE
-      : staticPage ? `${titles[staticPage]} | BECE Vault`
-      : syllabusSemester ? `${syllabusSemester.label} Syllabus — PU BE Computer Engineering | BECE Vault`
+      : staticPage ? STATIC_TITLES[staticPage]
+      : syllabusSemester ? semesterSyllabusTitle(syllabusSemester.label)
       : pastQuestions && pastSubject ? subjectPapersTitle(pastSubject.name, semShort(pastQuestions.semester))
-      : pastQuestions ? `${semFull(pastQuestions.semester)} Past Questions — Pokhara University BECE | BECE Vault`
+      : pastQuestions ? semesterPapersTitle(semFull(pastQuestions.semester))
       : subject && semester ? subjectNotesTitle(subject.name, semShort(semester))
-      : semester ? `${semFull(semester)} Notes — Pokhara University BE Computer Engineering | BECE Vault`
+      : semester ? semesterNotesTitle(semFull(semester))
       : 'Page not found | BECE Vault';
   }, [page, staticPage, semester, subject, syllabusSemester, pastQuestions, pastSubject]);
 
