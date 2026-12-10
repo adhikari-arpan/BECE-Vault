@@ -244,7 +244,8 @@ function buildPages(data: AppData, opts: PrerenderOptions): Page[] {
         route,
         title,
         description: desc,
-        index: sub.files.length > 0,
+        // A semester's "Syllabus" item only lists the syllabus PDFs: /syllabus/semester-N is the page for that.
+        index: sub.files.length > 0 && sub.kind !== 'syllabus',
         lastmod: newest(sub.files),
         body: `<main><h1>${esc(sub.name)}${isCourse ? ` (${esc(sub.code)})` : ''} — ${esc(semFull(sem))} notes, Pokhara University BECE</h1>`
           + `${sub.description ? `<p>${esc(sub.description)}</p>` : ''}`

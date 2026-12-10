@@ -179,7 +179,9 @@ function App() {
     const url = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
-    document.querySelector('meta[name="robots"]')?.setAttribute('content', page === 'not-found' ? 'noindex, follow' : page === 'analytics' || page === 'sponsor' || page === 'account' ? 'noindex, nofollow' : 'index, follow');
+    // A semester's "Syllabus" item just lists PDFs; /syllabus/semester-N is the indexed syllabus page.
+    const thin = page === 'not-found' || (page === 'subject' && subject?.kind === 'syllabus');
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', thin ? 'noindex, follow' : page === 'analytics' || page === 'sponsor' || page === 'account' ? 'noindex, nofollow' : 'index, follow');
   }, [pathname, page]);
 
   // A title per page, for browser tabs, bookmarks and search results.
