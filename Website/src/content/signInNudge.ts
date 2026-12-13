@@ -6,18 +6,18 @@ import { getAccount } from '@/content/account';
  * A small "sign in" note (SignInNudge.tsx) for people who aren't signed in. It appears:
  * - after they've opened a few files ("Sign in to save your progress"), or
  * - now and then on its own, pointing at one account feature, chosen at random.
- * Never more than once a visit, at least three days apart, and closing it hides it for two weeks.
+ * Never more than once a visit, at least a day apart, and closing it hides it for three days.
  */
 const COUNT_KEY = 'bece-notes:files-opened';
 const DISMISSED_KEY = 'bece-notes:signin-nudge-dismissed';
 const LAST_SHOWN_KEY = 'bece-notes:signin-nudge-shown';
 const SHOWN_THIS_VISIT_KEY = 'bece-notes:signin-nudge-visit';
-const SHOW_AFTER = 3;
+const SHOW_AFTER = 2;
 const DAY = 24 * 60 * 60 * 1000;
-const SNOOZE_MS = 14 * DAY;
-const GAP_MS = 3 * DAY;
+const SNOOZE_MS = 3 * DAY;
+const GAP_MS = 1 * DAY;
 /** The chance that a visit gets the random note at all. */
-const RANDOM_CHANCE = 0.35;
+const RANDOM_CHANCE = 0.7;
 
 export type NudgeKind = 'progress' | 'subjects' | 'semester' | 'solved' | 'cgpa' | 'recent';
 export const NUDGE_TEXT: Record<NudgeKind, { title: string; text: string }> = {
@@ -55,19 +55,19 @@ export function noteFileOpened() {
 }
 
 let scheduled = false;
-/** Once per page load: on some visits, after a minute or two, shows a note about one random feature. */
+/** Once per page load: on most visits, after 30–75 seconds, shows a note about one random feature. */
 export function scheduleRandomNudge() {
   if (scheduled || typeof window === 'undefined') return;
   scheduled = true;
   if (Math.random() >= RANDOM_CHANCE) return;
-  const delay = 60_000 + Math.random() * 90_000;
+  const delay = 30_000 + Math.random() * 45_000;
   window.setTimeout(() => {
     // Only while they're looking at the page, so it isn't missed in a background tab.
     if (document.visibilityState === 'visible' && allowed()) show(RANDOM_KINDS[Math.floor(Math.random() * RANDOM_KINDS.length)]);
   }, delay);
 }
 
-/** Hides the note (for two weeks when `snooze`, e.g. the ✕; just now when they press Sign in). */
+/** Hides the note (for three days when `snooze`, e.g. the ✕; just now when they press Sign in). */
 export function hideSignInNudge(snooze: boolean) {
   if (snooze) deviceStore.set(DISMISSED_KEY, String(Date.now()));
   current = null;
