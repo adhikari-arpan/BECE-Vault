@@ -122,7 +122,7 @@
   .cgpa-meter-labels { display: none; }
   .cgpa-stats, .cgpa-sgpa-list, .cgpa-warning, .cgpa-summary-label, .cgpa-summary-glyph { display: none; }
   .cgpa-reset { padding: 5px 10px; }
-  .cgpa-batch-row .cgpa-intro-actions { margin-left: 0; }
+  .structure-bar .cgpa-intro-actions { margin-left: 0; }
   .cgpa-storage p { left: 0; right: auto; }
 }
 @media (max-width: 560px) {
@@ -184,7 +184,7 @@
 .cgpa-batch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 /* The batch, the how-to line and the report/saving buttons share one row above the semesters. */
 .cgpa-batch-row .cgpa-lead { flex: 1 1 260px; font-size: 12.5px; color: var(--c-5c6b64); }
-.cgpa-batch-row .cgpa-intro-actions { margin-left: auto; }
+.structure-bar .cgpa-intro-actions { margin-left: auto; }
 .cgpa-batch small { font-weight: 500; color: var(--c-5c6b64); }
 /* "Change it from your profile": only while hovering (or focusing) the batch. */
 .cgpa-batch-profile { position: relative; cursor: default; outline: none; }
@@ -210,3 +210,6 @@
 .cgpa-percent { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 13px; color: rgba(231,240,234,.78); }
 .cgpa-percent strong { font: 700 16px 'DM Sans', sans-serif; color: #fff; }
 .cgpa-percent a { font-size: 12px; color: #f0c34a; text-decoration: underline; text-underline-offset: 3px; }
+
+/* "Saved" is a small chip; the details open on click. */
+.cgpa-intro-actions .cgpa-storage summary { padding: 4px 9px; font-size: 10.5px; }
