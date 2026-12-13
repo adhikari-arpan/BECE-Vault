@@ -1696,3 +1696,9 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .guide-source-figure img { display: block; width: 100%; height: auto; }
 .guide-source-figure figcaption { margin-top: 8px; max-width: 520px; font-size: 12.5px; line-height: 1.5; color: var(--c-5c6b64); }
 .guide-source-figure figcaption a { display: inline-flex; align-items: center; gap: 3px; color: inherit; text-decoration: underline; }
+
+/* Full-size image viewer (ImageLightbox.tsx). */
+.lightbox { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 56px 12px 12px; background: rgba(6,18,15,.86); overflow: auto; animation: signin-fade .18s ease-out; }
+.lightbox img { max-width: min(900px, 100%); width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; cursor: default; }
+.lightbox-close { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
+.lightbox-close:hover { background: rgba(255,255,255,.26); }

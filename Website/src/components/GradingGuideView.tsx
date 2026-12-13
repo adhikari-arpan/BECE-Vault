@@ -4,6 +4,8 @@ import { PageHero } from '@/components/PageHero';
 import { GRADES, PERCENTAGE_SOURCE, cgpaToPercentage, gradeRange } from '@/content/grades';
 import { PU_FAQS, PU_GUIDE_PATH, PU_GUIDE_SOURCE, PU_GUIDE_TITLE } from '@/content/puGuide';
 import { CiteThis } from '@/components/CiteThis';
+import { ImageLightbox } from '@/components/ImageLightbox';
+import { useCallback, useState } from 'react';
 
 /** The CGPAs where PU's percentage table lands on a whole step, shown as the quick reference. */
 const PERCENT_MARKS = [2.0, 2.3, 2.7, 3.0, 3.3, 3.7, 4.0];
@@ -29,6 +31,8 @@ const cgpaPoints = CGPA_EXAMPLE.reduce((s, r) => s + r.credits * r.sgpa, 0);
 const simpleAverage = CGPA_EXAMPLE.reduce((s, r) => s + r.sgpa, 0) / CGPA_EXAMPLE.length;
 
 export function GradingGuideView() {
+  const [tableOpen, setTableOpen] = useState(false);
+  const closeTable = useCallback(() => setTableOpen(false), []);
   return (
     <>
       <section className="semester-page-header content-page-header section-wrap pqi-header">
@@ -171,14 +175,15 @@ export function GradingGuideView() {
               <p>For example: CGPA 3.45 = <b>{cgpaToPercentage(3.45)!.toFixed(2)}%</b>, 3.18 = <b>{cgpaToPercentage(3.18)!.toFixed(2)}%</b>, 2.85 = <b>{cgpaToPercentage(2.85)!.toFixed(2)}%</b>. A CGPA below 2.00 isn’t in the table.</p>
             </div>
             <figure className="guide-source-figure">
-              <a href={PERCENTAGE_SOURCE.image} target="_blank" rel="noreferrer" title="Open the full table">
+              <a href={PERCENTAGE_SOURCE.image} onClick={(e) => { e.preventDefault(); setTableOpen(true); }} title="Open the full table">
                 <img src={PERCENTAGE_SOURCE.image} alt="Pokhara University CGPA to percentage conversion table, from CGPA 2.00 (60%) to 4.00 (90%)" width={720} height={1115} loading="lazy" />
               </a>
               <figcaption>
                 {PERCENTAGE_SOURCE.title}: {PERCENTAGE_SOURCE.note}.{' '}
-                <a href={PERCENTAGE_SOURCE.image} target="_blank" rel="noreferrer">Open the full table <ExternalLink size={12} /></a>
+                <a href={PERCENTAGE_SOURCE.image} onClick={(e) => { e.preventDefault(); setTableOpen(true); }}>Open the full table</a>
               </figcaption>
             </figure>
+            {tableOpen && <ImageLightbox src={PERCENTAGE_SOURCE.image} alt="Pokhara University CGPA to percentage conversion table" onClose={closeTable} />}
             <Link to="/cgpa-calculator" className="guide-cta"><Calculator size={16} /> The CGPA calculator shows your percentage too</Link>
           </div>
 
