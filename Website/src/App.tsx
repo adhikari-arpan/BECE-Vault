@@ -129,9 +129,25 @@ function App() {
     if (first !== 'syllabus') clearStructureOverride();
   }, [first]);
 
-  // Opening another page starts at the top, not mid-scroll (switching files within a subject doesn't).
+  // Opening another page starts at the top, not mid-scroll (switching files within a subject doesn't),
+  // unless the link points at a section (/pu-grading-system#cgpa-to-percentage): then it goes there once
+  // that part of the page has loaded.
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(id);
+      if (target || ++tries > 40) {
+        window.clearInterval(timer);
+        if (target) target.scrollIntoView({ block: 'start' });
+        else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    }, 50);
+    return () => window.clearInterval(timer);
   }, [pathname]);
 
   // Every page opened (home, a semester, a subject, about...) counts as one page visit, also by part of
