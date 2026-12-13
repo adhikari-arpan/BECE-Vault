@@ -1090,6 +1090,8 @@ body:has(.cookie-banner.is-shown) .tip-nudge { bottom: 96px; }
 .guide-muted { font-size: 12.5px; color: var(--c-7d8b84) !important; }
 .guide-row-fail td { color: var(--c-be4a36) !important; }
 .guide-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 16px; border-radius: 99px; background: linear-gradient(135deg, #f0c34a, #e5a927); color: #0b1f1a; font-weight: 700; font-size: 13px; text-decoration: none; }
+/* Wins over the page's link colour (.content-page-section a), which made the text pale on gold. */
+.content-page-section a.guide-cta, .content-page-section a.guide-cta:hover { color: #0b1f1a; text-decoration: none; }
 .guide-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .guide-cards > div { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--c-e3e6de); background: var(--c-fffdf7); }
 .guide-cards span { font: 600 10px 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--c-7d8b84); }
