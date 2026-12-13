@@ -1687,3 +1687,12 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .tip-thanks-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .tip-thanks-actions { margin-top: 4px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--c-e3e6de) 70%, transparent); }
 .tip-thanks-actions .tip-secondary { flex: 1 1 180px; justify-content: center; }
+
+/* PU grading guide: the official CGPA → percentage table (GradingGuideView.tsx). */
+.guide-percent-table th, .guide-percent-table td { white-space: nowrap; }
+.guide-source-figure { margin: 16px 0; }
+.guide-source-figure > a { display: block; max-width: 360px; border-radius: 12px; overflow: hidden; border: 1px solid var(--c-dde3dc); box-shadow: 0 8px 22px rgba(var(--shadow-rgb), .1); transition: transform .15s, box-shadow .15s; }
+.guide-source-figure > a:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(var(--shadow-rgb), .16); }
+.guide-source-figure img { display: block; width: 100%; height: auto; }
+.guide-source-figure figcaption { margin-top: 8px; max-width: 520px; font-size: 12.5px; line-height: 1.5; color: var(--c-5c6b64); }
+.guide-source-figure figcaption a { display: inline-flex; align-items: center; gap: 3px; color: inherit; text-decoration: underline; }
