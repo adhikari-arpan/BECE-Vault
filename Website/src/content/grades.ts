@@ -40,6 +40,15 @@ export const MIN_CGPA = 2.0;
 export const DISTINCTION_CGPA = 3.6;
 export const DEANS_LIST_GPA = 3.7;
 
+/**
+ * The letter grade a CGPA works out to on PU's grade-point scale: the highest grade whose point it
+ * reaches (3.45 → B+, since B+ is 3.3 and A- is 3.7). Rounded to two decimals first, as transcripts are.
+ */
+export function overallGrade(cgpa: number) {
+  const value = Math.round(cgpa * 100) / 100;
+  return GRADES.find((g) => value >= g.point) ?? GRADES[GRADES.length - 1];
+}
+
 /** Σ(credit × grade point) ÷ Σ credits, or null when nothing is graded yet. */
 export function gpa(items: { credits: number; point: number }[]) {
   const credits = items.reduce((sum, i) => sum + i.credits, 0);

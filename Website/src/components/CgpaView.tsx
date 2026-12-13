@@ -5,7 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { CgpaUploadDialog } from '@/components/CgpaUploadDialog';
 import { ElectiveInput } from '@/components/ElectiveInput';
 import { electiveNames } from '@/content/notes';
-import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange } from '@/content/grades';
+import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange, overallGrade } from '@/content/grades';
 import { cleanEntries, computeResults, curriculumFor, emptyEntry, hasEntries, isElectiveSlot, type Entries, type SemesterEntry } from '@/content/cgpa';
 import { setStructure, useStructure, type Structure } from '@/content/structure';
 import {
@@ -149,10 +149,12 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
     setNotice(loadedNotice);
   };
 
-  const standing = cgpa === null ? null
-    : cgpa >= DISTINCTION_CGPA ? { tone: 'great', icon: <Award size={15} />, text: 'Distinction level' }
-    : cgpa >= MIN_CGPA ? { tone: 'ok', icon: <GraduationCap size={15} />, text: `Above the ${MIN_CGPA.toFixed(1)} minimum CGPA` }
-    : { tone: 'low', icon: <TriangleAlert size={15} />, text: `Below the ${MIN_CGPA.toFixed(1)} minimum CGPA` };
+  // The overall letter grade the CGPA works out to (e.g. 3.45 → B+), coloured by how it stands.
+  const grade = cgpa === null ? null : overallGrade(cgpa);
+  const standing = cgpa === null || !grade ? null
+    : { tone: cgpa >= DISTINCTION_CGPA ? 'great' : cgpa >= MIN_CGPA ? 'ok' : 'low',
+        icon: cgpa >= DISTINCTION_CGPA ? <Award size={15} /> : cgpa >= MIN_CGPA ? <GraduationCap size={15} /> : <TriangleAlert size={15} />,
+        text: `Overall grade: ${grade.letter}` };
 
   const hasAnything = isCustom ? hasCustomData(customData) : hasEntries(entries);
 
