@@ -340,7 +340,10 @@ const overviewOrder = (subject: Subject) => {
 };
 
 function SubjectOverview({ semester, homeSemester, subject, pastPapers }: { semester: Semester; homeSemester: Semester; subject: Subject; pastPapers?: PastQuestionFolder }) {
-  const { syllabus, units, general, groups } = groupSubject(subject);
+  const { syllabus, units: allUnits, general, groups } = groupSubject(subject);
+  // Only units that have notes: a list of "No files yet" units looks empty. When no unit has its own
+  // notes, the subject's notes are shown straight away under "Notes".
+  const units = allUnits.filter((u) => u.files.length);
   const fileLink = (f: NoteFile, base = '') => (
     <li key={f.id}>
       <Link to={subjectPath(semester, subject, f)} className="ov-file" title={f.path}>
@@ -374,7 +377,7 @@ function SubjectOverview({ semester, homeSemester, subject, pastPapers }: { seme
           <p className="ov-summary">
             {subject.name}{subject.code && !/^ELEC\b/.test(subject.code) ? ` (${subject.code})` : ''} is {subject.credits !== null ? `a ${subject.credits}-credit` : 'a'} {homeSemester.label} course
             in Pokhara University’s BE Computer Engineering. Here you’ll find {plural(subject.files.length, 'note file')}
-            {subject.units?.length ? `, organised by its ${subject.units.length} syllabus units` : ''}
+            {units.length ? ', sorted by syllabus unit' : ''}
             {pastPapers ? `, plus ${plural(pastPapers.papers, 'past exam paper')} to practise with` : ''}. Read them online or download them free.
           </p>
         )}
@@ -397,19 +400,14 @@ function SubjectOverview({ semester, homeSemester, subject, pastPapers }: { seme
                     <span className="ov-unit-no">{String(n).padStart(2, '0')}</span>
                     <span className="ov-unit-name">{name}</span>
                     {hours ? <small className="ov-unit-hrs">{hours} hrs</small> : null}
-                    {!files.length && <span className="ov-unit-count is-empty">No files yet</span>}
                   </>
                 );
                 return (
                   <li key={n}>
-                    {files.length ? (
-                      <details className="ov-unit" open>
-                        <summary>{head}<ChevronDown size={15} className="ov-chevron" /></summary>
-                        <ul className="ov-files">{files.map((f) => fileLink(f, f.folder.split('/')[0]))}</ul>
-                      </details>
-                    ) : (
-                      <div className="ov-unit ov-unit-empty">{head}</div>
-                    )}
+                    <details className="ov-unit" open>
+                      <summary>{head}<ChevronDown size={15} className="ov-chevron" /></summary>
+                      <ul className="ov-files">{files.map((f) => fileLink(f, f.folder.split('/')[0]))}</ul>
+                    </details>
                   </li>
                 );
               })}
@@ -453,7 +451,7 @@ function ViewerFileList({ subject, active, onOpen, onOverview }: { subject: Subj
   const sections: { key: string; label: string; files: NoteFile[] }[] = [
     { key: 'syllabus', label: 'Syllabus', files: syllabus },
     ...units.filter((u) => u.files.length).map((u) => ({ key: `u${u.n}`, label: `${String(u.n).padStart(2, '0')} · ${u.name}`, files: u.files })),
-    { key: 'notes', label: units.length ? 'Complete and other notes' : 'Notes', files: general },
+    { key: 'notes', label: units.some((u) => u.files.length) ? 'Complete and other notes' : 'Notes', files: general },
     ...groups.map((g) => ({ key: g.kind, label: g.label, files: g.files })),
   ].filter((x) => x.files.length);
   // Keep the open file in view when it changes.
