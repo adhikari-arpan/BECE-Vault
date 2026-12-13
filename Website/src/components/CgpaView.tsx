@@ -205,7 +205,6 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
                 {cgpaToPercentage(cgpa) !== null
                   ? <>Percentage <strong>{cgpaToPercentage(cgpa)!.toFixed(2)}%</strong></>
                   : <>Below 2.00: not in PU’s percentage table</>}
-                <Link to="/pu-grading-system#cgpa-to-percentage">How it’s converted</Link>
               </p>
             )}
 
@@ -426,6 +425,7 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
               <dt>Fail (F)</dt><dd>Counts as 0.0 until retaken; the new grade replaces it</dd>
               <dt>Minimum CGPA</dt><dd>{MIN_CGPA.toFixed(1)} to stay in the program and graduate</dd>
               <dt>Distinction</dt><dd>CGPA {DISTINCTION_CGPA.toFixed(2)}+ · Dean's List {DEANS_LIST_GPA.toFixed(1)}+</dd>
+              <dt>CGPA to %</dt><dd>PU’s official table: 2.00 = 60% up to 4.00 = 90% · <Link to="/pu-grading-system#cgpa-to-percentage">How it’s converted</Link></dd>
             </dl>
             <p className="cgpa-source">
               Source: <a href={GRADING_SOURCE.url} target="_blank" rel="noreferrer">{GRADING_SOURCE.title} <ExternalLink size={12} /></a>
