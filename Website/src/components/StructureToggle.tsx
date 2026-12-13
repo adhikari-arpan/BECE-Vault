@@ -1,8 +1,13 @@
-import { STRUCTURE_LABELS, setStructure, useStructure, type Structure } from '@/content/structure';
+import { STRUCTURE_LABELS, setStructure, useBatchStructure, useStructure, type Structure } from '@/content/structure';
 
-/** "Before 2025 batch | 2025 batch onwards": which curriculum order to show. */
-export function StructureToggle() {
+/**
+ * "Before 2025 batch | 2025 batch onwards": which curriculum order to show. Hidden for a signed-in
+ * student whose batch is set (the site follows the batch), except where `always` is passed (Syllabus).
+ */
+export function StructureToggle({ always = false }: { always?: boolean }) {
   const structure = useStructure();
+  const batchStructure = useBatchStructure();
+  if (batchStructure && !always) return null;
   return (
     <div className="structure-switch">
     <span className="structure-showing" aria-live="polite">

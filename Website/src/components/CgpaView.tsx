@@ -7,7 +7,7 @@ import { ElectiveInput } from '@/components/ElectiveInput';
 import { electiveNames } from '@/content/notes';
 import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange, overallGrade, cgpaToPercentage } from '@/content/grades';
 import { cleanEntries, computeResults, curriculumFor, emptyEntry, hasEntries, isElectiveSlot, type Entries, type SemesterEntry } from '@/content/cgpa';
-import { setStructure, useStructure, type Structure } from '@/content/structure';
+import { useBatchStructure, setStructure, useStructure, type Structure } from '@/content/structure';
 import {
   MODE_LABELS, cleanCustom, parseBatch, termFor, customToCurriculum, emptyCustomSemester, hasCustomData, newCustomCourse, parseCredits,
   type CgpaMode, type CustomData, type CustomSemester,
@@ -64,9 +64,12 @@ export function CgpaView() {
 
 /** "Before 2025 batch | 2025 batch onwards | Custom" — styled like the site's curriculum switch. */
 function ModeToggle({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode) => void }) {
+  // A signed-in student with a batch only gets their batch's subjects and Custom.
+  const batchStructure = useBatchStructure();
+  const modes = (Object.keys(MODE_LABELS) as CgpaMode[]).filter((m) => !batchStructure || m === batchStructure || m === 'custom');
   return (
     <div className="structure-toggle" role="radiogroup" aria-label="Which subjects to use">
-      {(Object.keys(MODE_LABELS) as CgpaMode[]).map((m) => (
+      {modes.map((m) => (
         <button key={m} role="radio" aria-checked={mode === m} onClick={() => onMode(m)}>{MODE_LABELS[m]}</button>
       ))}
     </div>

@@ -20,6 +20,7 @@ import '@/content/members';
 import '@/content/cgpaSync';
 import '@/content/structureFromBatch';
 import { useLocation } from '@/content/router';
+import { clearStructureOverride } from '@/content/structure';
 import { trackPageView } from '@/content/visits';
 import { sectionFor, subjectKey } from '@/content/analytics';
 import { SITE_URL } from '@/content/watermark';
@@ -122,6 +123,11 @@ function App() {
   const requestedFile = params.get('file');
   const initialFile = subject && requestedFile ? subject.files.find((f) => fileKey(subject, f) === requestedFile) : undefined;
   const initialPaper = pastQuestions && requestedFile ? pastQuestions.files.find((f) => pastKey(f) === requestedFile) : undefined;
+
+  // A batch student's look at the other curriculum order on the Syllabus pages ends when they leave them.
+  useEffect(() => {
+    if (first !== 'syllabus') clearStructureOverride();
+  }, [first]);
 
   // Opening another page starts at the top, not mid-scroll (switching files within a subject doesn't).
   useEffect(() => {

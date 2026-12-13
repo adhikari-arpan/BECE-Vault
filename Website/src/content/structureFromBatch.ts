@@ -1,19 +1,19 @@
-import { afterProfileLoaded, afterProfileSaved, type Profile } from '@/content/account';
-import { deviceStore } from '@/content/consent';
-import { setStructure } from '@/content/structure';
+import { getAccount, subscribeAccount } from '@/content/account';
+import { setBatchStructure } from '@/content/structure';
 
 /**
- * A signed-in student's batch picks the curriculum order shown in Notes, Past Questions, Syllabus and
- * the CGPA calculator: before 2025 → "Before 2025 batch", 2025 or later → "2025 batch onwards".
- * Applied once per batch (when it's first seen or changed), so switching by hand afterwards sticks.
+ * A signed-in student's batch decides the curriculum order shown in Notes, Past Questions, semester
+ * pages and the CGPA calculator: before 2025 → "Before 2025 batch", 2025 or later → "2025 batch
+ * onwards". The switch is then hidden (only the Syllabus pages keep it). Signed out, or with no batch
+ * set, the visitor's own choice applies as before.
  */
-const APPLIED_KEY = 'bece-notes:structure-batch';
-
-function apply(profile: Profile) {
-  if (!profile.batch || deviceStore.get(APPLIED_KEY) === String(profile.batch)) return;
-  deviceStore.set(APPLIED_KEY, String(profile.batch));
-  setStructure(profile.batch >= 2025 ? '2025' : 'pre2025');
+function sync() {
+  const { status, profile } = getAccount();
+  const batch = status === 'signed-in' ? profile?.batch : undefined;
+  setBatchStructure(batch ? (batch >= 2025 ? '2025' : 'pre2025') : null);
 }
 
-afterProfileLoaded(apply);
-afterProfileSaved(apply);
+if (typeof window !== 'undefined') {
+  subscribeAccount(sync);
+  sync();
+}
