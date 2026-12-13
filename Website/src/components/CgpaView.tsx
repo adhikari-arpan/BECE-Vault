@@ -244,6 +244,7 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
                 {cgpaToPercentage(cgpa) !== null
                   ? <>Percentage <strong>{cgpaToPercentage(cgpa)!.toFixed(2)}%</strong></>
                   : <>Below 2.00: not in PU’s percentage table</>}
+                <Link to="/pu-grading-system#cgpa-to-percentage" className="cgpa-percent-info" aria-label="How CGPA is converted to a percentage" title="How it’s converted"><Info size={12} /></Link>
               </p>
             )}
 
