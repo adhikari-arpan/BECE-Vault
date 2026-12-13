@@ -215,3 +215,9 @@
 
 /* "Saved" is a small chip; the details open on click. */
 .cgpa-intro-actions .cgpa-storage summary { padding: 4px 9px; font-size: 10.5px; }
+
+/* "How it's converted" in PU grading at a glance: green, so it reads as a link. */
+.cgpa-facts a.cgpa-facts-link { color: #1f8a55; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cgpa-facts a.cgpa-facts-link:hover { color: #176b42; }
+:root[data-theme="dark"] .cgpa-facts a.cgpa-facts-link { color: #6fdca0; }
+:root[data-theme="dark"] .cgpa-facts a.cgpa-facts-link:hover { color: #8de8b6; }
