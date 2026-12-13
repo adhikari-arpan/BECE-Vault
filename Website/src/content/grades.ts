@@ -49,6 +49,42 @@ export function overallGrade(cgpa: number) {
   return GRADES.find((g) => value >= g.point) ?? GRADES[GRADES.length - 1];
 }
 
+/**
+ * Pokhara University's official CGPA → percentage table ("CGPA – Percentage Conversion Table",
+ * approved by the 13th Academic Council meeting, elaborated by the 21st; scan at
+ * /images/pu-cgpa-percentage-table.jpg). It covers CGPA 2.00 (60%) to 4.00 (90% and above). The table
+ * lands on a whole percentage at fixed CGPA marks and fills in between with these steps per 0.01:
+ * +0.17% where marks are 0.06 apart, and the 0.12/0.24/0.36/0.48/0.61/0.73/0.86 pattern where they are
+ * 0.08 apart. Built from that rule; it matches every printed row of the table.
+ */
+export const PERCENTAGE_TABLE: ReadonlyMap<number, number> = (() => {
+  const six = [0, 0.17, 0.34, 0.51, 0.68, 0.85];
+  const eight = [0, 0.12, 0.24, 0.36, 0.48, 0.61, 0.73, 0.86];
+  // [first CGPA (in hundredths), its percentage, step pattern, how many whole percentages]
+  const ranges: [number, number, number[], number][] = [[200, 60, six, 5], [230, 65, eight, 5], [270, 70, six, 10], [330, 80, eight, 5], [370, 85, six, 5]];
+  const table = new Map<number, number>();
+  for (const [from, percent, steps, count] of ranges) {
+    for (let i = 0; i < count; i++) {
+      const start = from + i * steps.length;
+      steps.forEach((step, k) => table.set(start + k, Math.round((percent + i + step) * 100) / 100));
+    }
+  }
+  table.set(400, 90);
+  return table;
+})();
+
+/** The percentage PU gives for a CGPA (rounded to two decimals first), or null below 2.00, where the table starts. */
+export function cgpaToPercentage(cgpa: number): number | null {
+  return PERCENTAGE_TABLE.get(Math.round(cgpa * 100)) ?? null;
+}
+
+/** Where the conversion comes from. */
+export const PERCENTAGE_SOURCE = {
+  title: 'Pokhara University CGPA – Percentage Conversion Table',
+  note: 'Approved by the 13th Academic Council Meeting, elaborated by the 21st Academic Council Meeting',
+  image: '/images/pu-cgpa-percentage-table.jpg',
+};
+
 /** Σ(credit × grade point) ÷ Σ credits, or null when nothing is graded yet. */
 export function gpa(items: { credits: number; point: number }[]) {
   const credits = items.reduce((sum, i) => sum + i.credits, 0);

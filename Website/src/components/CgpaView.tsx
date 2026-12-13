@@ -5,7 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { CgpaUploadDialog } from '@/components/CgpaUploadDialog';
 import { ElectiveInput } from '@/components/ElectiveInput';
 import { electiveNames } from '@/content/notes';
-import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange, overallGrade } from '@/content/grades';
+import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange, overallGrade, cgpaToPercentage } from '@/content/grades';
 import { cleanEntries, computeResults, curriculumFor, emptyEntry, hasEntries, isElectiveSlot, type Entries, type SemesterEntry } from '@/content/cgpa';
 import { setStructure, useStructure, type Structure } from '@/content/structure';
 import {
@@ -244,6 +244,15 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
             {standing
               ? <span className={`cgpa-standing cgpa-standing-${standing.tone}`}>{standing.icon} {standing.text}</span>
               : <span className="cgpa-standing cgpa-standing-none">Pick a grade to start</span>}
+            {/* PU's official CGPA → percentage table (explained, with the scan, on the grading guide). */}
+            {cgpa !== null && (
+              <p className="cgpa-percent">
+                {cgpaToPercentage(cgpa) !== null
+                  ? <>Percentage <strong>{cgpaToPercentage(cgpa)!.toFixed(2)}%</strong></>
+                  : <>Below 2.00: not in PU’s percentage table</>}
+                <Link to="/pu-grading-system#cgpa-to-percentage">How it’s converted</Link>
+              </p>
+            )}
 
             <dl className="cgpa-stats">
               <div><dt>Credits</dt><dd>{earned}<small>/{programCredits}</small></dd></div>

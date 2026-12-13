@@ -202,3 +202,8 @@
 .cgpa-term-note { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 0 4px; font-size: 12.5px; line-height: 1.55; color: var(--c-5c6b64); }
 .cgpa-term-note svg { flex-shrink: 0; margin-top: 3px; color: #b8860b; }
 .cgpa-term-note strong { color: var(--c-0b1f1a); }
+
+/* CGPA as a percentage, under the overall grade (PU's official conversion table). */
+.cgpa-percent { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 13px; color: rgba(231,240,234,.78); }
+.cgpa-percent strong { font: 700 16px 'DM Sans', sans-serif; color: #fff; }
+.cgpa-percent a { font-size: 12px; color: #f0c34a; text-decoration: underline; text-underline-offset: 3px; }
