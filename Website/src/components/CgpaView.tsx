@@ -171,51 +171,6 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
           <ModeToggle mode={mode} onMode={onMode} />
           {isCustom && <span className="structure-note-inline">Add your own subjects, credits and grades.</span>}
         </div>
-        <div className="cgpa-intro">
-          <p className="cgpa-lead">
-            Pick a grade for each subject, or type a semester's <strong>SGPA</strong> directly. Your CGPA updates as you go.
-          </p>
-          <div className="cgpa-intro-actions">
-            <button className="cgpa-action cgpa-action-primary" onClick={downloadReport} disabled={!hasAnything || busy !== null} title={hasAnything ? 'Download your grades and CGPA as a PDF' : 'Enter a grade first'}>
-              {busy === 'download' ? <Loader2 size={14} className="spin" /> : <Download size={14} />} Download PDF
-            </button>
-            <button className="cgpa-action" onClick={() => { setNotice(null); setUploadOpen(true); }} disabled={busy !== null} title="Load a CGPA report PDF downloaded from this page">
-              <FileUp size={14} /> Upload report
-            </button>
-          {accountStatus === 'signed-in' ? (
-            <details className="cgpa-storage">
-              <summary><HardDrive size={13} /> Saved to your account</summary>
-              <p>
-                You're signed in, so your grades are saved to your BECE Vault account and come back on any device where you
-                sign in. Only you can see them. <Link to="/account">Your account</Link>
-              </p>
-            </details>
-          ) : consent === 'accepted' ? (
-            <details className="cgpa-storage">
-              <summary><HardDrive size={13} /> Saved in this browser</summary>
-              <p>
-                Your grades stay here when you come back on the same device and browser. They don't carry over to other
-                browsers or devices, aren't kept in incognito windows, and are erased if you clear browsing data. Nothing is
-                sent to our servers.
-              </p>
-            </details>
-          ) : (
-            <details className="cgpa-storage cgpa-storage-off">
-              <summary><HardDrive size={13} /> Not saved: cookies off</summary>
-              <p>
-                Without cookie consent, your grades last only until you close or reload the site. Download the PDF to keep
-                them, or <button className="cgpa-inline-link" onClick={openCookieSettings}>accept cookies</button> to save
-                them in this browser.
-              </p>
-            </details>
-          )}
-          </div>
-          {notice && (
-            <p className={`cgpa-notice cgpa-notice-${notice.tone}`} role="status">
-              {notice.tone === 'ok' ? <CheckCircle2 size={14} /> : <TriangleAlert size={14} />} {notice.text}
-            </p>
-          )}
-        </div>
       </section>
       {uploadOpen && <CgpaUploadDialog onClose={closeUpload} onLoaded={loadReport} hasExisting={hasAnything} />}
 
@@ -297,6 +252,50 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
                   {batch ? 'Sign in to save your batch' : '+ Sign in to add your batch'}
                 </button>
               </span>
+            )}
+            {/* How to use it, plus the report and saving controls, on the same line as the batch. */}
+            <p className="cgpa-lead">
+            Pick a grade for each subject, or type a semester's <strong>SGPA</strong> directly. Your CGPA updates as you go.
+          </p>
+          <div className="cgpa-intro-actions">
+              <button className="cgpa-action cgpa-action-primary" onClick={downloadReport} disabled={!hasAnything || busy !== null} title={hasAnything ? 'Download your grades and CGPA as a PDF' : 'Enter a grade first'}>
+                {busy === 'download' ? <Loader2 size={14} className="spin" /> : <Download size={14} />} Download PDF
+              </button>
+              <button className="cgpa-action" onClick={() => { setNotice(null); setUploadOpen(true); }} disabled={busy !== null} title="Load a CGPA report PDF downloaded from this page">
+                <FileUp size={14} /> Upload report
+              </button>
+            {accountStatus === 'signed-in' ? (
+              <details className="cgpa-storage">
+                <summary><HardDrive size={13} /> Saved to your account</summary>
+                <p>
+                  You're signed in, so your grades are saved to your BECE Vault account and come back on any device where you
+                  sign in. Only you can see them. <Link to="/account">Your account</Link>
+                </p>
+              </details>
+            ) : consent === 'accepted' ? (
+              <details className="cgpa-storage">
+                <summary><HardDrive size={13} /> Saved in this browser</summary>
+                <p>
+                  Your grades stay here when you come back on the same device and browser. They don't carry over to other
+                  browsers or devices, aren't kept in incognito windows, and are erased if you clear browsing data. Nothing is
+                  sent to our servers.
+                </p>
+              </details>
+            ) : (
+              <details className="cgpa-storage cgpa-storage-off">
+                <summary><HardDrive size={13} /> Not saved: cookies off</summary>
+                <p>
+                  Without cookie consent, your grades last only until you close or reload the site. Download the PDF to keep
+                  them, or <button className="cgpa-inline-link" onClick={openCookieSettings}>accept cookies</button> to save
+                  them in this browser.
+                </p>
+              </details>
+            )}
+            </div>
+          {notice && (
+              <p className={`cgpa-notice cgpa-notice-${notice.tone}`} role="status">
+                {notice.tone === 'ok' ? <CheckCircle2 size={14} /> : <TriangleAlert size={14} />} {notice.text}
+              </p>
             )}
           </div>
           {sems.map((sem, i) => {
