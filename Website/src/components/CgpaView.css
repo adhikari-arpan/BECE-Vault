@@ -122,7 +122,7 @@
   .cgpa-meter-labels { display: none; }
   .cgpa-stats, .cgpa-sgpa-list, .cgpa-warning, .cgpa-summary-label, .cgpa-summary-glyph { display: none; }
   .cgpa-reset { padding: 5px 10px; }
-  .cgpa-intro { flex-direction: column; align-items: flex-start; }
+  .structure-bar .cgpa-intro-actions { margin-left: 0; }
   .cgpa-storage p { left: 0; right: auto; }
 }
 @media (max-width: 560px) {
@@ -181,7 +181,10 @@
 }
 
 /* Batch year box (next to the mode switch) and the term shown with each semester. */
-.cgpa-batch-row { display: flex; margin-bottom: -6px; }
+.cgpa-batch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+/* The batch, the how-to line and the report/saving buttons share one row above the semesters. */
+.cgpa-batch-row .cgpa-lead { flex: 1 1 260px; font-size: 12.5px; color: var(--c-5c6b64); }
+.structure-bar .cgpa-intro-actions { margin-left: auto; }
 .cgpa-batch small { font-weight: 500; color: var(--c-5c6b64); }
 /* "Change it from your profile": only while hovering (or focusing) the batch. */
 .cgpa-batch-profile { position: relative; cursor: default; outline: none; }
@@ -202,3 +205,19 @@
 .cgpa-term-note { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 0 4px; font-size: 12.5px; line-height: 1.55; color: var(--c-5c6b64); }
 .cgpa-term-note svg { flex-shrink: 0; margin-top: 3px; color: #b8860b; }
 .cgpa-term-note strong { color: var(--c-0b1f1a); }
+
+/* CGPA as a percentage, under the overall grade (PU's official conversion table). */
+.cgpa-percent { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 13px; color: rgba(231,240,234,.78); }
+.cgpa-percent strong { font: 700 16px 'DM Sans', sans-serif; color: #fff; }
+.cgpa-percent { align-items: center; gap: 4px 6px; }
+.cgpa-percent a.cgpa-percent-info { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: rgba(240,195,74,.85); transition: background .15s, color .15s; }
+.cgpa-percent a.cgpa-percent-info:hover { background: rgba(240,195,74,.16); color: #f0c34a; }
+
+/* "Saved" is a small chip; the details open on click. */
+.cgpa-intro-actions .cgpa-storage summary { padding: 4px 9px; font-size: 10.5px; }
+
+/* "How it's converted" in PU grading at a glance: green, so it reads as a link. */
+.cgpa-facts a.cgpa-facts-link { color: #1f8a55; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cgpa-facts a.cgpa-facts-link:hover { color: #176b42; }
+:root[data-theme="dark"] .cgpa-facts a.cgpa-facts-link { color: #6fdca0; }
+:root[data-theme="dark"] .cgpa-facts a.cgpa-facts-link:hover { color: #8de8b6; }

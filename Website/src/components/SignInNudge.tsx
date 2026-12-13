@@ -26,6 +26,9 @@ export function SignInNudge() {
       <p><strong>{title}</strong>{text}</p>
       <button type="button" className="signin-nudge-cta" onClick={() => { hideSignInNudge(false); openSignIn(); }}>Sign in</button>
       <button type="button" className="signin-nudge-close" onClick={() => hideSignInNudge(true)} aria-label="Dismiss"><X size={15} /></button>
+      {/* Fills over 10 s, then the note goes away (paused while hovered or focused). Not a "dismiss":
+          it can come back on another day. */}
+      <span key={kind} className="signin-nudge-timer" aria-hidden="true" onAnimationEnd={() => hideSignInNudge(false)} />
     </div>
   );
 }

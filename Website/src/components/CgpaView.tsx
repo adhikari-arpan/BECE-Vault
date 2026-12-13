@@ -5,9 +5,9 @@ import { PageHero } from '@/components/PageHero';
 import { CgpaUploadDialog } from '@/components/CgpaUploadDialog';
 import { ElectiveInput } from '@/components/ElectiveInput';
 import { electiveNames } from '@/content/notes';
-import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange } from '@/content/grades';
+import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange, overallGrade, cgpaToPercentage } from '@/content/grades';
 import { cleanEntries, computeResults, curriculumFor, emptyEntry, hasEntries, isElectiveSlot, type Entries, type SemesterEntry } from '@/content/cgpa';
-import { setStructure, useStructure, type Structure } from '@/content/structure';
+import { useBatchStructure, setStructure, useStructure, type Structure } from '@/content/structure';
 import {
   MODE_LABELS, cleanCustom, parseBatch, termFor, customToCurriculum, emptyCustomSemester, hasCustomData, newCustomCourse, parseCredits,
   type CgpaMode, type CustomData, type CustomSemester,
@@ -64,9 +64,12 @@ export function CgpaView() {
 
 /** "Before 2025 batch | 2025 batch onwards | Custom" — styled like the site's curriculum switch. */
 function ModeToggle({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode) => void }) {
+  // A signed-in student with a batch only gets their batch's subjects and Custom.
+  const batchStructure = useBatchStructure();
+  const modes = (Object.keys(MODE_LABELS) as CgpaMode[]).filter((m) => !batchStructure || m === batchStructure || m === 'custom');
   return (
     <div className="structure-toggle" role="radiogroup" aria-label="Which subjects to use">
-      {(Object.keys(MODE_LABELS) as CgpaMode[]).map((m) => (
+      {modes.map((m) => (
         <button key={m} role="radio" aria-checked={mode === m} onClick={() => onMode(m)}>{MODE_LABELS[m]}</button>
       ))}
     </div>
@@ -81,6 +84,21 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
   const sems = derived ? derived.sems : curriculumFor(mode as Structure);
   const entries = derived ? derived.entries : curriculumEntries;
   const { consent } = useConsent();
+
+  // The "Saved" note closes on a click anywhere else or on Esc, not only on its own button.
+  useEffect(() => {
+    const closeOpen = (e: Event) => {
+      document.querySelectorAll<HTMLDetailsElement>('details.cgpa-storage[open]').forEach((d) => {
+        if (e instanceof KeyboardEvent ? e.key === 'Escape' : !d.contains(e.target as Node)) d.open = false;
+      });
+    };
+    document.addEventListener('pointerdown', closeOpen);
+    document.addEventListener('keydown', closeOpen);
+    return () => {
+      document.removeEventListener('pointerdown', closeOpen);
+      document.removeEventListener('keydown', closeOpen);
+    };
+  }, []);
   const { status: accountStatus, profile } = useAccount();
   const [batchText, setBatchText] = useState(() => cgpaStore.get(BATCH_KEY) ?? '');
   // Signed in: the batch comes from the profile (set on /account); otherwise from this browser or a loaded report.
@@ -149,10 +167,12 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
     setNotice(loadedNotice);
   };
 
-  const standing = cgpa === null ? null
-    : cgpa >= DISTINCTION_CGPA ? { tone: 'great', icon: <Award size={15} />, text: 'Distinction level' }
-    : cgpa >= MIN_CGPA ? { tone: 'ok', icon: <GraduationCap size={15} />, text: `Above the ${MIN_CGPA.toFixed(1)} minimum CGPA` }
-    : { tone: 'low', icon: <TriangleAlert size={15} />, text: `Below the ${MIN_CGPA.toFixed(1)} minimum CGPA` };
+  // The overall letter grade the CGPA works out to (e.g. 3.45 → B+), coloured by how it stands.
+  const grade = cgpa === null ? null : overallGrade(cgpa);
+  const standing = cgpa === null || !grade ? null
+    : { tone: cgpa >= DISTINCTION_CGPA ? 'great' : cgpa >= MIN_CGPA ? 'ok' : 'low',
+        icon: cgpa >= DISTINCTION_CGPA ? <Award size={15} /> : cgpa >= MIN_CGPA ? <GraduationCap size={15} /> : <TriangleAlert size={15} />,
+        text: `Overall grade: ${grade.letter}` };
 
   const hasAnything = isCustom ? hasCustomData(customData) : hasEntries(entries);
 
@@ -168,51 +188,42 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
         <div className="structure-bar">
           <ModeToggle mode={mode} onMode={onMode} />
           {isCustom && <span className="structure-note-inline">Add your own subjects, credits and grades.</span>}
-        </div>
-        <div className="cgpa-intro">
-          <p className="cgpa-lead">
-            Pick a grade for each subject, or type a semester's <strong>SGPA</strong> directly. Your CGPA updates as you go.
-          </p>
+          {/* The report and saving controls, beside the curriculum switch. */}
           <div className="cgpa-intro-actions">
-            <button className="cgpa-action cgpa-action-primary" onClick={downloadReport} disabled={!hasAnything || busy !== null} title={hasAnything ? 'Download your grades and CGPA as a PDF' : 'Enter a grade first'}>
-              {busy === 'download' ? <Loader2 size={14} className="spin" /> : <Download size={14} />} Download PDF
-            </button>
-            <button className="cgpa-action" onClick={() => { setNotice(null); setUploadOpen(true); }} disabled={busy !== null} title="Load a CGPA report PDF downloaded from this page">
-              <FileUp size={14} /> Upload report
-            </button>
-          {accountStatus === 'signed-in' ? (
-            <details className="cgpa-storage">
-              <summary><HardDrive size={13} /> Saved to your account</summary>
-              <p>
-                You're signed in, so your grades are saved to your BECE Vault account and come back on any device where you
-                sign in. Only you can see them. <Link to="/account">Your account</Link>
-              </p>
-            </details>
-          ) : consent === 'accepted' ? (
-            <details className="cgpa-storage">
-              <summary><HardDrive size={13} /> Saved in this browser</summary>
-              <p>
-                Your grades stay here when you come back on the same device and browser. They don't carry over to other
-                browsers or devices, aren't kept in incognito windows, and are erased if you clear browsing data. Nothing is
-                sent to our servers.
-              </p>
-            </details>
-          ) : (
-            <details className="cgpa-storage cgpa-storage-off">
-              <summary><HardDrive size={13} /> Not saved: cookies off</summary>
-              <p>
-                Without cookie consent, your grades last only until you close or reload the site. Download the PDF to keep
-                them, or <button className="cgpa-inline-link" onClick={openCookieSettings}>accept cookies</button> to save
-                them in this browser.
-              </p>
-            </details>
-          )}
-          </div>
-          {notice && (
-            <p className={`cgpa-notice cgpa-notice-${notice.tone}`} role="status">
-              {notice.tone === 'ok' ? <CheckCircle2 size={14} /> : <TriangleAlert size={14} />} {notice.text}
-            </p>
-          )}
+                <button className="cgpa-action cgpa-action-primary" onClick={downloadReport} disabled={!hasAnything || busy !== null} title={hasAnything ? 'Download your grades and CGPA as a PDF' : 'Enter a grade first'}>
+                  {busy === 'download' ? <Loader2 size={14} className="spin" /> : <Download size={14} />} Download PDF
+                </button>
+                <button className="cgpa-action" onClick={() => { setNotice(null); setUploadOpen(true); }} disabled={busy !== null} title="Load a CGPA report PDF downloaded from this page">
+                  <FileUp size={14} /> Upload report
+                </button>
+              {accountStatus === 'signed-in' ? (
+                <details className="cgpa-storage">
+                  <summary title="Saved to your account"><HardDrive size={13} /> Saved</summary>
+                  <p>
+                    You're signed in, so your grades are saved to your BECE Vault account and come back on any device where you
+                    sign in. Only you can see them. <Link to="/account">Your account</Link>
+                  </p>
+                </details>
+              ) : consent === 'accepted' ? (
+                <details className="cgpa-storage">
+                  <summary title="Saved in this browser"><HardDrive size={13} /> Saved here</summary>
+                  <p>
+                    Your grades stay here when you come back on the same device and browser. They don't carry over to other
+                    browsers or devices, aren't kept in incognito windows, and are erased if you clear browsing data. Nothing is
+                    sent to our servers.
+                  </p>
+                </details>
+              ) : (
+                <details className="cgpa-storage cgpa-storage-off">
+                  <summary title="Not saved: cookies off"><HardDrive size={13} /> Not saved</summary>
+                  <p>
+                    Without cookie consent, your grades last only until you close or reload the site. Download the PDF to keep
+                    them, or <button className="cgpa-inline-link" onClick={openCookieSettings}>accept cookies</button> to save
+                    them in this browser.
+                  </p>
+                </details>
+              )}
+              </div>
         </div>
       </section>
       {uploadOpen && <CgpaUploadDialog onClose={closeUpload} onLoaded={loadReport} hasExisting={hasAnything} />}
@@ -242,6 +253,15 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
             {standing
               ? <span className={`cgpa-standing cgpa-standing-${standing.tone}`}>{standing.icon} {standing.text}</span>
               : <span className="cgpa-standing cgpa-standing-none">Pick a grade to start</span>}
+            {/* PU's official CGPA → percentage table (explained, with the scan, on the grading guide). */}
+            {cgpa !== null && (
+              <p className="cgpa-percent">
+                {cgpaToPercentage(cgpa) !== null
+                  ? <>Percentage <strong>{cgpaToPercentage(cgpa)!.toFixed(2)}%</strong></>
+                  : <>Below 2.00: not in PU’s percentage table</>}
+                <Link to="/pu-grading-system#cgpa-to-percentage" className="cgpa-percent-info" aria-label="How CGPA is converted to a percentage" title="How it’s converted"><Info size={12} /></Link>
+              </p>
+            )}
 
             <dl className="cgpa-stats">
               <div><dt>Credits</dt><dd>{earned}<small>/{programCredits}</small></dd></div>
@@ -286,6 +306,15 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
                   {batch ? 'Sign in to save your batch' : '+ Sign in to add your batch'}
                 </button>
               </span>
+            )}
+            {/* How to use it, plus the report and saving controls, on the same line as the batch. */}
+            <p className="cgpa-lead">
+            Pick a grade for each subject, or type a semester's <strong>SGPA</strong> directly. Your CGPA updates as you go.
+          </p>
+          {notice && (
+              <p className={`cgpa-notice cgpa-notice-${notice.tone}`} role="status">
+                {notice.tone === 'ok' ? <CheckCircle2 size={14} /> : <TriangleAlert size={14} />} {notice.text}
+              </p>
             )}
           </div>
           {sems.map((sem, i) => {
@@ -416,6 +445,7 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
               <dt>Fail (F)</dt><dd>Counts as 0.0 until retaken; the new grade replaces it</dd>
               <dt>Minimum CGPA</dt><dd>{MIN_CGPA.toFixed(1)} to stay in the program and graduate</dd>
               <dt>Distinction</dt><dd>CGPA {DISTINCTION_CGPA.toFixed(2)}+ · Dean's List {DEANS_LIST_GPA.toFixed(1)}+</dd>
+              <dt>CGPA to %</dt><dd>PU’s official table: 2.00 = 60% up to 4.00 = 90% · <Link to="/pu-grading-system#cgpa-to-percentage" className="cgpa-facts-link">How it’s converted</Link></dd>
             </dl>
             <p className="cgpa-source">
               Source: <a href={GRADING_SOURCE.url} target="_blank" rel="noreferrer">{GRADING_SOURCE.title} <ExternalLink size={12} /></a>

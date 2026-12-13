@@ -58,7 +58,7 @@ export function SyllabusView({ semesterId }: { semesterId?: number }) {
             kicker="Pokhara University · BE Computer Engineering"
             lead={`Every semester’s courses, codes, credit hours and weekly lecture, tutorial and practical hours: 8 semesters, ${totalCredits} credits.`}
           />
-          <div className="structure-bar"><StructureToggle /><DownloadSyllabus structure={structure} /></div>
+          <div className="structure-bar"><StructureToggle always /><DownloadSyllabus structure={structure} /></div>
         </section>
 
         <section className="subject-grid-section section-wrap">
@@ -112,7 +112,7 @@ export function SyllabusView({ semesterId }: { semesterId?: number }) {
           kicker={`Syllabus · ${semester.year} · ${STRUCTURE_LABELS[structure]}`}
           lead={`${semester.courses.length} courses · ${credits} credits: codes, credit hours, weekly L/T/P hours and what each course covers.`}
         />
-        <div className="structure-bar"><StructureToggle /><DownloadSyllabus structure={structure} semesterId={semester.id} /></div>
+        <div className="structure-bar"><StructureToggle always /><DownloadSyllabus structure={structure} semesterId={semester.id} /></div>
       </section>
 
       <section className="subject-grid-section section-wrap">

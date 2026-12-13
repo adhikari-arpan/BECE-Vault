@@ -20,6 +20,7 @@ import '@/content/members';
 import '@/content/cgpaSync';
 import '@/content/structureFromBatch';
 import { useLocation } from '@/content/router';
+import { clearStructureOverride } from '@/content/structure';
 import { trackPageView } from '@/content/visits';
 import { sectionFor, subjectKey } from '@/content/analytics';
 import { SITE_URL } from '@/content/watermark';
@@ -123,9 +124,30 @@ function App() {
   const initialFile = subject && requestedFile ? subject.files.find((f) => fileKey(subject, f) === requestedFile) : undefined;
   const initialPaper = pastQuestions && requestedFile ? pastQuestions.files.find((f) => pastKey(f) === requestedFile) : undefined;
 
-  // Opening another page starts at the top, not mid-scroll (switching files within a subject doesn't).
+  // A batch student's look at the other curriculum order on the Syllabus pages ends when they leave them.
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (first !== 'syllabus') clearStructureOverride();
+  }, [first]);
+
+  // Opening another page starts at the top, not mid-scroll (switching files within a subject doesn't),
+  // unless the link points at a section (/pu-grading-system#cgpa-to-percentage): then it goes there once
+  // that part of the page has loaded.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(id);
+      if (target || ++tries > 40) {
+        window.clearInterval(timer);
+        if (target) target.scrollIntoView({ block: 'start' });
+        else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    }, 50);
+    return () => window.clearInterval(timer);
   }, [pathname]);
 
   // Every page opened (home, a semester, a subject, about...) counts as one page visit, also by part of

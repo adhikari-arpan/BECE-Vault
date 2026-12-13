@@ -1,9 +1,14 @@
-import { Award, BookOpenCheck, Calculator, CalendarClock, ClipboardCheck, ExternalLink, GraduationCap, HelpCircle, Hourglass, Repeat, Scale, Sigma, Users } from 'lucide-react';
+import { Award, BookOpenCheck, Percent, Calculator, CalendarClock, ClipboardCheck, ExternalLink, GraduationCap, HelpCircle, Hourglass, Repeat, Scale, Sigma, Users } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { PageHero } from '@/components/PageHero';
-import { GRADES, gradeRange } from '@/content/grades';
+import { GRADES, PERCENTAGE_SOURCE, cgpaToPercentage, gradeRange } from '@/content/grades';
 import { PU_FAQS, PU_GUIDE_PATH, PU_GUIDE_SOURCE, PU_GUIDE_TITLE } from '@/content/puGuide';
 import { CiteThis } from '@/components/CiteThis';
+import { ImageLightbox } from '@/components/ImageLightbox';
+import { useCallback, useState } from 'react';
+
+/** The CGPAs where PU's percentage table lands on a whole step, shown as the quick reference. */
+const PERCENT_MARKS = [2.0, 2.3, 2.7, 3.0, 3.3, 3.7, 4.0];
 
 /** Worked example: one semester's SGPA. */
 const SGPA_EXAMPLE = [
@@ -26,6 +31,8 @@ const cgpaPoints = CGPA_EXAMPLE.reduce((s, r) => s + r.credits * r.sgpa, 0);
 const simpleAverage = CGPA_EXAMPLE.reduce((s, r) => s + r.sgpa, 0) / CGPA_EXAMPLE.length;
 
 export function GradingGuideView() {
+  const [tableOpen, setTableOpen] = useState(false);
+  const closeTable = useCallback(() => setTableOpen(false), []);
   return (
     <>
       <section className="semester-page-header content-page-header section-wrap pqi-header">
@@ -48,7 +55,7 @@ export function GradingGuideView() {
             <nav className="guide-toc" aria-label="On this page">
               {[
                 ['evaluation', 'Internal & external marks'], ['scale', 'Grading scale'], ['sgpa', 'SGPA'], ['cgpa', 'CGPA'],
-                ['standing', 'Minimum CGPA & honours'], ['retake', 'Retakes & incomplete'], ['rules', 'Semester rules'], ['faq', 'FAQ'],
+                ['standing', 'Minimum CGPA & honours'], ['cgpa-to-percentage', 'CGPA to percentage'], ['retake', 'Retakes & incomplete'], ['rules', 'Semester rules'], ['faq', 'FAQ'],
               ].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
             </nav>
           </div>
@@ -148,6 +155,36 @@ export function GradingGuideView() {
               <div><span>Dean’s List</span><strong>3.7+</strong><small>CGPA of at least 3.7.</small></div>
             </div>
             <p className="guide-muted">Graduate programs: minimum 3.0, distinction 3.75, Dean’s List 3.8.</p>
+          </div>
+
+          <div className="content-page-section" id="cgpa-to-percentage">
+            <h3><Percent size={18} /> CGPA to percentage</h3>
+            <p>
+              Pokhara University converts CGPA to a percentage with its own official table, not a simple formula. It starts at
+              CGPA <strong>2.00 = 60%</strong> and ends at <strong>4.00 = 90% and above</strong>. The table lands on a whole
+              percentage at the CGPAs below; between them, each 0.01 of CGPA adds about 0.17% (where the marks are 0.06 apart)
+              or about 0.12% (where they are 0.08 apart).
+            </p>
+            <div className="course-table-wrap">
+              <table className="course-table guide-percent-table">
+                <thead><tr><th>CGPA</th>{PERCENT_MARKS.map((c) => <th key={c} className="num">{c.toFixed(2)}</th>)}</tr></thead>
+                <tbody><tr><td>Percentage</td>{PERCENT_MARKS.map((c) => <td key={c} className="num">{cgpaToPercentage(c)!.toFixed(0)}%</td>)}</tr></tbody>
+              </table>
+            </div>
+            <div className="guide-example">
+              <p>For example: CGPA 3.45 = <b>{cgpaToPercentage(3.45)!.toFixed(2)}%</b>, 3.18 = <b>{cgpaToPercentage(3.18)!.toFixed(2)}%</b>, 2.85 = <b>{cgpaToPercentage(2.85)!.toFixed(2)}%</b>. A CGPA below 2.00 isn’t in the table.</p>
+            </div>
+            <figure className="guide-source-figure">
+              <a href={PERCENTAGE_SOURCE.image} onClick={(e) => { e.preventDefault(); setTableOpen(true); }} title="Open the full table">
+                <img src={PERCENTAGE_SOURCE.image} alt="Pokhara University CGPA to percentage conversion table, from CGPA 2.00 (60%) to 4.00 (90%)" width={720} height={1115} loading="lazy" />
+              </a>
+              <figcaption>
+                {PERCENTAGE_SOURCE.title}: {PERCENTAGE_SOURCE.note}.{' '}
+                <a href={PERCENTAGE_SOURCE.image} onClick={(e) => { e.preventDefault(); setTableOpen(true); }}>Open the full table</a>
+              </figcaption>
+            </figure>
+            {tableOpen && <ImageLightbox src={PERCENTAGE_SOURCE.image} alt="Pokhara University CGPA to percentage conversion table" onClose={closeTable} />}
+            <Link to="/cgpa-calculator" className="guide-cta"><Calculator size={16} /> The CGPA calculator shows your percentage too</Link>
           </div>
 
           <div className="content-page-section" id="retake">

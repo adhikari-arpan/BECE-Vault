@@ -402,6 +402,12 @@ export async function downloadMyData() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Calls `fn` whenever the account state changes; returns the unsubscribe. */
+export function subscribeAccount(fn: () => void) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
 /** The current account state, outside React. */
 export const getAccount = () => state;
 

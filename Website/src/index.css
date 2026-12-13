@@ -1090,6 +1090,8 @@ body:has(.cookie-banner.is-shown) .tip-nudge { bottom: 96px; }
 .guide-muted { font-size: 12.5px; color: var(--c-7d8b84) !important; }
 .guide-row-fail td { color: var(--c-be4a36) !important; }
 .guide-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 16px; border-radius: 99px; background: linear-gradient(135deg, #f0c34a, #e5a927); color: #0b1f1a; font-weight: 700; font-size: 13px; text-decoration: none; }
+/* Wins over the page's link colour (.content-page-section a), which made the text pale on gold. */
+.content-page-section a.guide-cta, .content-page-section a.guide-cta:hover { color: #0b1f1a; text-decoration: none; }
 .guide-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .guide-cards > div { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--c-e3e6de); background: var(--c-fffdf7); }
 .guide-cards span { font: 600 10px 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--c-7d8b84); }
@@ -1639,7 +1641,7 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .google-logo { display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
 
 /* "Sign in to save your progress" (SignInNudge.tsx): bottom-left, like the chiya note on the right. */
-.signin-nudge { position: fixed; left: 18px; bottom: 18px; z-index: 90; display: flex; align-items: center; gap: 12px; max-width: 440px; padding: 12px 12px 12px 14px; border-radius: 16px; background: #173f37; color: #f8f4e9; box-shadow: 0 14px 34px rgba(0,0,0,.28); animation: tip-pop .3s ease-out; }
+.signin-nudge { overflow: hidden; position: fixed; left: 18px; bottom: 18px; z-index: 90; display: flex; align-items: center; gap: 12px; max-width: 440px; padding: 12px 12px 12px 14px; border-radius: 16px; background: #173f37; color: #f8f4e9; box-shadow: 0 14px 34px rgba(0,0,0,.28); animation: tip-pop .3s ease-out; }
 .signin-nudge-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 11px; background: rgba(240,195,74,.16); color: #f0c34a; }
 .signin-nudge p { margin: 0; flex: 1; font-size: 12px; line-height: 1.45; color: rgba(248,244,233,.82); }
 .signin-nudge strong { display: block; margin-bottom: 1px; font-size: 13px; color: #fff; }
@@ -1687,3 +1689,24 @@ a.your-semester-chip:hover { border-color: #e8c873; background: #fff4cf; color: 
 .tip-thanks-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .tip-thanks-actions { margin-top: 4px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--c-e3e6de) 70%, transparent); }
 .tip-thanks-actions .tip-secondary { flex: 1 1 180px; justify-content: center; }
+
+/* PU grading guide: the official CGPA → percentage table (GradingGuideView.tsx). */
+.guide-percent-table th, .guide-percent-table td { white-space: nowrap; }
+.guide-source-figure { margin: 16px 0; }
+.guide-source-figure > a { display: block; max-width: 360px; border-radius: 12px; overflow: hidden; border: 1px solid var(--c-dde3dc); box-shadow: 0 8px 22px rgba(var(--shadow-rgb), .1); transition: transform .15s, box-shadow .15s; }
+.guide-source-figure > a:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(var(--shadow-rgb), .16); }
+.guide-source-figure img { display: block; width: 100%; height: auto; }
+.guide-source-figure figcaption { margin-top: 8px; max-width: 520px; font-size: 12.5px; line-height: 1.5; color: var(--c-5c6b64); }
+.guide-source-figure figcaption a { display: inline-flex; align-items: center; gap: 3px; color: inherit; text-decoration: underline; }
+
+/* Full-size image viewer (ImageLightbox.tsx). */
+.lightbox { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 56px 12px 12px; background: rgba(6,18,15,.86); overflow: auto; animation: signin-fade .18s ease-out; }
+.lightbox img { max-width: min(900px, 100%); width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; cursor: default; }
+.lightbox-close { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
+.lightbox-close:hover { background: rgba(255,255,255,.26); }
+
+/* The sign-in note's timer: a bar along its bottom that fills, then the note closes. */
+.signin-nudge-timer { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #f0c34a; transform-origin: left; transform: scaleX(0); animation: signin-nudge-timer 10s linear forwards; }
+.signin-nudge:hover .signin-nudge-timer, .signin-nudge:focus-within .signin-nudge-timer { animation-play-state: paused; }
+@keyframes signin-nudge-timer { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .signin-nudge-timer { animation-duration: 15s; } }
