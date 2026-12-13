@@ -84,6 +84,21 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
   const sems = derived ? derived.sems : curriculumFor(mode as Structure);
   const entries = derived ? derived.entries : curriculumEntries;
   const { consent } = useConsent();
+
+  // The "Saved" note closes on a click anywhere else or on Esc, not only on its own button.
+  useEffect(() => {
+    const closeOpen = (e: Event) => {
+      document.querySelectorAll<HTMLDetailsElement>('details.cgpa-storage[open]').forEach((d) => {
+        if (e instanceof KeyboardEvent ? e.key === 'Escape' : !d.contains(e.target as Node)) d.open = false;
+      });
+    };
+    document.addEventListener('pointerdown', closeOpen);
+    document.addEventListener('keydown', closeOpen);
+    return () => {
+      document.removeEventListener('pointerdown', closeOpen);
+      document.removeEventListener('keydown', closeOpen);
+    };
+  }, []);
   const { status: accountStatus, profile } = useAccount();
   const [batchText, setBatchText] = useState(() => cgpaStore.get(BATCH_KEY) ?? '');
   // Signed in: the batch comes from the profile (set on /account); otherwise from this browser or a loaded report.
