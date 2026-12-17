@@ -42,7 +42,7 @@ interface Props {
 /** Page heading: back arrow on the left, a centred title with a gold accent, a small kicker and a one-line lead. */
 export function PageHero({ title, kicker, lead, back, backLabel, besideBack, logo, share, crumbs }: Props) {
   return (
-    <div className={`pqi-hero${besideBack ? ' has-beside-back' : ''}`}>
+    <div className={`pqi-hero${crumbs ? ' has-crumbs' : ''}${besideBack ? ' has-beside-back' : ''}`}>
       <BackArrow to={back} label={backLabel} />
       {besideBack && <Link to={besideBack.to} className="pqi-beside-back">{besideBack.icon} {besideBack.label}</Link>}
       {share && <ShareButton title={share} variant="round" />}

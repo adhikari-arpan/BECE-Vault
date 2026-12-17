@@ -24,6 +24,14 @@ a.pqi-beside-back { position: absolute; left: 54px; top: 9px; display: inline-fl
 a.pqi-beside-back:hover { border-color: #e8c873; }
 a.pqi-beside-back svg { color: #b8860b; }
 :root[data-theme="dark"] a.pqi-beside-back svg { color: #f0c34a; }
+/* Computers: the breadcrumbs sit at the left, above the back arrow; the title stays centred. */
+@media (min-width: 1181px) {
+  .pqi-hero.has-crumbs { padding-top: 26px; }
+  .pqi-hero.has-crumbs > .crumbs { position: absolute; left: 0; top: 0; margin: 0; }
+  .pqi-hero.has-crumbs > .crumbs ol { justify-content: flex-start; }
+  .pqi-hero.has-crumbs > a.pqi-home, .pqi-hero.has-crumbs > .share.share-round { top: 32px; }
+  .pqi-hero.has-crumbs > a.pqi-beside-back { top: 35px; }
+}
 @media (max-width: 1180px) {
   .pqi-hero.has-beside-back { padding-top: 60px; }
   .pqi-hero.has-beside-back > .crumbs { display: none; }
