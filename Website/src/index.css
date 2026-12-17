@@ -1740,3 +1740,9 @@ a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-off
   .yours-star { top: 50%; margin-top: -20px; width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .yours-card:hover { transform: none; } }
+
+/* Footer: "Share with your class" as a round icon beside the Chiya button (the footer is dark in both themes). */
+.footer-brand-actions { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.footer-brand-actions .footer-chiya-button { margin-top: 0; }
+.footer-share-button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(240,195,74,.45); background: transparent; color: #f0c34a; cursor: pointer; transition: background .15s, border-color .15s; }
+.footer-share-button:hover { background: rgba(240,195,74,.14); border-color: #f0c34a; }

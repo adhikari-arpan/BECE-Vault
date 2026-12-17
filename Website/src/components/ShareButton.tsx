@@ -1,23 +1,24 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Facebook, Instagram, Link2, MessageCircle, Send, Share2 } from 'lucide-react';
+import { withBase } from '@/content/router';
 
 const ShareCard = lazy(() => import('@/components/ShareCard').then((m) => ({ default: m.ShareCard })));
 
 /**
  * Links and actions for sharing the current page. Shared links carry ?utm_source=… so /analytics can
- * count visits from shares (see trafficSource in visits.ts).
+ * count visits from shares (see trafficSource in visits.ts). `site` shares the home page instead.
  */
-export function useShareLinks(title: string) {
+export function useShareLinks(title: string, site = false) {
   const [copied, setCopied] = useState<false | 'link' | 'instagram'>(false);
   const text = `${title} on BECE Vault`;
 
   // The page being shared, with an open file kept (?file=…) and any old tracking tag dropped.
   const link = useCallback((source?: string) => {
-    const url = new URL(window.location.href);
+    const url = new URL(site ? withBase('/') : window.location.href, window.location.origin);
     url.searchParams.delete('utm_source');
     if (source) url.searchParams.set('utm_source', source);
     return url.toString();
-  }, []);
+  }, [site]);
 
   const open = (href: string) => window.open(href, '_blank', 'noopener,noreferrer');
   const copy = () => {
@@ -53,13 +54,14 @@ export function useShareLinks(title: string) {
 
 /**
  * "Share" for a page: on phones the phone's own share sheet (WhatsApp, Messenger, Instagram…), on
- * computers a small menu. The home page's pill opens a shareable card with a QR code instead.
+ * computers a small menu. The home page's pill and the footer's icon share BECE Vault itself, with a
+ * card and QR code instead.
  */
-export function ShareButton({ title, variant = 'icon' }: { title: string; variant?: 'icon' | 'round' | 'pill' }) {
+export function ShareButton({ title, variant = 'icon' }: { title: string; variant?: 'icon' | 'round' | 'pill' | 'footer' }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const s = useShareLinks(title);
-  const card = variant === 'pill';
+  const s = useShareLinks(title, variant === 'footer');
+  const card = variant === 'pill' || variant === 'footer';
 
   useEffect(() => {
     if (!open || card) return;
@@ -90,12 +92,12 @@ export function ShareButton({ title, variant = 'icon' }: { title: string; varian
   return (
     <div className={`share share-${variant}`} ref={box}>
       <button
-        className={variant === 'icon' ? 'icon-button share-trigger' : variant === 'pill' ? 'share-trigger share-pill' : 'share-trigger share-round'}
+        className={variant === 'icon' ? 'icon-button share-trigger' : variant === 'pill' ? 'share-trigger share-pill' : variant === 'footer' ? 'footer-share-button' : 'share-trigger share-round'}
         onClick={share}
         aria-haspopup={card ? 'dialog' : 'menu'}
         aria-expanded={open}
-        aria-label={variant === 'pill' ? undefined : 'Share this page'}
-        title="Share this page"
+        aria-label={variant === 'pill' ? undefined : variant === 'footer' ? 'Share with your class' : 'Share this page'}
+        title={variant === 'footer' ? 'Share with your class' : 'Share this page'}
         data-tip={variant === 'round' ? 'Share' : undefined}
       >
         <Share2 size={variant === 'round' ? 18 : 15} />
