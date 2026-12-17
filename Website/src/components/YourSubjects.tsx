@@ -1,10 +1,10 @@
-import { ArrowRight, FileQuestion, FileText, Star, Trash2 } from 'lucide-react';
+import { ArrowRight, BookOpen, FileQuestion, FileText, Star, Trash2 } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { clearRecent, isFavorite, toggleFavorite, useAccount, type Profile } from '@/content/account';
 import { semesters2025 } from '@/content/curriculum2025';
 import { favoriteSubjects } from '@/content/favorites';
 import { markedFiles, type IndexedFile } from '@/content/fileIndex';
-import { normalizeName, pastSubjectPath, plural, semesterPath, semesters, subjectPath, type Semester, type Subject } from '@/content/notes';
+import { normalizeName, pastQuestionsPath, pastSubjectPath, plural, semesterPath, semesters, subjectPath, type Semester, type Subject } from '@/content/notes';
 import { pastQuestionSubjects } from '@/content/pastQuestions';
 import { subjectAbbreviation } from '@/content/seo';
 import { useStructure, type Structure } from '@/content/structure';
@@ -51,6 +51,12 @@ export function YourSubjects() {
           {about && <span className="section-kicker">{about}</span>}
           <h2 id="yours-title">Welcome back{firstName && <>, <em>{firstName}</em></>}</h2>
         </div>
+        {mySemester && (
+          <div className="yours-go">
+            <Link to={semesterPath(mySemester)}><BookOpen size={15} /> {mySemester.label} notes</Link>
+            <Link to={pastQuestionsPath(mySemester)}><FileQuestion size={15} /> {mySemester.label} past questions</Link>
+          </div>
+        )}
       </div>
 
       <div className={`yours-layout ${recent.length || starredFiles.length ? 'has-side' : ''}`}>
@@ -59,7 +65,6 @@ export function YourSubjects() {
             <div className="yours-block">
               <div className="yours-block-head">
                 <h3>This semester</h3>
-                <Link to={semesterPath(mySemester)}>Open {mySemester.label}</Link>
               </div>
               <div className="yours-cards">
                 {entries.map((e) => <SubjectCard key={e.subject.id} {...e} profile={profile} structure={structure} />)}

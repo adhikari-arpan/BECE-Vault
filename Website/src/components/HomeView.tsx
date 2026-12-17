@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { allFiles, isSyllabus, pastQuestionCollections, plural, semesters } from '@/content/notes';
 import { useAccount } from '@/content/account';
+import { useAllSemestersPath } from '@/content/mySemester';
 import { COUNTING_SINCE, useSiteStats } from '@/content/visits';
 import { BOTS_FILTERED_SINCE } from '@/content/bots';
 import { CountUp } from '@/components/CountUp';
@@ -64,6 +65,9 @@ export function HomeView() {
   const { visitors, pageViews, todayVisitors, todayPageViews } = useSiteStats();
   // "Start here" is for visitors; a signed-in student has their own section above it.
   const signedIn = useAccount().status === 'signed-in';
+  // These cards are about every semester; a signed-in student's own is in the section above.
+  const allNotes = useAllSemestersPath('/notes');
+  const allPapers = useAllSemestersPath('/past-questions');
 
   return (
     <>
@@ -100,7 +104,7 @@ export function HomeView() {
         </div>
         {/* Two "stacks of paper" that fan out on hover, each opening its own page; the other tools as plain links. */}
         <div className="shelf">
-          <Link to="/notes" className="shelf-item">
+          <Link to={allNotes} className="shelf-item">
             <span className="shelf-stack" aria-hidden="true">
               <span className="sheet sheet-3" />
               <span className="sheet sheet-2" />
@@ -117,7 +121,7 @@ export function HomeView() {
               <span className="shelf-cta">Browse notes <ArrowRight size={15} /></span>
             </span>
           </Link>
-          <Link to="/past-questions" className="shelf-item shelf-papers">
+          <Link to={allPapers} className="shelf-item shelf-papers">
             <span className="shelf-stack" aria-hidden="true">
               <span className="sheet sheet-3" />
               <span className="sheet sheet-2" />
@@ -252,12 +256,12 @@ export function HomeView() {
           </div>
         </div>
         <div className="stats-grid stats-grid-library">
-          <Link to="/notes" className="stat-card stat-card-link">
+          <Link to={allNotes} className="stat-card stat-card-link">
             <FileText size={18} />
             <strong><CountUp value={allFiles.length} durationMs={1100} whenVisible /></strong>
             <span>Note files</span>
           </Link>
-          <Link to="/past-questions" className="stat-card stat-card-link">
+          <Link to={allPapers} className="stat-card stat-card-link">
             <FileStack size={18} />
             <strong><CountUp value={questionPapers} durationMs={1100} whenVisible /></strong>
             <span>Past question papers</span>
