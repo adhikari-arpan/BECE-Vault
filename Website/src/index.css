@@ -1691,11 +1691,14 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 a.yours-account { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--c-dde3dc); color: var(--c-0b1f1a); font: 600 13px 'DM Sans', sans-serif; text-decoration: none; transition: border-color .15s; }
 a.yours-account:hover { border-color: #e5a927; }
 .yours-layout { display: grid; gap: 20px 32px; }
-.yours-layout.has-side { grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); }
+.yours-layout.has-side { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); }
+/* A line between the subjects and the recent files. */
+.yours-layout.has-side .yours-side { padding-left: 32px; border-left: 1px solid var(--c-dde3dc); }
 .yours-main, .yours-side { display: grid; align-content: start; gap: 20px; min-width: 0; }
 .yours-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
 .yours-block-head h3 { margin: 0; font: 700 14px 'DM Sans', sans-serif; color: var(--c-0b1f1a); }
 .yours-block-head a, .yours-block-head button { flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--c-5c6b64); font: 600 12.5px 'DM Sans', sans-serif; text-decoration: none; cursor: pointer; }
+.yours-block-head button.yours-clear { display: grid; place-items: center; align-self: center; width: 30px; height: 30px; margin: -7px -7px -7px 0; border-radius: 9px; transition: background .15s, color .15s; }
 .yours-block-head a:hover, .yours-block-head button:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 
 .yours-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
@@ -1705,7 +1708,7 @@ a.yours-account:hover { border-color: #e5a927; }
 .yours-card strong { font: 700 14px/1.3 'DM Sans', sans-serif; }
 .yours-code { grid-row: 1 / span 2; align-self: center; justify-self: stretch; padding: 6px 0; border-radius: 8px; text-align: center; background: var(--gold-soft); color: var(--gold); font: 500 11.5px/1.3 'DM Mono', monospace; letter-spacing: .02em; }
 /* The subject's link covers the card; the star and the past papers link sit above it. */
-a.yours-card-link { color: inherit; text-decoration: none; }
+a.yours-card-link { display: block; line-height: 1.25; color: inherit; text-decoration: none; }
 a.yours-card-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 a.yours-card-link:focus-visible { outline: none; }
 a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-offset: 2px; }
@@ -1725,12 +1728,14 @@ a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-off
 .yours-files a > span:last-child { display: grid; gap: 2px; min-width: 0; }
 .yours-files strong { overflow-wrap: anywhere; font: 600 13.5px/1.35 'DM Sans', sans-serif; }
 .yours-files small { font: 500 12px/1.4 'DM Sans', sans-serif; color: var(--c-5c6b64); }
+.yours-block-head button.yours-clear:hover { background: rgba(192,57,43,.1); color: #c0392b; }
+:root[data-theme="dark"] .yours-block-head button.yours-clear:hover { background: rgba(255,120,100,.14); color: #ff9384; }
 .yours-hint { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--c-4c5b54); }
 .yours-hint a { color: var(--gold); font-weight: 600; }
 @media (max-width: 900px) {
   /* Phones and tablets: recent files first, then the subjects. */
   .yours-layout.has-side { grid-template-columns: minmax(0, 1fr); }
-  .yours-side { order: -1; }
+  .yours-layout.has-side .yours-side { order: -1; padding-left: 0; border-left: 0; }
 }
 
 /* Footer: "Share with your class" as a round icon beside the Chiya button (the footer is dark in both themes). */

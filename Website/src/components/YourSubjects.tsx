@@ -1,4 +1,4 @@
-import { ArrowRight, FileQuestion, FileText, Star } from 'lucide-react';
+import { ArrowRight, FileQuestion, FileText, Star, Trash2 } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { clearRecent, isFavorite, toggleFavorite, useAccount, type Profile } from '@/content/account';
 import { semesters2025 } from '@/content/curriculum2025';
@@ -93,7 +93,7 @@ export function YourSubjects() {
               <div className="yours-block">
                 <div className="yours-block-head">
                   <h3>Pick up where you left off</h3>
-                  <button type="button" onClick={() => void clearRecent()}>Clear</button>
+                  <button type="button" className="yours-clear" onClick={() => void clearRecent()} aria-label="Clear recent files" title="Clear recent files"><Trash2 size={15} /></button>
                 </div>
                 <FileRows files={recent} />
               </div>
@@ -130,7 +130,7 @@ function SubjectCard({ subject, semester, profile, structure, showSemester = fal
       <Link to={subjectPath(semester, subject)} className="yours-card-link"><strong>{subject.name}</strong></Link>
       <span className="yours-meta">
         {showSemester && structure === 'pre2025' && <span>{semester.label}</span>}
-        <span>{subject.files.length ? plural(subject.files.length, 'note') : 'No notes yet'}</span>
+        <span>{subject.files.length ? plural(subject.files.length, 'note') : 'No notes'}</span>
         {papers && papers.papers > 0 && <Link to={pastSubjectPath(papers.home, papers.name)}>{plural(papers.papers, 'past paper')}</Link>}
       </span>
     </div>
