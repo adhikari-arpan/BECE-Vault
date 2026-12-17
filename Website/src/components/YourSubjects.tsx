@@ -49,7 +49,7 @@ export function YourSubjects() {
       <div className="yours-head">
         <div>
           {about && <span className="section-kicker">{about}</span>}
-          <h2 id="yours-title">Welcome back{firstName ? `, ${firstName}` : ''}</h2>
+          <h2 id="yours-title">Welcome back{firstName && <>, <em>{firstName}</em></>}</h2>
         </div>
       </div>
 

@@ -1719,7 +1719,8 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 .yours { --gold: #a87408; --gold-soft: #fff4cf; padding-bottom: 30px; margin-bottom: 26px; border-bottom: 1px solid var(--c-dde3dc); }
 :root[data-theme="dark"] .yours { --gold: #f0c34a; --gold-soft: rgba(240,195,74,.13); }
 .yours-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
-.yours-head h2 { margin: 2px 0 0; font-size: 25px; }
+.yours-head h2 { margin: 4px 0 0; font: 600 clamp(30px, 4vw, 36px)/1.15 'Playfair Display', serif; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.yours-head h2 em { font-style: italic; color: var(--gold); }
 .yours-layout { display: grid; gap: 20px 32px; }
 .yours-layout.has-side { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); }
 /* A line between the subjects and the recent files. */
