@@ -282,8 +282,8 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
               <p className="cgpa-warning"><TriangleAlert size={14} /> {failed} failed {failed === 1 ? 'subject counts' : 'subjects count'} as 0.0 until you retake {failed === 1 ? 'it' : 'them'}.</p>
             )}
             {hasAnything && (
-              <button className="cgpa-reset" onClick={() => window.confirm(isCustom ? 'Clear every subject and grade you entered?' : 'Clear every grade you entered?') && (isCustom ? setCustomData({}) : setEntries({}))}>
-                <RotateCcw size={14} /> Reset all
+              <button className="cgpa-reset" aria-label="Reset all" title="Reset all" onClick={() => window.confirm(isCustom ? 'Clear every subject and grade you entered?' : 'Clear every grade you entered?') && (isCustom ? setCustomData({}) : setEntries({}))}>
+                <RotateCcw size={14} /> <span>Reset all</span>
               </button>
             )}
           </div>

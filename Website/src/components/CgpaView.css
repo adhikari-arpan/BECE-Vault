@@ -127,6 +127,9 @@
 }
 @media (max-width: 560px) {
   .cgpa-semester { padding: 16px 14px 12px; }
+  /* Icon only on phones: the summary bar has no room for the words. */
+  .cgpa-reset { width: 34px; height: 34px; padding: 0; justify-content: center; align-self: center; margin-left: auto; }
+  .cgpa-reset span { display: none; }
 }
 .cgpa-modal-backdrop { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(8,20,16,.55); backdrop-filter: blur(3px); animation: tip-fade .2s ease; }
 .cgpa-modal { position: relative; width: min(520px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 24px 24px 20px; border-radius: 20px; background: var(--c-fffdf7); border: 1px solid var(--c-e3e6de); box-shadow: 0 30px 80px rgba(0,0,0,.3); outline: none; animation: tip-pop .25s cubic-bezier(.2,.9,.3,1.2); }
