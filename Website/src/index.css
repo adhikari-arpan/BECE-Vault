@@ -1504,6 +1504,21 @@ a.ov-file:hover .ov-file-text strong { white-space: normal; overflow-wrap: anywh
 .view-switch button[aria-pressed="true"] svg { color: #b8860b; }
 :root[data-theme="dark"] .view-switch button[aria-pressed="true"] svg { color: #f0c34a; }
 @media (max-width: 760px) { .view-switch { margin-left: 0; } }
+/* A file open on a phone: two slim rows above it (back, file name, Browse | Read; then the file's
+   controls), so the page itself gets the screen. Browse leads back to the subject. */
+@media (max-width: 760px) {
+  .subject-topline.has-file { gap: 6px 8px; margin-bottom: 8px; }
+  .subject-topline.has-file a.pqi-home.pqi-home-inline { width: 34px; height: 34px; }
+  .subject-topline.has-file .crumbs { flex: 1 1 0; min-width: 0; }
+  .subject-topline.has-file .crumbs ol { flex-wrap: nowrap; }
+  .subject-topline.has-file .crumbs li:not(:last-child), .subject-topline.has-file .crumbs li > svg { display: none; }
+  .subject-topline.has-file .crumbs li { min-width: 0; }
+  .subject-topline.has-file .crumbs [aria-current="page"] { display: block; max-width: 100%; }
+  .subject-topline.has-file .view-switch { flex-shrink: 0; padding: 2px; }
+  .subject-topline.has-file .view-switch button { padding: 7px 10px; }
+  .subject-topline.has-file .view-switch button span { display: none; }
+  .subject-topline.has-file .topline-actions { flex: 1 0 100%; justify-content: space-between; padding: 1px 4px; box-shadow: none; }
+}
 
 
 /* Opening a file: its controls slide in beside the breadcrumbs, and the PDF toolbar fades down into place. */

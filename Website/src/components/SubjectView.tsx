@@ -130,7 +130,7 @@ export function SubjectView({ semester, subject, requestedFile }: SubjectViewPro
   return (
     <>
       <section className="subject-page">
-        <div className="subject-topline">
+        <div className={`subject-topline${activeFile ? ' has-file' : ''}`}>
           <BackArrow to={semesterPath(homeSemester)} label={homeSemester.label} inline />
           <Breadcrumbs items={[
             { label: 'Home', to: '/' },
@@ -142,8 +142,8 @@ export function SubjectView({ semester, subject, requestedFile }: SubjectViewPro
           {/* Browse (everything, by unit) or Read (the viewer, with the file list beside it). */}
           {subject.files.length > 0 && (
             <div className="view-switch" role="group" aria-label="View">
-              <button aria-pressed={!reading} onClick={() => { setMode('browse'); if (activeFile) closeFile(); }}><LayoutGrid size={14} /> Browse</button>
-              <button aria-pressed={reading} onClick={() => setMode('read')}><BookOpen size={14} /> Read</button>
+              <button aria-label="Browse" aria-pressed={!reading} onClick={() => { setMode('browse'); if (activeFile) closeFile(); }}><LayoutGrid size={14} /> <span>Browse</span></button>
+              <button aria-label="Read" aria-pressed={reading} onClick={() => setMode('read')}><BookOpen size={14} /> <span>Read</span></button>
             </div>
           )}
           {/* The open file's controls, on this line rather than in a bar above the file. */}
