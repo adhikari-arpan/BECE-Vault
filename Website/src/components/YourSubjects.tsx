@@ -39,7 +39,7 @@ export function YourSubjects() {
   const inSemester = new Set(entries.map((e) => e.subject.id));
   // Starred subjects of the current semester are already among its cards.
   const starred = favoriteSubjects(profile).filter((e) => !inSemester.has(e.subject.id));
-  const recent = markedFiles(profile.recent).slice(0, 4);
+  const recent = markedFiles(profile.recent).slice(0, 3);
   const starredFiles = markedFiles(profile.starredFiles);
   const firstName = profile.name.trim().split(/\s+/)[0];
   const about = [mySemester?.label ?? (profile.semester === 'done' ? 'Graduated' : ''), profile.batch ? `Batch ${profile.batch}` : ''].filter(Boolean).join(' · ');
