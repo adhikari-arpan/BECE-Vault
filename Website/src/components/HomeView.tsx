@@ -20,6 +20,7 @@ import {
   Send,
 } from 'lucide-react';
 import { allFiles, isSyllabus, pastQuestionCollections, plural, semesters } from '@/content/notes';
+import { useAccount } from '@/content/account';
 import { COUNTING_SINCE, useSiteStats } from '@/content/visits';
 import { BOTS_FILTERED_SINCE } from '@/content/bots';
 import { CountUp } from '@/components/CountUp';
@@ -61,6 +62,8 @@ const [sizeValue, sizeUnit, sizeDecimals] = totalBytes >= 1024 ** 3
 
 export function HomeView() {
   const { visitors, pageViews, todayVisitors, todayPageViews } = useSiteStats();
+  // "Start here" is for visitors; a signed-in student has their own section above it.
+  const signedIn = useAccount().status === 'signed-in';
 
   return (
     <>
@@ -93,7 +96,7 @@ export function HomeView() {
 
       <section className="semester-section section-wrap">
         <div className="section-heading">
-          <div><span className="section-kicker">Start here</span><h2>What are you looking for?</h2></div>
+          <div><span className="section-kicker">{signedIn ? 'All semesters' : 'Start here'}</span><h2>{signedIn ? 'Notes and past questions' : 'What are you looking for?'}</h2></div>
         </div>
         {/* Two "stacks of paper" that fan out on hover, each opening its own page; the other tools as plain links. */}
         <div className="shelf">
