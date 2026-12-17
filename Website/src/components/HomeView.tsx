@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { allFiles, isSyllabus, pastQuestionCollections, plural, semesters } from '@/content/notes';
 import { COUNTING_SINCE, useSiteStats } from '@/content/visits';
+import { BOTS_FILTERED_SINCE } from '@/content/bots';
 import { CountUp } from '@/components/CountUp';
 import { Logo } from '@/components/Logo';
 import { ChiyaCup, ChiyaUses } from '@/components/TipJar';
@@ -238,7 +239,7 @@ export function HomeView() {
             <span className="visits-label visits-label-hint" tabIndex={0} aria-describedby="visits-since">
               <span className="visits-label-title"><CalendarDays size={13} /> All time</span><small>Lifetime</small>
               <span className="visits-tip" id="visits-since" role="tooltip">
-                Counting from <strong>{COUNTING_SINCE}</strong>
+                Counting from <strong>{COUNTING_SINCE}</strong><br />Bots filtered since <strong>{BOTS_FILTERED_SINCE}</strong>
               </span>
             </span>
             <div className="visits-metrics">

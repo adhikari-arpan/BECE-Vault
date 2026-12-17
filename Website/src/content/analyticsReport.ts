@@ -9,6 +9,7 @@ import type { PDFFont, PDFImage, PDFPage } from 'pdf-lib';
 import type { AnalyticsData, DayCount, Row } from '@/content/analytics';
 import { rawCounterUrl } from '@/content/analytics';
 import { COUNTING_SINCE } from '@/content/visits';
+import { BOTS_NOTE } from '@/content/bots';
 import { SITE_HOST, SITE_URL } from '@/content/watermark';
 import { withBase } from '@/content/router';
 import { safe, wrap } from '@/content/pdfText';
@@ -295,7 +296,7 @@ export async function createPitchPdf(data: AnalyticsData, library: PitchLibrary)
   heading('Numbers you can check', M, y, 13);
   y -= 18;
   y = para(
-    'All figures come from anonymous counters in a Google Firebase database, read live when this report was made. The database only accepts “+1” from browsers, so counts can’t be raised from the website, and the counting code is open source.',
+    'All figures come from anonymous counters in a Google Firebase database, read live when this report was made. The database only accepts “+1” from browsers, so counts can’t be raised from the website, and the counting code is open source. ' + BOTS_NOTE,
     M, y, W, 9.5,
   ) - 6;
   let lx2 = M;

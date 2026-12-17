@@ -8,6 +8,7 @@ import { DownloadPitch } from '@/components/DownloadPitch';
 import { Link } from '@/components/Link';
 import { DB_HOST, loadAnalytics, loadHelpfulness, loadMembers, loadTopPagesToday, type HelpRow, type MembersData, nepalToday, rawCounterUrl, type AnalyticsData, type DayCount, type Row } from '@/content/analytics';
 import { BREAKDOWNS_SINCE, COUNTING_SINCE, COUNTRIES_SINCE, PAGES_DAILY_SINCE } from '@/content/visits';
+import { BOTS_NOTE } from '@/content/bots';
 import { SITE_LIBRARY } from '@/content/sponsor';
 import { MEMBERS_SINCE } from '@/content/members';
 import './AnalyticsView.css';
@@ -51,7 +52,7 @@ export function AnalyticsView() {
         <PageHero
           title={<>Site <em>Analytics</em></>}
           kicker="BECE Vault · Live numbers"
-          lead={`Real, anonymous visit counts for ${SITE}, counted since ${COUNTING_SINCE}.`}
+          lead={`Anonymous visit counts for ${SITE}, counted since ${COUNTING_SINCE}. ${BOTS_NOTE}`}
         />
       </section>
 
@@ -184,7 +185,7 @@ function Dashboard({ data, loading, onRefresh }: { data: AnalyticsData; loading:
       <p className="an-footnote">
         About these numbers: visitors are counted once per study session, not per click, and a page visit is every page
         opened. Everything is anonymous, with no names, IP addresses or cookies. Breakdowns by section, subject, device and
-        source began on {BREAKDOWNS_SINCE}.
+        source began on {BREAKDOWNS_SINCE}. {BOTS_NOTE}
       </p>
 
       <Verify />
@@ -530,6 +531,7 @@ function CopySummary({ data, avgDaily }: { data: AnalyticsData; avgDaily: number
     `• ${fmt(data.visitors)} visitors and ${fmt(data.pageViews)} page visits since ${COUNTING_SINCE}`,
     `• ${fmt(last30)} visitors in the last 30 days (about ${fmt(avgDaily)} a day)`,
     `• ${fmt(library.files)} note files, ${fmt(library.papers)} past exam papers, all 8 semesters`,
+    BOTS_NOTE,
     `Live numbers: https://${SITE}/analytics`,
   ].join('\n');
   const copy = () => {

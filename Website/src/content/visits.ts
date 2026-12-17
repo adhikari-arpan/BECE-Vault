@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { isBot } from '@/content/bots';
 
 /**
  * Lifetime counters stored in a Firebase Realtime Database (free Spark plan, data never
@@ -22,6 +23,7 @@ import { useSyncExternalStore } from 'react';
  *   (counters/bece-notes-country-np/visitors, from the host's lookup; see api/geo.ts).
  * - Each page's visits per day, for "Most visited pages today": counters/bece-notes-page-261201-1f0a9c2e/pageviews
  *   (the date as YYMMDD, then a hash of the address; see pageDayKey).
+ * Known bots and automated browsers aren't counted (see bots.ts): they only read the totals.
  * All anonymous: one "+1" per counter, nothing about the person is stored.
  */
 
@@ -118,6 +120,7 @@ export const COUNTRY_CODES = [
  * (e.g. in local development, where there's no /api).
  */
 async function countCountry() {
+  if (isBot()) return;
   try {
     const res = await fetch('/api/geo', { cache: 'no-store' });
     if (!res.ok) return;
@@ -132,6 +135,7 @@ async function countCountry() {
 
 /** A lifetime "+1" on a breakdown counter (no number is shown, so the reply isn't used). */
 function hitBreakdown(kind: Breakdown, key: string, counter: string) {
+  if (isBot()) return;
   // Counter names may be at most 40 characters (database rules).
   if (!DB_URL || !/^[a-z0-9-]+$/.test(key) || breakdownSite(kind, key).length > 40) return;
   void fetch(`${DB_URL}/counters/${breakdownSite(kind, key)}/${counter}.json`, { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) }).catch(() => {});
@@ -196,8 +200,9 @@ function update(key: keyof SiteStats, value: number) {
 
 const endpoint = (counter: string, day?: string) => `${DB_URL}/counters/${day ? `${SITE}-${day}` : SITE}/${counter}.json`;
 
-/** Counts (or just reads) both the lifetime counter and today's. */
-function request(counter: string, key: 'visitors' | 'pageViews', action: 'hit' | 'get') {
+/** Counts (or just reads) both the lifetime counter and today's. Bots only ever read. */
+function request(counter: string, key: 'visitors' | 'pageViews', wanted: 'hit' | 'get') {
+  const action = isBot() ? 'get' : wanted;
   const todayKey = key === 'visitors' ? 'todayVisitors' : 'todayPageViews';
   void requestOne(endpoint(counter), key, action);
   void requestOne(endpoint(counter, today()), todayKey, action);
