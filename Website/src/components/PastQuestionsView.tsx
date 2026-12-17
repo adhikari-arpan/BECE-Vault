@@ -211,8 +211,8 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
               <span>Select a subject</span>
               <span className="pastq-select-box">
                 <select value={subjectKey} onChange={(e) => pick(e.target.value)}>
-                  {sections.map((s) => <option key={s.key} value={s.key}>{s.title} ({s.papers.length})</option>)}
-                  <option value={ALL}>All subjects ({allPapers.length})</option>
+                  {sections.map((s) => <option key={s.key} value={s.key}>{s.title}</option>)}
+                  <option value={ALL}>All subjects</option>
                 </select>
                 <ChevronDown size={18} aria-hidden="true" />
               </span>
