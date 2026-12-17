@@ -188,20 +188,20 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
     <>
       <section className="semester-page-header section-wrap pqi-header pastq-header">
         <PageHero
-          back={subject ? pastQuestionsPath(semester) : allSemesters}
+          back={subject ? pastQuestionsPath(semester) : '/'}
           crumbs={[
             { label: 'Home', to: '/' },
             { label: 'Past Questions', to: allSemesters },
             subject ? { label: semester.label, to: pastQuestionsPath(semester) } : { label: semester.label },
             ...(subject ? [{ label: subject.name }] : []),
           ]}
-          backLabel={subject ? semester.label : 'All semesters'}
+          backLabel={subject ? semester.label : 'Home'}
+          besideBack={subject ? undefined : { to: allSemesters, label: 'See all semesters', icon: <LayoutGrid size={14} /> }}
           share={subject ? `${subject.name} past questions` : `${semester.label} past questions`}
           title={subject ? <>{subject.name} <em>Past Questions</em></> : <>{semester.label} <em>Past Questions</em></>}
           kicker={`Pokhara University exam papers · ${STRUCTURE_LABELS[structure]}`}
           lead={subject ? `${plural(subject.papers, 'past exam paper')} for ${subject.name}, newest first. Open any paper to read or download it.` : `${plural(allPapers.length, 'paper')}, sorted by subject and year. Pick a subject to see its papers.`}
         />
-        {!subject && <Link to={allSemesters} className="pastq-all"><LayoutGrid size={14} /> See all semesters</Link>}
       </section>
 
       <section className="section-wrap pastq-page">

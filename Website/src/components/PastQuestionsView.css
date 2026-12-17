@@ -74,12 +74,6 @@
 .pastq-notes-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--c-1d3f35); font-weight: 600; text-decoration: none; }
 .pastq-notes-link a:hover { color: #b8860b; }
 
-/* Under the title: to every semester's papers. */
-a.pastq-all { display: flex; align-items: center; gap: 7px; width: fit-content; margin: 14px auto 0; padding: 8px 15px; border-radius: 99px; border: 1px solid var(--c-dde3dc); background: var(--c-fffdf7); color: var(--c-1d3f35); font: 600 13px 'DM Sans', sans-serif; text-decoration: none; transition: border-color .15s; }
-a.pastq-all:hover { border-color: #e8c873; }
-a.pastq-all svg { color: #b8860b; }
-:root[data-theme="dark"] a.pastq-all svg { color: #f0c34a; }
-
 /* Phones: "Select a subject" drop-down in place of the subject list. */
 .pastq-select { display: none; }
 .pastq-select > span:first-child { font: 600 13px 'DM Sans', sans-serif; color: var(--c-4c5b54); }
