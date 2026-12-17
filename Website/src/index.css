@@ -1720,8 +1720,6 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 :root[data-theme="dark"] .yours { --gold: #f0c34a; --gold-soft: rgba(240,195,74,.13); }
 .yours-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
 .yours-head h2 { margin: 2px 0 0; font-size: 25px; }
-a.yours-account { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--c-dde3dc); color: var(--c-0b1f1a); font: 600 13px 'DM Sans', sans-serif; text-decoration: none; transition: border-color .15s; }
-a.yours-account:hover { border-color: #e5a927; }
 .yours-layout { display: grid; gap: 20px 32px; }
 .yours-layout.has-side { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); }
 /* A line between the subjects and the recent files. */
@@ -1767,7 +1765,7 @@ a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-off
 @media (max-width: 900px) {
   /* Phones and tablets: recent files first, then the subjects. */
   .yours-layout.has-side { grid-template-columns: minmax(0, 1fr); }
-  .yours-layout.has-side .yours-side { order: -1; padding-left: 0; border-left: 0; }
+  .yours-layout.has-side .yours-side { order: -1; padding-left: 0; border-left: 0; padding-bottom: 18px; border-bottom: 1px solid var(--c-dde3dc); }
 }
 
 /* Footer: "Share with your class" as a round icon beside the Chiya button (the footer is dark in both themes). */

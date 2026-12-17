@@ -51,7 +51,6 @@ export function YourSubjects() {
           {about && <span className="section-kicker">{about}</span>}
           <h2 id="yours-title">Welcome back{firstName ? `, ${firstName}` : ''}</h2>
         </div>
-        <Link to="/account" className="yours-account">Your account <ArrowRight size={14} /></Link>
       </div>
 
       <div className={`yours-layout ${recent.length || starredFiles.length ? 'has-side' : ''}`}>
