@@ -71,7 +71,7 @@ export function SignInDialog() {
           <GoogleLogo size={22} /> {status === 'checking' ? 'Opening Google…' : 'Continue with Google'}
         </button>
         {error && <p className="signin-error" role="alert">{error}</p>}
-        <p className="signin-note">We never see your password. Delete your account any time. <Link to="/privacy" onClick={closeSignIn}>Privacy policy</Link></p>
+        <p className="signin-note">New here? We’ll ask for your batch, college and semester next. We never see your password. Delete your account any time. <Link to="/privacy" onClick={closeSignIn}>Privacy policy</Link></p>
       </div>
     </div>,
     document.body,

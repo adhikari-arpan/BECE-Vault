@@ -29,3 +29,13 @@
 @media (prefers-reduced-motion: reduce) { .signin-backdrop, .signin-card, .signin-features li { animation: none; } }
 @media (max-width: 480px) { .signin-card { padding: 22px 16px 16px; } .signin-features { gap: 8px; } .signin-features li { padding: 10px; } }
 @media (max-width: 340px) { .signin-features { grid-template-columns: 1fr; } }
+
+/* "One last step: your details" (ProfilePrompt.tsx): the sign-in card holding the profile form. */
+.profile-prompt { outline: none; }
+.profile-prompt .signin-logo { margin: 0 auto 10px; }
+.profile-prompt .account-profile { padding-top: 0; border-top: 0; animation: none; }
+.profile-prompt .account-profile h3 { justify-content: center; }
+.profile-prompt .account-profile > p { text-align: center; }
+.profile-prompt .account-actions .account-google { width: 100%; }
+.signin-note button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.signin-note button:disabled { opacity: .6; cursor: default; }

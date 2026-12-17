@@ -4,7 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { openCookieSettings } from '@/content/consent';
 
 const CONTACT_EMAIL = 'adhikariarpan2063@gmail.com';
-const EFFECTIVE_DATE = 'December 2, 2026';
+const EFFECTIVE_DATE = 'December 17, 2026';
 
 export function PrivacyView() {
   return (
@@ -56,7 +56,7 @@ export function PrivacyView() {
             </p>
             <ul>
               <li><ShieldCheck size={16} /> Your name and email address and your Google profile picture link, as Google gives them</li>
-              <li><ShieldCheck size={16} /> Your batch, college and current semester, if you choose to add them</li>
+              <li><ShieldCheck size={16} /> Your batch, college and current semester, which we ask for when you create an account</li>
               <li><ShieldCheck size={16} /> The subjects and files you star, past papers you mark solved and the last few files you opened</li>
               <li><ShieldCheck size={16} /> Your CGPA calculator grades, so they follow you to other devices</li>
               <li><ShieldCheck size={16} /> Past papers you send while signed in, with their review links</li>

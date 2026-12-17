@@ -16,6 +16,7 @@ import { MobileMenu } from '@/components/MobileMenu';
 import { AccountButton } from '@/components/AccountButton';
 import { SignInDialog } from '@/components/SignInDialog';
 import { SignInNudge } from '@/components/SignInNudge';
+import { ProfileGate } from '@/components/ProfileGate';
 import '@/content/members';
 import '@/content/cgpaSync';
 import '@/content/structureFromBatch';
@@ -277,6 +278,7 @@ function App() {
       <TipJar />
       <SignInDialog />
       <SignInNudge />
+      <ProfileGate page={page} />
     </div>
   );
 }

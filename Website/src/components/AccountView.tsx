@@ -54,8 +54,7 @@ export function AccountView() {
 }
 
 function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profile; error: string | null }) {
-  const isNew = !profile.batch && !profile.college && !profile.semester;
-  const [editing, setEditing] = useState(isNew);
+  const [editing, setEditing] = useState(false); // missing details are asked for by ProfileGate
   const subjects = favoriteSubjects(profile);
   const starredFiles = markedFiles(profile.starredFiles);
   const solved = markedFiles(profile.solved).filter((f) => f.kind === 'paper');
@@ -77,7 +76,6 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
               {profile.batch && <span className="acc-chip"><GraduationCap size={13} /> Batch {profile.batch}</span>}
               {college && <span className="acc-chip" title={college}><Building2 size={13} /> {college}</span>}
               {semester && <span className="acc-chip"><BookOpen size={13} /> {semester}</span>}
-              {isNew && !editing && <button type="button" className="acc-chip acc-chip-add" onClick={() => setEditing(true)}>+ Add batch, college and semester</button>}
             </div>
           </div>
           <div className="acc-banner-actions">

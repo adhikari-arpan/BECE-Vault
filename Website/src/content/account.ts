@@ -72,6 +72,10 @@ export interface Profile {
   createdAt?: number;
 }
 
+/** Whether the details every account needs are all there: name, batch, college (with its name if "Other") and semester. */
+export const isProfileComplete = (p: Profile) =>
+  Boolean(p.name?.trim() && p.batch && p.college && (p.college !== 'other' || p.collegeOther?.trim()) && p.semester);
+
 export interface SentPaper { file: string; pr?: string; at: number }
 
 export interface AccountUser { uid: string; name: string; email: string; photo: string | null }
@@ -81,6 +85,8 @@ export interface AccountState {
   status: 'signed-out' | 'checking' | 'signed-in';
   user: AccountUser | null;
   profile: Profile | null;
+  /** The profile is what's really saved, not the stand-in used when it couldn't be loaded. */
+  profileLoaded: boolean;
   error: string | null;
   /** The "Sign in to BECE Vault" window (SignInDialog.tsx) is open. */
   dialogOpen: boolean;
@@ -102,7 +108,7 @@ const writeFlag = (on: boolean) => {
   }
 };
 
-let state: AccountState = { status: 'signed-out', user: null, profile: null, error: null, dialogOpen: false };
+let state: AccountState = { status: 'signed-out', user: null, profile: null, profileLoaded: false, error: null, dialogOpen: false };
 const listeners = new Set<() => void>();
 function set(next: Partial<AccountState>) {
   state = { ...state, ...next };
@@ -121,11 +127,11 @@ function loadAuth(): Promise<Auth> {
       current = user;
       if (!user) {
         writeFlag(false);
-        set({ status: 'signed-out', user: null, profile: null });
+        set({ status: 'signed-out', user: null, profile: null, profileLoaded: false });
         return;
       }
       writeFlag(true);
-      set({ status: 'checking', user: { uid: user.uid, name: user.displayName ?? '', email: user.email ?? '', photo: user.photoURL }, error: null, dialogOpen: false });
+      set({ status: 'checking', profileLoaded: false, user: { uid: user.uid, name: user.displayName ?? '', email: user.email ?? '', photo: user.photoURL }, error: null, dialogOpen: false });
       void loadProfile(user);
     });
     return auth;
@@ -160,10 +166,10 @@ async function loadProfile(user: User) {
       await userRequest('PATCH', '', { ...profile, createdAt: { '.sv': 'timestamp' } });
     }
     if (current !== user) return;
-    set({ status: 'signed-in', profile });
+    set({ status: 'signed-in', profile, profileLoaded: true });
     const starring = pendingFavorite !== null || pendingMark !== null;
     onProfileLoaded.forEach((fn) => fn(profile, isNew));
-    // First sign-in: ask for the rest of the profile (unless they signed in to star a subject: stay there).
+    // First sign-in: go to their account (ProfileGate asks for the rest of the profile), unless they signed in to star a subject: stay there.
     if (isNew && !starring) navigate('/account');
   } catch (e) {
     if (current !== user) return;
