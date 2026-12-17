@@ -88,6 +88,7 @@
 @media (max-width: 560px) {
   .pastq-header .pqi-title { font-size: 34px; }
   .pastq-header .pqi-title em { display: block; }
+  .pastq-header .pqi-lead { display: none; }
 }
 
 /* Subject list on the left (sticky), the chosen subject's papers on the right. */
