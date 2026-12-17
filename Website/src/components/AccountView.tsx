@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { BookOpen, Building2, CheckCircle2, Clock, Download, FileStack, Github, GraduationCap, LogOut, Pencil, Send, Settings, Star, Trash2, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, CheckCircle2, Clock, Download, FileStack, Github, GraduationCap, LogOut, Pencil, Send, Settings, Star, Trash2, X } from 'lucide-react';
 import { PageHero } from '@/components/PageHero';
 import { Loader } from '@/components/Loader';
 import { Link } from '@/components/Link';
@@ -24,7 +24,7 @@ export function AccountView() {
   return (
     <>
       <section className="semester-page-header content-page-header section-wrap pqi-header">
-        <PageHero title={<>Your <em>Account</em></>} kicker="Optional" lead="Your subjects, progress and saved grades, on every device. Every note stays free without an account." />
+        <PageHero title={<>Your <em>Account</em></>} lead="Your subjects, progress and saved grades, on every device. Every note stays free without an account." />
       </section>
 
       <section className="section-wrap account-page">
@@ -93,70 +93,75 @@ function Dashboard({ user, profile, error }: { user: AccountUser; profile: Profi
       {editing && <ProfileForm key={user.uid} profile={profile} onDone={() => setEditing(false)} />}
 
       <div className="acc-grid">
-        <div className="acc-col">
-          <Panel icon={<Star size={16} />} title="Your subjects" tone="gold" count={subjects.length}>
-            {subjects.length ? (
-              <div className="acc-subjects">
-                {subjects.map(({ semester: sem, subject }) => (
-                  <div key={subject.id} className="acc-subject">
-                    <Link to={subjectPath(sem, subject)}>
-                      <span className="acc-subject-icon" aria-hidden="true">{subject.icon}</span>
-                      <span className="acc-subject-text"><strong>{subject.name}</strong><small>{sem.label}</small></span>
-                    </Link>
-                    <button type="button" onClick={() => void toggleFavorite(subject.id)} aria-label={`Remove ${subject.name}`} title="Remove"><X size={14} /></button>
-                  </div>
-                ))}
-              </div>
-            ) : <Empty>Open a subject and press <b>☆ Star</b>: it shows here and at the top of the home page.</Empty>}
-          </Panel>
+        <Panel className="acc-wide" icon={<Star size={16} />} title="Your subjects" tone="gold" count={subjects.length}>
+          {subjects.length ? (
+            <div className="acc-subjects">
+              {subjects.map(({ semester: sem, subject }) => (
+                <div key={subject.id} className="acc-subject">
+                  <Link to={subjectPath(sem, subject)}>
+                    <span className="acc-subject-icon" aria-hidden="true">{subject.icon}</span>
+                    <span className="acc-subject-text"><strong>{subject.name}</strong><small>{sem.label}</small></span>
+                  </Link>
+                  <button type="button" onClick={() => void toggleFavorite(subject.id)} aria-label={`Remove ${subject.name}`} title="Remove"><X size={14} /></button>
+                </div>
+              ))}
+            </div>
+          ) : <Empty icon={<Star size={22} />} to="/notes" action="Browse subjects">Open a subject and press <b>☆ Star</b>: it shows here and at the top of the home page.</Empty>}
+        </Panel>
 
-          <Panel icon={<CheckCircle2 size={16} />} title="Past paper progress" tone="green" count={solved.length}>
-            {solved.length ? <Progress solved={solved.map((f) => f.where)} /> : <Empty>Open a past paper and press <b>Mark solved</b> to track your practice.</Empty>}
-          </Panel>
+        <Panel icon={<Clock size={16} />} title="Recently opened" tone="purple" action={recent.length ? <button type="button" className="acc-clear" onClick={() => void clearRecent()} aria-label="Clear recent files" title="Clear recent files"><Trash2 size={16} /></button> : undefined}>
+          {recent.length ? <AccountFileList files={recent} /> : <Empty icon={<Clock size={22} />}>The last files you open show here, on every device.</Empty>}
+        </Panel>
 
-          <Panel icon={<FileStack size={16} />} title="Starred files" tone="blue" count={starredFiles.length}>
-            {starredFiles.length
-              ? <AccountFileList files={starredFiles} onRemove={(f) => void toggleMark('starredFiles', f.key, MAX_STARRED_FILES)} />
-              : <Empty>Press the ☆ beside any open note or past paper to keep it here.</Empty>}
-          </Panel>
-        </div>
+        <Panel icon={<CheckCircle2 size={16} />} title="Past paper progress" tone="green" count={solved.length}>
+          {solved.length ? <Progress solved={solved.map((f) => f.where)} /> : <Empty icon={<CheckCircle2 size={22} />} to="/past-questions" action="Practice papers">Open a past paper and press <b>Mark solved</b> to track your practice.</Empty>}
+        </Panel>
 
-        <div className="acc-col acc-side">
-          <Panel icon={<Clock size={16} />} title="Recently opened" tone="purple" action={recent.length ? <button type="button" className="acc-clear" onClick={() => void clearRecent()}>Clear</button> : undefined}>
-            {recent.length ? <AccountFileList files={recent} /> : <Empty>The last files you open show here, on every device.</Empty>}
-          </Panel>
+        <Panel icon={<FileStack size={16} />} title="Starred files" tone="blue" count={starredFiles.length}>
+          {starredFiles.length
+            ? <AccountFileList files={starredFiles} onRemove={(f) => void toggleMark('starredFiles', f.key, MAX_STARRED_FILES)} />
+            : <Empty icon={<FileStack size={22} />} to="/notes" action="Browse notes">Press the ☆ beside any open note or past paper to keep it here.</Empty>}
+        </Panel>
 
-          <Panel icon={<Send size={16} />} title="Papers you sent" tone="teal" count={sent.length}>
-            {sent.length ? (
-              <ul className="acc-sent">
-                {sent.map((p, i) => (
-                  <li key={`${p.at}-${i}`}>
-                    <span><strong>{p.file.split('/').pop()}</strong><small>{new Date(p.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small></span>
-                    {p.pr && <a href={p.pr} target="_blank" rel="noreferrer" className="account-pr"><Github size={13} /> Status</a>}
-                  </li>
-                ))}
-              </ul>
-            ) : <Empty><Link to="/send-paper">Send a past paper</Link> while signed in and it’s credited to you here.</Empty>}
-          </Panel>
+        <Panel icon={<Send size={16} />} title="Papers you sent" tone="teal" count={sent.length}>
+          {sent.length ? (
+            <ul className="acc-sent">
+              {sent.map((p, i) => (
+                <li key={`${p.at}-${i}`}>
+                  <span><strong>{p.file.split('/').pop()}</strong><small>{new Date(p.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small></span>
+                  {p.pr && <a href={p.pr} target="_blank" rel="noreferrer" className="account-pr"><Github size={13} /> Status</a>}
+                </li>
+              ))}
+            </ul>
+          ) : <Empty icon={<Send size={22} />} to="/send-paper" action="Send a past paper">Papers you send while signed in are credited to you here.</Empty>}
+        </Panel>
 
-          <DataPanel />
-        </div>
+        <DataPanel />
       </div>
     </>
   );
 }
 
-/** A titled section with a coloured icon. */
-function Panel({ icon, title, tone, count, action, children }: { icon: ReactNode; title: string; tone: string; count?: number; action?: ReactNode; children: ReactNode }) {
+/** A dashboard card with a coloured icon. */
+function Panel({ icon, title, tone, count, action, className = '', children }: { icon: ReactNode; title: string; tone: string; className?: string; count?: number; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className={`acc-panel acc-tone-${tone}`}>
+    <section className={`acc-panel acc-tone-${tone} ${className}`}>
       <h3><span className="acc-panel-icon">{icon}</span> {title}{count ? <span className="acc-count">{count}</span> : null}{action}</h3>
-      {children}
+      <div className="acc-panel-body">{children}</div>
     </section>
   );
 }
 
-const Empty = ({ children }: { children: ReactNode }) => <p className="acc-empty">{children}</p>;
+/** A card with nothing in it yet: what will show here, and where to start. */
+function Empty({ icon, to, action, children }: { icon: ReactNode; to?: string; action?: string; children: ReactNode }) {
+  return (
+    <div className="acc-none">
+      <span className="acc-none-icon" aria-hidden="true">{icon}</span>
+      <p>{children}</p>
+      {to && <Link to={to} className="acc-none-link">{action} <ArrowRight size={14} /></Link>}
+    </div>
+  );
+}
 
 /** Solved papers per subject, as bars of solved / all papers. */
 function Progress({ solved }: { solved: string[] }) {
@@ -210,7 +215,7 @@ function DataPanel() {
   };
 
   return (
-    <Panel icon={<Settings size={16} />} title="Your data" tone="grey">
+    <Panel icon={<Settings size={16} />} title="Your data" tone="grey" className="acc-full">
       <p className="acc-empty">Everything saved in your account (profile, stars, progress, CGPA, papers sent) is yours.</p>
       <div className="acc-settings">
         <button type="button" className="account-secondary" onClick={() => void exportData()} disabled={busy !== null}>

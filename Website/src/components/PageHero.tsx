@@ -25,7 +25,7 @@ export function BackArrow({ to = '/', label = 'Home', inline = false }: BackProp
 
 interface Props {
   title: ReactNode;
-  kicker: ReactNode;
+  kicker?: ReactNode;
   lead?: ReactNode;
   back?: string;
   backLabel?: string;
@@ -52,7 +52,7 @@ export function PageHero({ title, kicker, lead, back, backLabel, besideBack, log
       ) : (
         <h1 className="pqi-title">{title}</h1>
       )}
-      <span className="pqi-kicker">{kicker}</span>
+      {kicker && <span className="pqi-kicker">{kicker}</span>}
       {lead && <p className="pqi-lead">{lead}</p>}
     </div>
   );
