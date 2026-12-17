@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, FolderOpen, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, FolderOpen, LayoutGrid, X } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { ShareButton } from '@/components/ShareButton';
 import { FileVote } from '@/components/FileVote';
 import { FileStarButton } from '@/components/FileStarButton';
 import { SolvedButton, SolvedTick, useSolved } from '@/components/SolvedButton';
 import { recordRecent } from '@/content/account';
+import { useAllPastQuestionsPath } from '@/content/myPastQuestions';
 import { noteFileOpened } from '@/content/signInNudge';
 import { fileMarkKey } from '@/content/fileIndex';
 import { PageHero } from '@/components/PageHero';
@@ -79,6 +80,7 @@ const newestFirst = (a: NoteFile, b: NoteFile) =>
  * curriculum switch: in the 2025 view it lists that semester's 2025 subjects, wherever their papers are filed.
  */
 export function PastQuestionsView({ semester, subject, requestedFile, renderPreview }: Props) {
+  const allSemesters = useAllPastQuestionsPath();
   const collectionFiles = useMemo(() => pastQuestionsFor(semester)?.files ?? [], [semester]);
   // A single subject's page always lists its papers where they're filed (the before-2025 semesters).
   const chosenStructure = useStructure();
@@ -186,10 +188,10 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
     <>
       <section className="semester-page-header section-wrap pqi-header pastq-header">
         <PageHero
-          back={subject ? pastQuestionsPath(semester) : pastQuestionsPath()}
+          back={subject ? pastQuestionsPath(semester) : allSemesters}
           crumbs={[
             { label: 'Home', to: '/' },
-            { label: 'Past Questions', to: pastQuestionsPath() },
+            { label: 'Past Questions', to: allSemesters },
             subject ? { label: semester.label, to: pastQuestionsPath(semester) } : { label: semester.label },
             ...(subject ? [{ label: subject.name }] : []),
           ]}
@@ -199,6 +201,7 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
           kicker={`Pokhara University exam papers · ${STRUCTURE_LABELS[structure]}`}
           lead={subject ? `${plural(subject.papers, 'past exam paper')} for ${subject.name}, newest first. Open any paper to read or download it.` : `${plural(allPapers.length, 'paper')}, sorted by subject and year. Pick a subject to see its papers.`}
         />
+        {!subject && <Link to={allSemesters} className="pastq-all"><LayoutGrid size={14} /> See all semesters</Link>}
       </section>
 
       <section className="section-wrap pastq-page">
