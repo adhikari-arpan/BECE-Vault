@@ -1716,9 +1716,10 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .signin-nudge-timer { animation-duration: 15s; } }
 
 /* Signed-in part of the home page (YourSubjects.tsx): the semester's subjects, with recent files beside them. */
-.yours { --gold: #a87408; --gold-soft: #fff4cf; padding: 24px 28px 28px; margin-bottom: 36px; border: 2px dotted var(--c-b5c0b9); border-radius: 20px; }
+.yours { --gold: #a87408; --gold-soft: #fff4cf; position: relative; padding: 28px 28px 28px; margin-bottom: 36px; border: 2px dotted var(--c-b5c0b9); border-radius: 20px; }
 :root[data-theme="dark"] .yours { --gold: #f0c34a; --gold-soft: rgba(240,195,74,.13); }
-.yours-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.yours-name { position: absolute; left: 20px; top: -1px; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 0 9px; background: var(--c-f7f7f2); color: var(--gold); font: 700 15px/1.4 'Cinzel', 'Playfair Display', serif; letter-spacing: .03em; white-space: nowrap; }
+.yours-head { display: grid; justify-items: start; gap: 14px; margin-bottom: 22px; }
 .yours-head h2 { margin: 4px 0 0; font: 600 clamp(30px, 4vw, 36px)/1.15 'Playfair Display', serif; letter-spacing: -.015em; overflow-wrap: anywhere; }
 .yours-head h2 em { font-style: italic; color: var(--gold); }
 .yours-go { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1770,7 +1771,8 @@ a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-off
 .yours-hint a { color: var(--gold); font-weight: 600; }
 @media (max-width: 900px) {
   /* Phones and tablets: recent files first, then the subjects. */
-  .yours { padding: 18px 14px; border-radius: 16px; }
+  .yours { padding: 24px 14px 18px; border-radius: 16px; }
+  .yours-name { left: 12px; }
   .yours-go { width: 100%; }
   .yours-go a { flex: 1 1 auto; }
   .yours-layout.has-side { grid-template-columns: minmax(0, 1fr); }

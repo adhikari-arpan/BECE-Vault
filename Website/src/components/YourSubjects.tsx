@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, FileQuestion, FileText, Star, Trash2 } from 'lucide-react';
+import { ArrowRight, BookOpen, FileQuestion, FileText, LockKeyhole, Star, Trash2 } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { clearRecent, isFavorite, toggleFavorite, useAccount, type Profile } from '@/content/account';
 import { semesters2025 } from '@/content/curriculum2025';
@@ -46,6 +46,8 @@ export function YourSubjects() {
 
   return (
     <section className="yours section-wrap" aria-labelledby="yours-title">
+      {/* The section's name, sitting on its dotted border. */}
+      <span className="yours-name"><LockKeyhole size={14} aria-hidden="true" /> Your Vault</span>
       <div className="yours-head">
         <div>
           {about && <span className="section-kicker">{about}</span>}
@@ -64,7 +66,7 @@ export function YourSubjects() {
           {mySemester && entries.length > 0 && (
             <div className="yours-block">
               <div className="yours-block-head">
-                <h3>This semester</h3>
+                <h3>Jump into a subject</h3>
               </div>
               <div className="yours-cards">
                 {entries.map((e) => <SubjectCard key={e.subject.id} {...e} profile={profile} structure={structure} />)}
