@@ -1716,7 +1716,7 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .signin-nudge-timer { animation-duration: 15s; } }
 
 /* Signed-in part of the home page (YourSubjects.tsx): the semester's subjects, with recent files beside them. */
-.yours { --gold: #a87408; --gold-soft: #fff4cf; padding-bottom: 30px; margin-bottom: 26px; border-bottom: 1px solid var(--c-dde3dc); }
+.yours { --gold: #a87408; --gold-soft: #fff4cf; padding: 26px 0 30px; margin-bottom: 26px; border: dotted var(--c-b5c0b9); border-width: 2px 0; }
 :root[data-theme="dark"] .yours { --gold: #f0c34a; --gold-soft: rgba(240,195,74,.13); }
 .yours-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
 .yours-head h2 { margin: 4px 0 0; font: 600 clamp(30px, 4vw, 36px)/1.15 'Playfair Display', serif; letter-spacing: -.015em; overflow-wrap: anywhere; }
