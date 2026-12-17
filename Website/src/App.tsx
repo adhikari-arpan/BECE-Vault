@@ -20,7 +20,7 @@ import { ProfileGate } from '@/components/ProfileGate';
 import '@/content/members';
 import '@/content/cgpaSync';
 import '@/content/structureFromBatch';
-import { useMyPastQuestions } from '@/content/myPastQuestions';
+import { useMySemesterPath } from '@/content/mySemester';
 import { navigate, useLocation } from '@/content/router';
 import { clearStructureOverride } from '@/content/structure';
 import { trackPageView } from '@/content/visits';
@@ -97,7 +97,7 @@ let defaultDescription = '';
  *   /send-paper                       send a past paper without GitHub (opens a pull request for review)
  *   /about, /contributors, /contributing, /privacy, /feedback, /notes, /past-questions, /pokhara-university, /be-computer-engineering, /cgpa-calculator, /pu-grading-system
  *   /syllabus, /syllabus/semester-1   the syllabus: all semesters, or one semester's courses (follows the structure switch)
- *   /past-questions                   every semester's papers; signed in, it opens their semester (?all=1 for all)
+ *   /past-questions                   every semester's papers; signed in, this and /notes open their semester (?all=1 for all)
  *   /past-questions/semester-1        a semester's past papers; ?file=<path in its folder> opens one
  *   /past-questions/semester-1/calculus-i  one subject's past papers
  *   /analytics                         live visit numbers; unlisted (linked nowhere, noindex)
@@ -127,12 +127,11 @@ function App() {
   const initialFile = subject && requestedFile ? subject.files.find((f) => fileKey(subject, f) === requestedFile) : undefined;
   const initialPaper = pastQuestions && requestedFile ? pastQuestions.files.find((f) => pastKey(f) === requestedFile) : undefined;
 
-  // Past Questions opens a signed-in student's own semester; ?all=1 shows every semester.
-  const myPapers = useMyPastQuestions();
-  const ownPapers = page === 'past-questions' && !params.has('all') ? myPapers : null;
+  // Notes and Past Questions open a signed-in student's own semester; ?all=1 shows every semester.
+  const ownSemester = useMySemesterPath(params.has('all') ? null : page === 'notes' ? '/notes' : page === 'past-questions' ? '/past-questions' : null);
   useEffect(() => {
-    if (ownPapers) navigate(ownPapers, { replace: true });
-  }, [ownPapers]);
+    if (ownSemester) navigate(ownSemester, { replace: true });
+  }, [ownSemester]);
 
   // A batch student's look at the other curriculum order on the Syllabus pages ends when they leave them.
   useEffect(() => {
@@ -163,7 +162,7 @@ function App() {
   // Every page opened (home, a semester, a subject, about...) counts as one page visit, also by part of
   // the site and subject for /analytics. Looking at /analytics or /sponsor isn't counted.
   useEffect(() => {
-    if (page === 'analytics' || page === 'sponsor' || ownPapers) return; // ownPapers: about to move on
+    if (page === 'analytics' || page === 'sponsor' || ownSemester) return; // ownSemester: about to move on
     trackPageView(pathname, sectionFor(page), page === 'subject' && semester && subject ? subjectKey(semester, subject) : undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per address; page/semester/subject follow from it
   }, [pathname]);
@@ -267,10 +266,10 @@ function App() {
         {page === 'privacy' && <PrivacyView />}
         {page === 'feedback' && <FeedbackView />}
         {page === 'send-paper' && <SendPaperView />}
-        {page === 'past-questions' && !ownPapers && <PastQuestionsIndexView />}
+        {page === 'past-questions' && !ownSemester && <PastQuestionsIndexView />}
         {page === 'pokhara-university' && <PokharaUniversityView />}
         {page === 'be-computer-engineering' && <BeceView />}
-        {page === 'notes' && <NotesIndexView />}
+        {page === 'notes' && !ownSemester && <NotesIndexView />}
         {page === 'past-questions-semester' && <PastQuestionsPage key={`${pastQuestions!.semester.id}:${third ?? ''}`} semester={pastQuestions!.semester} subject={pastSubject} requestedFile={initialPaper} />}
         {page === 'cgpa-calculator' && <CgpaView />}
         {page === 'pu-grading-system' && <GradingGuideView />}

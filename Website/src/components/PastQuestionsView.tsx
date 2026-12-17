@@ -6,7 +6,7 @@ import { FileVote } from '@/components/FileVote';
 import { FileStarButton } from '@/components/FileStarButton';
 import { SolvedButton, SolvedTick, useSolved } from '@/components/SolvedButton';
 import { recordRecent } from '@/content/account';
-import { useAllPastQuestionsPath } from '@/content/myPastQuestions';
+import { useAllSemestersPath } from '@/content/mySemester';
 import { noteFileOpened } from '@/content/signInNudge';
 import { fileMarkKey } from '@/content/fileIndex';
 import { PageHero } from '@/components/PageHero';
@@ -80,7 +80,7 @@ const newestFirst = (a: NoteFile, b: NoteFile) =>
  * curriculum switch: in the 2025 view it lists that semester's 2025 subjects, wherever their papers are filed.
  */
 export function PastQuestionsView({ semester, subject, requestedFile, renderPreview }: Props) {
-  const allSemesters = useAllPastQuestionsPath();
+  const allSemesters = useAllSemestersPath('/past-questions');
   const collectionFiles = useMemo(() => pastQuestionsFor(semester)?.files ?? [], [semester]);
   // A single subject's page always lists its papers where they're filed (the before-2025 semesters).
   const chosenStructure = useStructure();

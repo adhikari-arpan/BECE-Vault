@@ -3,6 +3,7 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { isSyllabus, normalizeName, plural, semesters, subjectPath, type Semester, type Subject } from '@/content/notes';
 import { semesters2025 } from '@/content/curriculum2025';
+import { useStayOnIndex } from '@/content/mySemester';
 import type { Structure } from '@/content/structure';
 
 const FILLER = new Set(['and', 'of', 'in', 'with', 'the', 'to', 'for', '&']);
@@ -22,10 +23,11 @@ function allSubjects(structure: Structure): Hit[] {
   return [...hits, ...extras.flatMap((sem) => sem.subjects.filter((s) => !isSyllabus(s)).map((s) => ({ subject: s, noteSemester: sem, label: sem.label })))];
 }
 
-/** Search box on the home page: find a subject's notes by name, short form, folder or course code.
+/** Search box on /notes: find a subject's notes by name, short form, folder or course code.
  * `children` (the semester cards) show while nothing is typed; results replace them while searching. */
 export function SubjectSearch({ structure, children }: { structure: Structure; children: ReactNode }) {
   const [query, setQuery] = useState('');
+  const stay = useStayOnIndex('/notes');
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const results = words.length ? allSubjects(structure).filter(({ subject }) => {
     const folder = subject.folder?.split('/').pop() ?? '';
@@ -38,7 +40,7 @@ export function SubjectSearch({ structure, children }: { structure: Structure; c
     <>
       <label className="pqi-search home-search">
         <Search size={18} />
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search notes by subject, e.g. DSA, Calculus, Machine Learning" aria-label="Search notes by subject" />
+        <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); stay(); }} placeholder="Search notes by subject, e.g. DSA, Calculus, Machine Learning" aria-label="Search notes by subject" />
         {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
       </label>
       {words.length === 0 ? children : (
