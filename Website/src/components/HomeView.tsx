@@ -100,7 +100,9 @@ export function HomeView() {
 
       <section className="semester-section section-wrap">
         <div className="section-heading">
-          <div><span className="section-kicker">{signedIn ? 'All semesters' : 'Start here'}</span><h2>{signedIn ? 'Notes and past questions' : 'What are you looking for?'}</h2></div>
+          {signedIn
+            ? <h2 className="section-line">All semesters · Notes and past questions</h2>
+            : <div><span className="section-kicker">Start here</span><h2>What are you looking for?</h2></div>}
         </div>
         {/* Two "stacks of paper" that fan out on hover, each opening its own page; the other tools as plain links. */}
         <div className="shelf">

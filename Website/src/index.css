@@ -1718,6 +1718,9 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 /* Signed-in part of the home page (YourSubjects.tsx): the semester's subjects, with recent files beside them. */
 .yours { --gold: #a87408; --gold-soft: #fff4cf; position: relative; padding: 28px 28px 28px; margin-bottom: 36px; border: 2px dotted var(--c-b5c0b9); border-radius: 20px; }
 :root[data-theme="dark"] .yours { --gold: #f0c34a; --gold-soft: rgba(240,195,74,.13); }
+/* Signed in: the shelf's heading as one line in the small-label font, a little larger. */
+h2.section-line { margin: 0; font: 500 15px/1.5 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--c-5c6b64); }
+@media (max-width: 560px) { h2.section-line { font-size: 11.5px; letter-spacing: .02em; } }
 .yours-name { position: absolute; left: 20px; top: -1px; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 0 9px; background: var(--c-f7f7f2); color: var(--gold); font: 700 15px/1.4 'Cinzel', 'Playfair Display', serif; letter-spacing: .03em; white-space: nowrap; }
 .yours-head { display: grid; justify-items: start; gap: 14px; margin-bottom: 22px; }
 .yours-head h2 { margin: 4px 0 0; font: 600 clamp(30px, 4vw, 36px)/1.15 'Playfair Display', serif; letter-spacing: -.015em; overflow-wrap: anywhere; }
