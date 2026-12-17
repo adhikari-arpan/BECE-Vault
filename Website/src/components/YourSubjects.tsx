@@ -144,7 +144,7 @@ function FileRows({ files }: { files: IndexedFile[] }) {
         <li key={f.key}>
           <Link to={f.href}>
             <span className="yours-file-icon">{f.kind === 'paper' ? <FileQuestion size={16} /> : <FileText size={16} />}</span>
-            <span><strong>{f.title}</strong><small>{f.where}</small></span>
+            <span><strong>{f.title}</strong>{/* Just the subject: the semester would push it onto a second line. */}<small>{f.where.split(' · ')[0]}</small></span>
           </Link>
         </li>
       ))}

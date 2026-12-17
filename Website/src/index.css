@@ -1684,41 +1684,42 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .signin-nudge-timer { animation-duration: 15s; } }
 
 /* Signed-in part of the home page (YourSubjects.tsx): the semester's subjects, with recent files beside them. */
-.yours { --gold: #a87408; --gold-soft: #fff4cf; padding-bottom: 34px; }
+.yours { --gold: #a87408; --gold-soft: #fff4cf; padding-bottom: 30px; margin-bottom: 26px; border-bottom: 1px solid var(--c-dde3dc); }
 :root[data-theme="dark"] .yours { --gold: #f0c34a; --gold-soft: rgba(240,195,74,.13); }
-.yours-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 22px; }
-.yours-head h2 { margin: 4px 0 0; }
-a.yours-account { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--c-dde3dc); color: var(--c-0b1f1a); font: 600 13px 'DM Sans', sans-serif; text-decoration: none; transition: border-color .15s; }
+.yours-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.yours-head h2 { margin: 2px 0 0; font-size: 25px; }
+a.yours-account { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--c-dde3dc); color: var(--c-0b1f1a); font: 600 13px 'DM Sans', sans-serif; text-decoration: none; transition: border-color .15s; }
 a.yours-account:hover { border-color: #e5a927; }
-.yours-layout { display: grid; gap: 28px 36px; }
+.yours-layout { display: grid; gap: 20px 32px; }
 .yours-layout.has-side { grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); }
-.yours-main, .yours-side { display: grid; align-content: start; gap: 26px; min-width: 0; }
-.yours-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.yours-block-head h3 { margin: 0; font: 700 15px 'DM Sans', sans-serif; color: var(--c-0b1f1a); }
+.yours-main, .yours-side { display: grid; align-content: start; gap: 20px; min-width: 0; }
+.yours-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+.yours-block-head h3 { margin: 0; font: 700 14px 'DM Sans', sans-serif; color: var(--c-0b1f1a); }
 .yours-block-head a, .yours-block-head button { flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--c-5c6b64); font: 600 12.5px 'DM Sans', sans-serif; text-decoration: none; cursor: pointer; }
 .yours-block-head a:hover, .yours-block-head button:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 
-.yours-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-.yours-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border-radius: 16px; border: 1px solid var(--c-dde3dc); background: var(--c-fffdf7); color: var(--c-0b1f1a); text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
-.yours-card:hover { border-color: #e5a927; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(var(--shadow-rgb), .1); }
-.yours-card strong { font: 700 15px/1.35 'DM Sans', sans-serif; }
-.yours-code { padding: 5px 9px; border-radius: 8px; background: var(--gold-soft); color: var(--gold); font: 500 12px/1.3 'DM Mono', monospace; letter-spacing: .04em; }
+.yours-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+/* A slim row: the code on the left, the name with its counts under it, the star on the right. */
+.yours-card { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); align-content: center; gap: 2px 12px; padding: 10px 44px 10px 12px; border-radius: 13px; border: 1px solid var(--c-dde3dc); background: var(--c-fffdf7); color: var(--c-0b1f1a); text-decoration: none; transition: border-color .15s; }
+.yours-card:hover { border-color: #e5a927; }
+.yours-card strong { font: 700 14px/1.3 'DM Sans', sans-serif; }
+.yours-code { grid-row: 1 / span 2; align-self: center; justify-self: stretch; padding: 6px 0; border-radius: 8px; text-align: center; background: var(--gold-soft); color: var(--gold); font: 500 11.5px/1.3 'DM Mono', monospace; letter-spacing: .02em; }
 /* The subject's link covers the card; the star and the past papers link sit above it. */
 a.yours-card-link { color: inherit; text-decoration: none; }
 a.yours-card-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 a.yours-card-link:focus-visible { outline: none; }
 a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-offset: 2px; }
-.yours-star { position: absolute; top: 8px; right: 8px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--c-7d8b84); cursor: pointer; transition: background .15s, color .15s; }
+.yours-star { position: absolute; top: calc(50% - 18px); right: 5px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--c-7d8b84); cursor: pointer; transition: background .15s, color .15s; }
 .yours-star:hover { background: var(--gold-soft); color: var(--gold); }
 .yours-star.is-on { color: #e5a927; }
-.yours-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: auto; font: 500 12.5px 'DM Sans', sans-serif; color: var(--c-5c6b64); }
+.yours-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 11px; font: 500 12px 'DM Sans', sans-serif; color: var(--c-5c6b64); }
 .yours-meta a { position: relative; z-index: 1; color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
 .yours-meta a:hover { color: var(--gold); }
 .yours-card-elective { border-style: dashed; background: transparent; }
 .yours-card-elective .yours-meta { gap: 5px; }
 
 .yours-files { display: grid; gap: 2px; margin: 0 -10px; padding: 0; list-style: none; }
-.yours-files a { display: flex; align-items: flex-start; gap: 12px; padding: 9px 10px; border-radius: 12px; color: var(--c-0b1f1a); text-decoration: none; transition: background .15s; }
+.yours-files a { display: flex; align-items: flex-start; gap: 11px; padding: 7px 10px; border-radius: 12px; color: var(--c-0b1f1a); text-decoration: none; transition: background .15s; }
 .yours-files a:hover { background: var(--gold-soft); }
 .yours-file-icon { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 9px; background: var(--gold-soft); color: var(--gold); }
 .yours-files a > span:last-child { display: grid; gap: 2px; min-width: 0; }
@@ -1731,15 +1732,6 @@ a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-off
   .yours-layout.has-side { grid-template-columns: minmax(0, 1fr); }
   .yours-side { order: -1; }
 }
-@media (max-width: 560px) {
-  /* Compact rows: code, then name and counts beside it. */
-  .yours-cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .yours-card { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 3px 12px; padding: 13px 50px 13px 13px; }
-  .yours-code { grid-row: 1 / span 2; align-self: center; justify-self: start; padding: 5px 7px; font-size: 11.5px; }
-  .yours-card strong { font-size: 14.5px; }
-  .yours-star { top: 50%; margin-top: -20px; width: 40px; height: 40px; }
-}
-@media (prefers-reduced-motion: reduce) { .yours-card:hover { transform: none; } }
 
 /* Footer: "Share with your class" as a round icon beside the Chiya button (the footer is dark in both themes). */
 .footer-brand-actions { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
