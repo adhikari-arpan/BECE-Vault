@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, FolderOpen, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, FolderOpen, X } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { ShareButton } from '@/components/ShareButton';
 import { FileVote } from '@/components/FileVote';
@@ -184,7 +184,7 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
 
   return (
     <>
-      <section className="semester-page-header section-wrap pqi-header">
+      <section className="semester-page-header section-wrap pqi-header pastq-header">
         <PageHero
           back={subject ? pastQuestionsPath(semester) : pastQuestionsPath()}
           crumbs={[
@@ -205,6 +205,19 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
         <SendPaperBanner subject={subject?.name.replace(/&/g, 'and')} folder={subject?.folder} />
         {sections.length ? (
         <div className="pastq-layout">
+          {/* Phones: the subjects as a drop-down, instead of a row to scroll sideways. */}
+          {sections.length > 1 && (
+            <label className="pastq-select">
+              <span>Select a subject</span>
+              <span className="pastq-select-box">
+                <select value={subjectKey} onChange={(e) => pick(e.target.value)}>
+                  {sections.map((s) => <option key={s.key} value={s.key}>{s.title} ({s.papers.length})</option>)}
+                  <option value={ALL}>All subjects ({allPapers.length})</option>
+                </select>
+                <ChevronDown size={18} aria-hidden="true" />
+              </span>
+            </label>
+          )}
           {/* Subjects: pick one and only its papers are listed. */}
           <nav className="pastq-subjects" aria-label="Subjects">
             {sections.map((s) => (
