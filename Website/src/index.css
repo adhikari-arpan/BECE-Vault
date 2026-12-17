@@ -1716,7 +1716,7 @@ button.solved-button:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .signin-nudge-timer { animation-duration: 15s; } }
 
 /* Signed-in part of the home page (YourSubjects.tsx): the semester's subjects, with recent files beside them. */
-.yours { --gold: #a87408; --gold-soft: #fff4cf; padding: 26px 0 30px; margin-bottom: 26px; border: dotted var(--c-b5c0b9); border-width: 2px 0; }
+.yours { --gold: #a87408; --gold-soft: #fff4cf; padding: 24px 28px 28px; margin-bottom: 36px; border: 2px dotted var(--c-b5c0b9); border-radius: 20px; }
 :root[data-theme="dark"] .yours { --gold: #f0c34a; --gold-soft: rgba(240,195,74,.13); }
 .yours-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
 .yours-head h2 { margin: 4px 0 0; font: 600 clamp(30px, 4vw, 36px)/1.15 'Playfair Display', serif; letter-spacing: -.015em; overflow-wrap: anywhere; }
@@ -1765,6 +1765,7 @@ a.yours-card-link:focus-visible::after { outline: 2px solid #e5a927; outline-off
 .yours-hint a { color: var(--gold); font-weight: 600; }
 @media (max-width: 900px) {
   /* Phones and tablets: recent files first, then the subjects. */
+  .yours { padding: 18px 14px; border-radius: 16px; }
   .yours-layout.has-side { grid-template-columns: minmax(0, 1fr); }
   .yours-layout.has-side .yours-side { order: -1; padding-left: 0; border-left: 0; padding-bottom: 18px; border-bottom: 1px solid var(--c-dde3dc); }
 }
