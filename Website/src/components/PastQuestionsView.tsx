@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, FolderOpen, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, FolderOpen, LayoutGrid, X } from 'lucide-react';
 import { Link } from '@/components/Link';
 import { ShareButton } from '@/components/ShareButton';
 import { FileVote } from '@/components/FileVote';
 import { FileStarButton } from '@/components/FileStarButton';
 import { SolvedButton, SolvedTick, useSolved } from '@/components/SolvedButton';
 import { recordRecent } from '@/content/account';
+import { useAllSemestersPath } from '@/content/mySemester';
 import { noteFileOpened } from '@/content/signInNudge';
 import { fileMarkKey } from '@/content/fileIndex';
 import { PageHero } from '@/components/PageHero';
@@ -79,6 +80,7 @@ const newestFirst = (a: NoteFile, b: NoteFile) =>
  * curriculum switch: in the 2025 view it lists that semester's 2025 subjects, wherever their papers are filed.
  */
 export function PastQuestionsView({ semester, subject, requestedFile, renderPreview }: Props) {
+  const allSemesters = useAllSemestersPath('/past-questions');
   const collectionFiles = useMemo(() => pastQuestionsFor(semester)?.files ?? [], [semester]);
   // A single subject's page always lists its papers where they're filed (the before-2025 semesters).
   const chosenStructure = useStructure();
@@ -184,16 +186,17 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
 
   return (
     <>
-      <section className="semester-page-header section-wrap pqi-header">
+      <section className="semester-page-header section-wrap pqi-header pastq-header">
         <PageHero
-          back={subject ? pastQuestionsPath(semester) : pastQuestionsPath()}
+          back={subject ? pastQuestionsPath(semester) : '/'}
           crumbs={[
             { label: 'Home', to: '/' },
-            { label: 'Past Questions', to: pastQuestionsPath() },
+            { label: 'Past Questions', to: allSemesters },
             subject ? { label: semester.label, to: pastQuestionsPath(semester) } : { label: semester.label },
             ...(subject ? [{ label: subject.name }] : []),
           ]}
-          backLabel={subject ? semester.label : 'All semesters'}
+          backLabel={subject ? semester.label : 'Home'}
+          besideBack={subject ? undefined : { to: allSemesters, label: 'See all semesters', icon: <LayoutGrid size={14} /> }}
           share={subject ? `${subject.name} past questions` : `${semester.label} past questions`}
           title={subject ? <>{subject.name} <em>Past Questions</em></> : <>{semester.label} <em>Past Questions</em></>}
           kicker={`Pokhara University exam papers · ${STRUCTURE_LABELS[structure]}`}
@@ -205,6 +208,19 @@ export function PastQuestionsView({ semester, subject, requestedFile, renderPrev
         <SendPaperBanner subject={subject?.name.replace(/&/g, 'and')} folder={subject?.folder} />
         {sections.length ? (
         <div className="pastq-layout">
+          {/* Phones: the subjects as a drop-down, instead of a row to scroll sideways. */}
+          {sections.length > 1 && (
+            <label className="pastq-select">
+              <span>Select a subject</span>
+              <span className="pastq-select-box">
+                <select value={subjectKey} onChange={(e) => pick(e.target.value)}>
+                  {sections.map((s) => <option key={s.key} value={s.key}>{s.title}</option>)}
+                  <option value={ALL}>All subjects</option>
+                </select>
+                <ChevronDown size={18} aria-hidden="true" />
+              </span>
+            </label>
+          )}
           {/* Subjects: pick one and only its papers are listed. */}
           <nav className="pastq-subjects" aria-label="Subjects">
             {sections.map((s) => (

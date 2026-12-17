@@ -43,6 +43,7 @@ import { useResizableSidebar } from '@/components/useResizableSidebar';
 import { DownloadButton } from '@/components/DownloadButton';
 import { formatSize, isSyllabusFolder, normalizeName, pastQuestionFolders, pastSubjectPath, plural, semesterPath, semesters, subjectPath, type FileKind, type NoteFile, type PastQuestionFolder, type Semester, type Subject } from '@/content/notes';
 import { semester2025For } from '@/content/curriculum2025';
+import { useAllSemestersPath } from '@/content/mySemester';
 import { useStructure } from '@/content/structure';
 
 /** Read or Browse, remembered across subjects. */
@@ -105,6 +106,7 @@ export function SubjectView({ semester, subject, requestedFile }: SubjectViewPro
     noteFileOpened();
   }, [activeFile]);
   const openFile = (file: NoteFile) => navigate(subjectPath(semester, subject, file), { replace: true });
+  const allSemesters = useAllSemestersPath('/notes');
   const closeFile = () => navigate(subjectPath(semester, subject), { replace: true });
   // In the 2025 view, this subject "belongs" to its 2025 semester (e.g. Applied Physics → Semester I),
   // even though its notes are filed under the earlier one.
@@ -130,11 +132,11 @@ export function SubjectView({ semester, subject, requestedFile }: SubjectViewPro
   return (
     <>
       <section className="subject-page">
-        <div className="subject-topline">
+        <div className={`subject-topline${activeFile ? ' has-file' : ''}`}>
           <BackArrow to={semesterPath(homeSemester)} label={homeSemester.label} inline />
           <Breadcrumbs items={[
             { label: 'Home', to: '/' },
-            { label: 'Notes', to: '/notes' },
+            { label: 'Notes', to: allSemesters },
             { label: homeSemester.label, to: semesterPath(homeSemester) },
             activeFile ? { label: subject.name, to: subjectPath(semester, subject) } : { label: subject.name },
             ...(activeFile ? [{ label: activeFile.name.replace(/\.[a-z0-9]+$/i, '') }] : []),
@@ -142,8 +144,8 @@ export function SubjectView({ semester, subject, requestedFile }: SubjectViewPro
           {/* Browse (everything, by unit) or Read (the viewer, with the file list beside it). */}
           {subject.files.length > 0 && (
             <div className="view-switch" role="group" aria-label="View">
-              <button aria-pressed={!reading} onClick={() => { setMode('browse'); if (activeFile) closeFile(); }}><LayoutGrid size={14} /> Browse</button>
-              <button aria-pressed={reading} onClick={() => setMode('read')}><BookOpen size={14} /> Read</button>
+              <button aria-label="Browse" aria-pressed={!reading} onClick={() => { setMode('browse'); if (activeFile) closeFile(); }}><LayoutGrid size={14} /> <span>Browse</span></button>
+              <button aria-label="Read" aria-pressed={reading} onClick={() => setMode('read')}><BookOpen size={14} /> <span>Read</span></button>
             </div>
           )}
           {/* The open file's controls, on this line rather than in a bar above the file. */}

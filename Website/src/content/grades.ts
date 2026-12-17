@@ -28,6 +28,15 @@ export function gradeRange(index: number) {
   return `${g.min}–${GRADES[index - 1].min - 1}`;
 }
 
+/** The CGPA (or SGPA) range that works out to a grade, matching overallGrade: "4.00", "3.70 – 3.99", "Below 1.00". */
+export function gradeCgpaRange(index: number) {
+  const g = GRADES[index];
+  if (index === 0) return g.point.toFixed(2);
+  const top = GRADES[index - 1].point;
+  if (g.letter === 'F') return `Below ${top.toFixed(2)}`;
+  return `${g.point.toFixed(2)} – ${(top - 0.01).toFixed(2)}`;
+}
+
 /** Where the rules above come from, and when they were checked. */
 export const GRADING_SOURCE = {
   url: 'https://pu.edu.np/examination/academic-system/',

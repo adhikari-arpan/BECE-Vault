@@ -18,9 +18,29 @@ a.pqi-home:hover::after, a.pqi-home:focus-visible::after { opacity: 1; transform
 a.pqi-home.pqi-home-inline { position: relative; left: auto; top: auto; margin-bottom: 14px; }
 .pqi-title-row { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
 .contributing-header .contribute-actions { justify-content: center; }
+/* A link beside the back arrow. Without room next to the title, the two get a row of their own above it,
+   in place of the breadcrumbs (which lead to the same pages). */
+a.pqi-beside-back { position: absolute; left: 54px; top: 9px; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 99px; border: 1px solid var(--c-dde3dc); background: var(--c-fffdf7); color: var(--c-1d3f35); font: 600 13px 'DM Sans', sans-serif; white-space: nowrap; text-decoration: none; transition: border-color .15s; }
+a.pqi-beside-back:hover { border-color: #e8c873; }
+a.pqi-beside-back svg { color: #b8860b; }
+:root[data-theme="dark"] a.pqi-beside-back svg { color: #f0c34a; }
+/* Computers: the breadcrumbs sit at the left, above the back arrow; the title stays centred. */
+@media (min-width: 1181px) {
+  .pqi-hero.has-crumbs { padding-top: 26px; }
+  .pqi-hero.has-crumbs > .crumbs { position: absolute; left: 0; top: 0; margin: 0; }
+  .pqi-hero.has-crumbs > .crumbs ol { justify-content: flex-start; }
+  .pqi-hero.has-crumbs > a.pqi-home, .pqi-hero.has-crumbs > .share.share-round { top: 32px; }
+  .pqi-hero.has-crumbs > a.pqi-beside-back { top: 35px; }
+}
+@media (max-width: 1180px) {
+  .pqi-hero.has-beside-back { padding-top: 60px; }
+  .pqi-hero.has-beside-back > .crumbs { display: none; }
+}
 @media (max-width: 560px) {
+  a.pqi-beside-back { left: 46px; top: 2px; }
   .pqi-title { font-size: 38px; }
   .pqi-hero { padding: 0 48px; }
+  .pqi-hero.has-beside-back { padding-top: 52px; }
   a.pqi-home { width: 38px; height: 38px; top: 2px; }
   .pqi-hero .pqi-lead { font-size: 13.5px; white-space: normal; }
 }

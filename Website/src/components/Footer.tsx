@@ -5,6 +5,7 @@ import { openTipJar } from '@/content/tipJar';
 import { openCookieSettings } from '@/content/consent';
 import { semesterPath, semesters } from '@/content/notes';
 import { Link } from '@/components/Link';
+import { ShareButton } from '@/components/ShareButton';
 
 const CONTACT_EMAIL = 'adhikariarpan2063@gmail.com';
 const REPO_URL = 'https://github.com/adhikari-arpan/BECE-Vault';
@@ -31,7 +32,10 @@ export function Footer() {
                 {pageViews !== null && <span className="footer-visits"><MousePointerClick size={13} /> {formatCount(pageViews)} page visits</span>}
               </span>
             )}
-            <button className="footer-chiya-button" onClick={openTipJar}><Coffee size={15} /> Buy me a Chiya</button>
+            <div className="footer-brand-actions">
+              <button className="footer-chiya-button" onClick={openTipJar}><Coffee size={15} /> Buy me a Chiya</button>
+              <ShareButton variant="footer" title="Free notes and past papers for PU BE Computer Engineering" />
+            </div>
           </div>
 
           <nav className="footer-col" aria-label="Semesters">

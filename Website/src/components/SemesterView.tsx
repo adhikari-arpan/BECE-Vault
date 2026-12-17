@@ -1,6 +1,7 @@
-import { ArrowRight, FileStack, FileText } from 'lucide-react';
+import { ArrowRight, FileStack, FileText, LayoutGrid } from 'lucide-react';
 import { findSyllabus, pastQuestionsFor, pastQuestionsPath, isSyllabus, plural, subjectPath, type Semester, type Subject } from '@/content/notes';
 import { semesters2025 } from '@/content/curriculum2025';
+import { useAllSemestersPath } from '@/content/mySemester';
 import { useStructure } from '@/content/structure';
 import { pastQuestionCount } from '@/content/pastQuestions';
 import { Link } from '@/components/Link';
@@ -26,6 +27,7 @@ const syllabusOf = (semester: Semester) => semester.subjects.find(isSyllabus);
 
 export function SemesterView({ semester }: SemesterViewProps) {
   const structure = useStructure();
+  const allSemesters = useAllSemestersPath('/notes');
   const isCourseSemester = /^\d+$/.test(semester.id);
   const in2025 = structure === '2025' && isCourseSemester;
   const syllabus = syllabusOf(semester);
@@ -54,9 +56,8 @@ export function SemesterView({ semester }: SemesterViewProps) {
     <>
       <section className="semester-page-header section-wrap pqi-header">
         <PageHero
-          back="/notes"
-          crumbs={[{ label: 'Home', to: '/' }, { label: 'Notes', to: '/notes' }, { label: semester.label }]}
-          backLabel="All semesters"
+          besideBack={{ to: allSemesters, label: 'See all semesters', icon: <LayoutGrid size={14} /> }}
+          crumbs={[{ label: 'Home', to: '/' }, { label: 'Notes', to: allSemesters }, { label: semester.label }]}
           share={`${semester.label} notes`}
           title={<AccentLast text={semester.label} />}
           kicker={`${semester.year} · Notes`}

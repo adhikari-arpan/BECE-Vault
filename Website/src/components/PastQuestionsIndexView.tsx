@@ -6,6 +6,7 @@ import { SendPaperBanner } from '@/components/SendPaperBanner';
 import { StructureToggle } from '@/components/StructureToggle';
 import { normalizeName, pastQuestionCollections, pastQuestionsPath, pastSubjectPath, plural } from '@/content/notes';
 import { pastQuestionSubjects } from '@/content/pastQuestions';
+import { useStayOnIndex } from '@/content/mySemester';
 import { useStructure } from '@/content/structure';
 import './PastQuestionsIndexView.css';
 
@@ -25,6 +26,7 @@ export function PastQuestionsIndexView() {
 
   // Search by subject: name, folder or short form ("dsa", "data struct", "AI"), across every semester.
   const [query, setQuery] = useState('');
+  const stay = useStayOnIndex('/past-questions');
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const results = words.length ? pastQuestionCollections.flatMap(({ semester }) =>
     pastQuestionSubjects(semester, structure)
@@ -51,7 +53,7 @@ export function PastQuestionsIndexView() {
         <SendPaperBanner />
         <label className="pqi-search">
           <Search size={18} />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by subject, e.g. DSA, Calculus, Machine Learning" aria-label="Search past questions by subject" />
+          <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); stay(); }} placeholder="Search by subject, e.g. DSA, Calculus, Machine Learning" aria-label="Search past questions by subject" />
           {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
         </label>
 

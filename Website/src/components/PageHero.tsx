@@ -25,10 +25,12 @@ export function BackArrow({ to = '/', label = 'Home', inline = false }: BackProp
 
 interface Props {
   title: ReactNode;
-  kicker: ReactNode;
+  kicker?: ReactNode;
   lead?: ReactNode;
   back?: string;
   backLabel?: string;
+  /** A second link right beside the back arrow, e.g. "All semesters". */
+  besideBack?: { to: string; label: string; icon?: ReactNode };
   /** Shown beside the title (e.g. a logo). */
   logo?: ReactNode;
   /** Adds a Share button on the right; this is the text shared with the link. */
@@ -38,10 +40,11 @@ interface Props {
 }
 
 /** Page heading: back arrow on the left, a centred title with a gold accent, a small kicker and a one-line lead. */
-export function PageHero({ title, kicker, lead, back, backLabel, logo, share, crumbs }: Props) {
+export function PageHero({ title, kicker, lead, back, backLabel, besideBack, logo, share, crumbs }: Props) {
   return (
-    <div className="pqi-hero">
+    <div className={`pqi-hero${crumbs ? ' has-crumbs' : ''}${besideBack ? ' has-beside-back' : ''}`}>
       <BackArrow to={back} label={backLabel} />
+      {besideBack && <Link to={besideBack.to} className="pqi-beside-back">{besideBack.icon} {besideBack.label}</Link>}
       {share && <ShareButton title={share} variant="round" />}
       {crumbs && <Breadcrumbs items={crumbs} />}
       {logo ? (
@@ -49,7 +52,7 @@ export function PageHero({ title, kicker, lead, back, backLabel, logo, share, cr
       ) : (
         <h1 className="pqi-title">{title}</h1>
       )}
-      <span className="pqi-kicker">{kicker}</span>
+      {kicker && <span className="pqi-kicker">{kicker}</span>}
       {lead && <p className="pqi-lead">{lead}</p>}
     </div>
   );
