@@ -158,7 +158,7 @@ export function HomeView() {
       {/* Ask students to pass the site on: shares in class groups are how most new visitors arrive. */}
       <section className="section-wrap home-share-wrap">
         <div className="home-share">
-          <p><strong>Know someone in BECE?</strong> Share BECE Vault with your class.</p>
+          <p><strong>Know someone in BECE?</strong> <span>Share BECE Vault with your class.</span></p>
           <ShareButton title="Free notes and past papers for PU BE Computer Engineering" variant="pill" />
         </div>
       </section>
