@@ -95,21 +95,32 @@
 .cgpa-semester-foot { font: 500 10.5px 'DM Mono', monospace; color: var(--c-7d8b84); text-align: right; }
 .cgpa-semester .course-table-wrap { margin-bottom: 10px; }
 .cgpa-info h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font: 600 17px 'DM Sans', sans-serif; }
-.cgpa-grade-chips { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 6px; }
-.cgpa-grade-chips li { display: grid; justify-items: center; gap: 1px; padding: 8px 2px; border: 1px solid var(--c-e7ebe6); border-radius: 10px; }
-.cgpa-grade-chips strong { font: 700 15px 'DM Mono', monospace; color: var(--c-0b1f1a); }
-.cgpa-grade-chips span { font: 600 11px 'DM Mono', monospace; color: #b8860b; }
-.cgpa-grade-chips small { font: 500 10px 'DM Mono', monospace; color: var(--c-7d8b84); }
-.cgpa-grade-chips li.fail strong, .cgpa-grade-chips li.fail span { color: var(--c-be4a36); }
-.cgpa-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0 0 14px; font-size: 12.5px; line-height: 1.5; }
-.cgpa-facts dt { font: 600 10px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--c-5c6b64); padding-top: 2px; }
+.cgpa-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 22px; align-items: start; margin: 0 0 16px; }
+.cgpa-scale-table { width: 100%; border-collapse: collapse; font-size: 12.5px; color: var(--c-1d3f35); }
+.cgpa-scale-table th, .cgpa-scale-table td { padding: 6px 4px; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--c-e7ebe6); }
+.cgpa-scale-table td { font: 500 12px 'DM Mono', monospace; }
+.cgpa-scale-table thead th { font: 600 11px 'DM Sans', sans-serif; color: var(--c-5c6b64); }
+.cgpa-scale-table td:first-child { font-weight: 600; color: var(--c-0b1f1a); }
+.cgpa-scale-table tbody tr:last-child > * { border-bottom: 0; }
+.cgpa-scale-table tbody th span { display: inline-block; min-width: 34px; padding: 2px 6px; border-radius: 7px; background: var(--c-e6eee8); font: 700 13px 'DM Mono', monospace; color: var(--c-0b1f1a); }
+.cgpa-scale-table .fail th span { background: var(--c-f9e3dd); color: var(--c-be4a36); }
+.cgpa-rules { display: grid; gap: 10px; min-width: 0; }
+.cgpa-formula { padding: 12px 14px; border: 1px solid var(--c-e7ebe6); border-radius: 12px; text-align: center; }
+.cgpa-formula h4 { margin: 0 0 8px; font: 600 12.5px 'DM Sans', sans-serif; color: var(--c-0b1f1a); }
+.cgpa-formula p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--c-5c6b64); }
+.cgpa-formula .cgpa-formula-math { margin-bottom: 8px; font-size: 14px; color: var(--c-1d3f35); }
+.cgpa-fraction { display: inline-grid; font-weight: 600; }
+.cgpa-fraction > span:first-child { padding: 0 10px 5px; border-bottom: 1.5px solid currentColor; }
+.cgpa-fraction > span:last-child { padding-top: 5px; }
+.cgpa-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cgpa-term { white-space: nowrap; }
+.cgpa-facts { margin: 0; font-size: 12.5px; line-height: 1.5; }
+.cgpa-facts div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--c-e7ebe6); }
+.cgpa-facts div:last-child { border-bottom: 0; }
+.cgpa-facts dt { color: var(--c-5c6b64); }
 .cgpa-facts dd { margin: 0; color: var(--c-1d3f35); }
 .cgpa-source { margin: 0 0 6px; padding-top: 10px; border-top: 1px dashed var(--c-dde3dc); font-size: 11px; line-height: 1.55; color: var(--c-7d8b84); }
 .cgpa-source a { display: inline-flex; align-items: center; gap: 3px; color: #1f7a5a; }
-@media (max-width: 560px) {
-  .cgpa-facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .cgpa-facts dd { margin-bottom: 6px; }
-}
 @media (max-width: 900px) {
   .cgpa-layout { grid-template-columns: minmax(0, 1fr); }
   .cgpa-summary { position: sticky; top: 62px; z-index: 5; }

@@ -5,7 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { CgpaUploadDialog } from '@/components/CgpaUploadDialog';
 import { ElectiveInput } from '@/components/ElectiveInput';
 import { electiveNames } from '@/content/notes';
-import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradePoint, gradeRange, overallGrade, cgpaToPercentage } from '@/content/grades';
+import { DEANS_LIST_GPA, DISTINCTION_CGPA, GRADES, GRADING_SOURCE, MIN_CGPA, formatGpa, gradeCgpaRange, gradePoint, gradeRange, overallGrade, cgpaToPercentage } from '@/content/grades';
 import { cleanEntries, computeResults, curriculumFor, emptyEntry, hasEntries, isElectiveSlot, type Entries, type SemesterEntry } from '@/content/cgpa';
 import { useBatchStructure, setStructure, useStructure, type Structure } from '@/content/structure';
 import {
@@ -430,26 +430,53 @@ function CgpaCalculator({ mode, onMode }: { mode: CgpaMode; onMode: (m: CgpaMode
             <p className="cgpa-guide-link">
               Want the full rules, with worked examples? Read the <Link to="/pu-grading-system">PU grading system guide</Link>.
             </p>
-            <ul className="cgpa-grade-chips" aria-label="Grade, grade point and final score">
-              {GRADES.map((g, i) => (
-                <li key={g.letter} className={g.letter === 'F' ? 'fail' : ''}>
-                  <strong>{g.letter}</strong>
-                  <span>{g.point.toFixed(1)}</span>
-                  <small>{gradeRange(i)}%</small>
-                </li>
-              ))}
-            </ul>
-            <dl className="cgpa-facts">
-              <dt>Final score</dt><dd>50% internal + 50% external · pass needs 45% in each</dd>
-              <dt>SGPA / CGPA</dt><dd>Σ(credit × grade point) ÷ Σ credits · one semester / all semesters</dd>
-              <dt>Fail (F)</dt><dd>Counts as 0.0 until retaken; the new grade replaces it</dd>
-              <dt>Minimum CGPA</dt><dd>{MIN_CGPA.toFixed(1)} to stay in the program and graduate</dd>
-              <dt>Distinction</dt><dd>CGPA {DISTINCTION_CGPA.toFixed(2)}+ · Dean's List {DEANS_LIST_GPA.toFixed(1)}+</dd>
-              <dt>CGPA to %</dt><dd>PU’s official table: 2.00 = 60% up to 4.00 = 90% · <Link to="/pu-grading-system#cgpa-to-percentage" className="cgpa-facts-link">How it’s converted</Link></dd>
-            </dl>
+            <div className="cgpa-glance">
+              <table className="cgpa-scale-table">
+                <thead>
+                  <tr><th scope="col">CGPA / SGPA</th><th scope="col">Grade</th><th scope="col">Subject marks</th><th scope="col">Point</th></tr>
+                </thead>
+                <tbody>
+                  {GRADES.map((g, i) => (
+                    <tr key={g.letter} className={g.letter === 'F' ? 'fail' : ''}>
+                      <td>{gradeCgpaRange(i)}</td>
+                      <th scope="row"><span>{g.letter}</span></th>
+                      <td>{i === 0 ? `${g.min} – 100%` : g.letter === 'F' ? `Below ${GRADES[i - 1].min}%` : `${gradeRange(i).replace('–', ' – ')}%`}</td>
+                      <td>{g.point.toFixed(1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="cgpa-rules">
+                <div className="cgpa-formula">
+                  <h4>SGPA / CGPA</h4>
+                  <p className="cgpa-formula-math">
+                    <span className="cgpa-fraction">
+                      <span>Sum of (credit × grade point)</span>
+                      <span className="cgpa-sr-only"> divided by </span>
+                      <span>Sum of credits</span>
+                    </span>
+                  </p>
+                  <p>SGPA covers one semester, CGPA covers all of them.</p>
+                </div>
+                <div className="cgpa-formula">
+                  <h4>Final score of a subject</h4>
+                  <p className="cgpa-formula-math">
+                    <span className="cgpa-term"><b>50%</b> internal</span> + <span className="cgpa-term"><b>50%</b> external</span>
+                  </p>
+                  <p>You need at least 45% in each to pass.</p>
+                </div>
+                <dl className="cgpa-facts">
+                  <div><dt>Minimum CGPA</dt><dd><b>{MIN_CGPA.toFixed(2)}</b> to stay and graduate</dd></div>
+                  <div><dt>Distinction</dt><dd><b>{DISTINCTION_CGPA.toFixed(2)}</b> or above</dd></div>
+                  <div><dt>Dean’s List</dt><dd><b>{DEANS_LIST_GPA.toFixed(2)}</b> or above</dd></div>
+                  <div><dt>Fail (F)</dt><dd>Counts as <b>0.0</b> until you retake it</dd></div>
+                  <div><dt>CGPA to %</dt><dd><b>2.00</b> = 60%, <b>4.00</b> = 90% · <Link to="/pu-grading-system#cgpa-to-percentage" className="cgpa-facts-link">How it’s converted</Link></dd></div>
+                </dl>
+              </div>
+            </div>
             <p className="cgpa-source">
               Source: <a href={GRADING_SOURCE.url} target="_blank" rel="noreferrer">{GRADING_SOURCE.title} <ExternalLink size={12} /></a>
-              {' '}· retrieved {GRADING_SOURCE.retrieved}. This calculator gives an estimate; your PU transcript is final.
+              {' '}· retrieved {GRADING_SOURCE.retrieved}. PU sets grades by subject marks; the CGPA ranges here follow its grade points. This calculator gives an estimate; your PU transcript is final.
             </p>
           </article>
         </div>
